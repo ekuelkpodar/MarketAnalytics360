@@ -48,3 +48,15 @@ def test_validate_mapping_reports_problems():
     assert "ghost: not in data/industries.json" in text
     assert "unknown fit 'close'" in text
     assert "c: has no mapping entry" in text
+
+
+def test_row_level_security_is_on_for_every_table(conn):
+    """Supabase exposes the public schema over its Data API; RLS with no policy denies it."""
+    unprotected = conn.execute(
+        "select tablename from pg_tables where schemaname = 'public' and not rowsecurity"
+    ).fetchall()
+    assert unprotected == []
+    views = dict(conn.execute("select relname, reloptions::text from pg_class where relkind = 'v' and relnamespace = 'public'::regnamespace").fetchall())
+    assert all("security_invoker=true" in (opts or "") for opts in views.values()), views
+    # Plain Postgres has no auth schema, so no profiles table is created here.
+    assert conn.execute("select to_regclass('public.profiles')").fetchone()[0] is None

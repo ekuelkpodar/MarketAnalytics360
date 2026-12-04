@@ -18,8 +18,8 @@ AI calls go through a server route (`/api/ai`), so the OpenRouter key never reac
 2. Set `OPENROUTER_API_KEY` and `OPENROUTER_MODEL` (a model ID from your OpenRouter dashboard).
 3. Restart the server.
 
-Without these the app still runs; the AI buttons are disabled. The route has a basic per-IP rate limit
-but no authentication yet, so do not expose a deployment with a key to the public internet.
+Without these the app still runs; the AI buttons are disabled. The route is rate limited, and requires a
+signed-in user once sign-in is configured (see below).
 
 ## What the data is
 - Industry profiles under `/data` are hand-written qualitative summaries without source citations.
@@ -50,6 +50,12 @@ keyless quota is small) and `uv run m360 ingest fred` (needs `FRED_API_KEY`; not
 - `data/registry/sources.json` is the source registry: license, redistribution position, cadence, attribution.
 - `data/taxonomy/` holds NAICS 2022 and the mapping from the 93 profiles to NAICS codes, each marked
   exact, partial or proxy. Four profiles have no NAICS equivalent.
+
+## Sign-in (optional)
+Without Supabase settings the app runs in demo mode: a display name kept in the browser, no real accounts.
+Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` to switch to real accounts
+(Supabase Auth, email and password). AI then requires a signed-in user. In a production build without
+sign-in, AI is disabled unless `ALLOW_UNAUTHENTICATED_AI=true`. See `docs/SUPABASE.md` for the full setup.
 
 ## Checks
 ```bash

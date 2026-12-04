@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import IndustrySidebar from "../components/IndustrySidebar";
 import FilterBar from "../components/FilterBar";
 import OverviewPanel from "../components/OverviewPanel";
@@ -15,6 +15,7 @@ import ObservedDataPanel from "../components/ObservedDataPanel";
 import { getIndustriesList, getIndustryData, missingSections } from "../lib/dataLoader";
 import { Region, Scenario, TimeHorizon } from "../lib/domainTypes";
 import AuthModal from "../components/AuthModal";
+import { useSession } from "../lib/useSession";
 import { EmptyState, InfoStateBadge } from "../components/common/InfoState";
 
 const industries = getIndustriesList();
@@ -30,7 +31,9 @@ export default function Page() {
   const [timeHorizon, setTimeHorizon] = useState<TimeHorizon>("Short-term");
   const [scenario, setScenario] = useState<Scenario>("Baseline");
   const [filterText, setFilterText] = useState("");
-  const [user, setUser] = useState<{ name: string; email: string } | null>(null);
+  const { mode: authMode, user, startDemo, signOut } = useSession();
+  const demo = authMode === "demo";
+  const signInLabel = demo ? "Start demo session" : "Sign in";
   const [authOpen, setAuthOpen] = useState(false);
 
   const bundle = useMemo(
@@ -98,28 +101,6 @@ export default function Page() {
     [bundle.indicators]
   );
 
-  useEffect(() => {
-    try {
-      const stored = localStorage.getItem("ma360_user");
-      if (stored) setUser(JSON.parse(stored));
-    } catch {
-      setUser(null);
-    }
-  }, []);
-
-  const handleAuth = (authed: { name: string; email: string }) => {
-    setUser(authed);
-  };
-
-  const handleSignOut = () => {
-    setUser(null);
-    try {
-      localStorage.removeItem("ma360_user");
-    } catch {
-      // ignore
-    }
-  };
-
   return (
     <div className="min-h-screen">
       <div className="relative overflow-hidden bg-slate-950 text-slate-50">
@@ -144,10 +125,11 @@ export default function Page() {
                 <>
                   <div className="rounded-full bg-white/10 px-3 py-2 text-xs font-semibold text-emerald-100">
                     {user.name}
-                    {user.email ? ` • ${user.email}` : ""} • demo
+                    {user.email ? ` • ${user.email}` : ""}
+                    {demo ? " • demo" : ""}
                   </div>
                   <button
-                    onClick={handleSignOut}
+                    onClick={signOut}
                     className="rounded-full border border-emerald-300/60 bg-emerald-400/10 px-4 py-2 text-sm font-semibold text-emerald-100 shadow-lg shadow-emerald-500/20 transition hover:border-emerald-200 hover:bg-emerald-400/20"
                   >
                     Sign out
@@ -158,7 +140,7 @@ export default function Page() {
                   onClick={() => setAuthOpen(true)}
                   className="rounded-full border border-emerald-300/60 bg-emerald-400/10 px-4 py-2 text-sm font-semibold text-emerald-100 shadow-lg shadow-emerald-500/20 transition hover:border-emerald-200 hover:bg-emerald-400/20"
                 >
-                  Start demo session
+                  {signInLabel}
                 </button>
               )}
             </div>
@@ -194,7 +176,7 @@ export default function Page() {
                   }}
                   className="rounded-lg bg-white px-4 py-3 text-sm font-semibold text-slate-900 shadow-lg shadow-emerald-500/30 transition hover:-translate-y-0.5 hover:shadow-xl"
                 >
-                  {user ? "Open the dashboard" : "Start demo session"}
+                  {user ? "Open the dashboard" : signInLabel}
                 </button>
                 <button
                   onClick={() => {
@@ -313,16 +295,19 @@ export default function Page() {
             <div className="relative flex min-h-[780px] overflow-hidden rounded-3xl border border-slate-100">
               {!user && (
                 <div className="absolute inset-0 z-30 flex flex-col items-center justify-center gap-4 bg-white/70 p-6 text-center backdrop-blur-sm">
-                  <div className="text-2xl font-semibold text-slate-900">Start a demo session to open the console</div>
+                  <div className="text-2xl font-semibold text-slate-900">
+                    {demo ? "Start a demo session to open the console" : "Sign in to open the console"}
+                  </div>
                   <div className="max-w-xl text-slate-600">
-                    Explore the industry dashboard and generate AI reports. This is a demo session, not a real account:
-                    nothing is verified and no password is needed.
+                    {demo
+                      ? "Explore the industry dashboard and generate AI reports. This is a demo session, not a real account: nothing is verified and no password is needed."
+                      : "Sign in or create an account to explore the industry dashboard and generate AI reports."}
                   </div>
                   <button
                     onClick={() => setAuthOpen(true)}
                     className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-lg transition hover:bg-emerald-700"
                   >
-                    Start demo session
+                    {signInLabel}
                   </button>
                 </div>
               )}
@@ -443,7 +428,7 @@ export default function Page() {
                   <ObservedDataPanel industryId={bundle.industry.id} />
                   <LeadingIndicatorsPanel indicators={bundle.indicators} />
                   <LaggingIndicatorsPanel indicators={bundle.indicators} />
-                  <AiReportPanel bundle={bundle} region={region} timeHorizon={timeHorizon} scenario={scenario} />
+                  <AiReportPanel bundle={bundle} region={region} timeHorizon={timeHorizon} scenario={scenario} userKey={user?.email ?? ""} />
                 </main>
               </div>
             </div>
@@ -499,7 +484,7 @@ export default function Page() {
           </div>
         </div>
       </section>
-      <AuthModal open={authOpen} onClose={() => setAuthOpen(false)} onAuthed={handleAuth} />
+      <AuthModal open={authOpen} mode={authMode} onClose={() => setAuthOpen(false)} onDemoStart={startDemo} />
     </div>
   );
 }

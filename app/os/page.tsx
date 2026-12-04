@@ -683,13 +683,14 @@ export default function AdvancedOS() {
               <div className="text-xs text-slate-600" data-testid="ai-status">
                 {aiStatus === null && "Checking AI configuration..."}
                 {aiStatus?.configured && `Server-side model: ${aiStatus.model}. Agents see only this industry's curated profile.`}
+                {aiStatus?.configured && aiStatus.signInRequired && !aiStatus.signedIn && " Sign in on the main page to run agents."}
                 {aiStatus && !aiStatus.configured &&
                   "AI is not configured. Set OPENROUTER_API_KEY and OPENROUTER_MODEL on the server (see .env.example)."}
               </div>
             </div>
             <button
               onClick={runAgents}
-              disabled={agentLoading || !aiStatus?.configured}
+              disabled={agentLoading || !aiStatus?.configured || (aiStatus.signInRequired === true && !aiStatus.signedIn)}
               className="rounded-lg bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-700 disabled:bg-emerald-300"
             >
               {agentLoading ? "Running..." : "Run agents"}

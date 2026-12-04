@@ -11,6 +11,8 @@ interface Props {
   region: Region;
   timeHorizon: TimeHorizon;
   scenario: Scenario;
+  /** Changes when the signed-in account changes. */
+  userKey?: string;
 }
 
 const defaultPrompt = `Focus on:
@@ -20,7 +22,7 @@ const defaultPrompt = `Focus on:
 - KPIs to watch over next 12-24 months
 - What is not known from this profile`;
 
-export default function AiReportPanel({ bundle, region, timeHorizon, scenario }: Props) {
+export default function AiReportPanel({ bundle, region, timeHorizon, scenario, userKey }: Props) {
   const [aiStatus, setAiStatus] = useState<AiStatus | null>(null);
   const [prompt, setPrompt] = useState(defaultPrompt);
   const [question, setQuestion] = useState("");
@@ -30,8 +32,12 @@ export default function AiReportPanel({ bundle, region, timeHorizon, scenario }:
 
   useEffect(() => {
     clearLegacyBrowserKey();
-    getAiStatus().then(setAiStatus);
   }, []);
+
+  // Re-check when the account changes: AI may need a signed-in user.
+  useEffect(() => {
+    getAiStatus().then(setAiStatus);
+  }, [userKey]);
 
   // A report belongs to the industry it was generated for.
   useEffect(() => {
@@ -64,7 +70,8 @@ export default function AiReportPanel({ bundle, region, timeHorizon, scenario }:
     downloadText(exportFilename(`${bundle.industry.id}-ai-report`, "md"), header + result + "\n", "text/markdown");
   };
 
-  const ready = aiStatus?.configured === true;
+  const needsSignIn = aiStatus?.signInRequired === true && !aiStatus.signedIn;
+  const ready = aiStatus?.configured === true && !needsSignIn;
 
   return (
     <div className="card p-4">
@@ -94,7 +101,8 @@ export default function AiReportPanel({ bundle, region, timeHorizon, scenario }:
             AI is configured on the server. Model: <span className="font-semibold">{aiStatus.model}</span>
           </>
         )}
-        {aiStatus && !ready && (
+        {aiStatus && needsSignIn && "Sign in to generate AI reports."}
+        {aiStatus && !ready && !needsSignIn && (
           <>
             AI is not configured. Set <code>OPENROUTER_API_KEY</code> and <code>OPENROUTER_MODEL</code> on the server (see{" "}
             <code>.env.example</code>). The key is never entered or stored in the browser.

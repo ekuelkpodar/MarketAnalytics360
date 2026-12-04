@@ -3,6 +3,9 @@
 export interface AiStatus {
   configured: boolean;
   model: string | null;
+  /** True when the deployment has real accounts and AI needs a signed-in user. */
+  signInRequired?: boolean;
+  signedIn?: boolean;
 }
 
 export interface AiRequest {

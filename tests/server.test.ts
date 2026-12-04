@@ -49,7 +49,7 @@ describe("/api/ai", () => {
 
   it("reports configuration without exposing the key", async () => {
     const body = await (await GET()).json();
-    expect(body).toEqual({ configured: true, model: "vendor/model" });
+    expect(body).toEqual({ configured: true, model: "vendor/model", signInRequired: false, signedIn: false });
     expect(JSON.stringify(body)).not.toContain("secret-key");
   });
 

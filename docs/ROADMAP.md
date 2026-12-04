@@ -93,7 +93,7 @@ Exit criteria: no number appears on screen without being either sourced or label
 
 Blueprint deliverables: secure backend, source catalog, taxonomy, first verified datasets.
 
-**Status: data foundation in place; auth, the Next.js major upgrade and three datasets remain.**
+**Status: data foundation and Supabase sign-in in place; three datasets and the first real Supabase deployment remain.** Hosting decision: Supabase.
 
 | Item | State |
 |---|---|
@@ -106,7 +106,7 @@ Blueprint deliverables: secure backend, source catalog, taxonomy, first verified
 | FRED/ALFRED with source vintages | Job written and tested with fixtures; never run live (needs `FRED_API_KEY`) |
 | BEA and Census | Registered only; no ingestion job |
 | UI: real series with source, freshness and stale warning | Done for the industry console. The OS page indicator hub is still sample data |
-| Managed auth, roles | Not started; waiting on the hosting decision in section 8 |
+| Managed auth, roles | Done in code for Supabase (`docs/SUPABASE.md`): email and password sign-in, session refresh, AI restricted to signed-in users, audit entries, roles table, row level security on every table. Verified against a stand-in auth server, not yet against a real Supabase project. No feature is restricted by role yet |
 | pgvector, object storage, FastAPI service | Not started. The web app reads Postgres directly for now; raw payloads are kept in Postgres |
 | Next.js major upgrade | Not started |
 
