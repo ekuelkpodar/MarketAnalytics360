@@ -2,17 +2,17 @@
   "sources": [
     {
       "id": "census-naics",
-      "name": "North American Industry Classification System (NAICS) 2022",
+      "name": "North American Industry Classification System (NAICS)",
       "publisher": "U.S. Census Bureau",
       "url": "https://www.census.gov/naics/",
       "accessMethod": "Bulk file download",
       "requiresKey": false,
       "cost": "Free",
-      "coverage": "United States industry classification, 2-digit sectors to 6-digit industries",
+      "coverage": "United States industry classification, 2-digit sectors to 6-digit industries, 2017 and 2022 editions with the concordance between them",
       "license": "U.S. government work",
       "redistribution": "allowed",
-      "attribution": "U.S. Census Bureau, 2022 NAICS",
-      "notes": "Stored in data/taxonomy/naics_2022.csv.",
+      "attribution": "U.S. Census Bureau, NAICS",
+      "notes": "Stored in data/taxonomy/: naics_2022.csv and naics_2017.csv (the published 2-6 digit code lists) and naics_2017_to_2022.csv (the published full concordance at 6 digits). Links above 6 digits are derived from the concordance by the pipeline.",
       "status": "active"
     },
     {
@@ -84,6 +84,24 @@
       "description": "The 2022 NAICS structure: 2,125 codes from sector to 6-digit industry.",
       "refreshCadence": "Every five years (next revision 2027)",
       "staleAfterDays": 1900,
+      "methodologyUrl": "https://www.census.gov/naics/"
+    },
+    {
+      "id": "naics-2017",
+      "sourceId": "census-naics",
+      "name": "NAICS 2017 codes and titles",
+      "description": "The 2017 NAICS structure: 2,196 codes from sector to 6-digit industry. Kept because some publishers still code recent data in NAICS 2017.",
+      "refreshCadence": "Fixed; superseded by NAICS 2022",
+      "staleAfterDays": 36500,
+      "methodologyUrl": "https://www.census.gov/naics/"
+    },
+    {
+      "id": "naics-2017-2022-concordance",
+      "sourceId": "census-naics",
+      "name": "NAICS 2017 to 2022 concordance",
+      "description": "Which 2017 industries correspond to which 2022 industries: 1,150 links at 6 digits, extended to every level, each marked equivalent or partial.",
+      "refreshCadence": "Fixed",
+      "staleAfterDays": 36500,
       "methodologyUrl": "https://www.census.gov/naics/"
     },
     {

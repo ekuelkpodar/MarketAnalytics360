@@ -20,7 +20,7 @@ def _quarter(text: str) -> tuple[int, int]:
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(prog="m360", description="MarketAnalytics360 data pipeline")
     sub = parser.add_subparsers(dest="command", required=True)
-    sub.add_parser("setup", help="apply migrations, then load the source registry, NAICS and the industry mapping")
+    sub.add_parser("setup", help="apply migrations, then load the source registry, NAICS, the NAICS concordance and the industry mapping")
     sub.add_parser("status", help="show dataset freshness and row counts")
 
     ingest = sub.add_parser("ingest", help="ingest a dataset")
@@ -44,6 +44,11 @@ def main(argv: list[str] | None = None) -> None:
             result["registry"] = registry.load_registry(conn)
             with db.ingestion_run(conn, "naics-2022", {"file": "data/taxonomy/naics_2022.csv"}) as (_, stats):
                 result["naics_codes"] = stats["raw_records"] = registry.load_naics(conn)
+            with db.ingestion_run(conn, "naics-2017", {"file": "data/taxonomy/naics_2017.csv"}) as (_, stats):
+                result["naics_2017_codes"] = stats["raw_records"] = registry.load_naics(conn, 2017)
+            with db.ingestion_run(conn, "naics-2017-2022-concordance", {"file": "data/taxonomy/naics_2017_to_2022.csv"}) as (_, stats):
+                result["naics_concordance"] = registry.load_concordance(conn)
+                stats["raw_records"] = result["naics_concordance"]["links"]
             result["industry_mapping"] = registry.load_industry_mapping(conn)
             conn.commit()
         elif args.command == "status":

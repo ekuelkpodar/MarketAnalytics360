@@ -100,11 +100,12 @@ Blueprint deliverables: secure backend, source catalog, taxonomy, first verified
 | PostgreSQL schema with vintages, raw-record store, audit log | Done (`db/migrations/0001_foundation.sql`) |
 | Source registry with license and redistribution fields | Done (`data/registry/sources.json`) |
 | NAICS 2022 spine and mapping of all 93 profiles | Done; 89 mapped (exact, partial or proxy), 4 have no NAICS equivalent. ISIC, SIC and SOC crosswalks not started |
+| NAICS 2017 to 2022 concordance | Done: the official 2017 code list and 6-digit concordance are loaded and extended to every level, each link marked equivalent or partial (`db/migrations/0003_naics_concordance.sql`). 117 of the 129 mapped codes have an equivalent 2017 code; the other 12 (retail and publishing/media codes reorganised in 2022) do not |
 | Ingestion pipeline (Python CLI, scheduled-job ready) | Done; no scheduler yet |
 | BLS QCEW (employment, establishments, wages by NAICS) | Done and loaded live, 2022 Q1 onward |
 | BLS headline series (CPI, payrolls, unemployment, earnings) | Job written and tested with fixtures; the keyless API quota blocked a live run, so it needs `BLS_API_KEY` |
 | FRED/ALFRED with source vintages | Job written and tested with fixtures; never run live (needs `FRED_API_KEY`) |
-| Census County Business Patterns (establishments, employment, payroll by NAICS) | Job written and tested with fixtures; never run live (needs `CENSUS_API_KEY`). Coded in NAICS 2017, so it needs a 2017 to 2022 concordance before it can sit beside QCEW in the UI |
+| Census County Business Patterns (establishments, employment, payroll by NAICS) | Job written and tested with fixtures; never run live (needs `CENSUS_API_KEY`). Coded in NAICS 2017; the concordance now links it to 2022 codes, but it is not yet shown in the UI |
 | BEA GDP by industry (annual value added) | Job written and tested with fixtures; never run live (needs `BEA_API_KEY`). BEA industry codes are not NAICS, so it needs a reviewed crosswalk before it is linked to profiles |
 | UI: real series with source, freshness and stale warning | Done for the industry console. The OS page indicator hub is still sample data |
 | Managed auth, roles | Done in code for Supabase (`docs/SUPABASE.md`): email and password sign-in, session refresh, AI restricted to signed-in users, audit entries, roles table, row level security on every table. Verified against a stand-in auth server, not yet against a real Supabase project. No feature is restricted by role yet |

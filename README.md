@@ -36,7 +36,7 @@ data backend is not connected and the rest of the app works as before.
 docker compose up -d                                   # local Postgres 16
 export DATABASE_URL=postgresql://m360:m360@localhost:5432/m360
 cd pipeline
-uv run m360 setup                                      # schema, source registry, NAICS 2022, industry mapping
+uv run m360 setup                                      # schema, source registry, NAICS, industry mapping
 uv run m360 ingest qcew --start 2022Q1                 # BLS QCEW, no key needed
 uv run m360 status                                     # freshness and row counts
 ```
@@ -50,6 +50,8 @@ against the live APIs. Their data is stored but not yet shown in the app.
 
 - `db/migrations/` holds the schema. Every observation keeps the vintage it was first seen in, so revisions
   never overwrite history.
+- `data/taxonomy/` holds NAICS 2022, NAICS 2017 and the official concordance between them. The pipeline marks
+  each link `equivalent` (same set of businesses, safe to compare) or `partial` (overlapping, not the same series).
 - `data/registry/sources.json` is the source registry: license, redistribution position, cadence, attribution.
 - `data/taxonomy/` holds NAICS 2022 and the mapping from the 93 profiles to NAICS codes, each marked
   exact, partial or proxy. Four profiles have no NAICS equivalent.

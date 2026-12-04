@@ -39,7 +39,7 @@ def load_registry(conn: psycopg.Connection) -> dict:
 
 
 def load_naics(conn: psycopg.Connection, version: int = 2022) -> int:
-    with config.NAICS_FILE.open(newline="") as f:
+    with {2022: config.NAICS_FILE, 2017: config.NAICS_2017_FILE}[version].open(newline="") as f:
         rows = list(csv.DictReader(f))
     # Parents first, so the self-referencing foreign key holds.
     rows.sort(key=lambda r: int(r["level"]))
@@ -51,6 +51,52 @@ def load_naics(conn: psycopg.Connection, version: int = 2022) -> int:
             (version, r["code"], r["title"], int(r["level"]), r["parent_code"] or None),
         )
     return len(rows)
+
+
+def derive_concordance(pairs: set[tuple[str, str]], parents_from: dict[str, str | None], parents_to: dict[str, str | None]) -> dict[tuple[str, str], str]:
+    """Extend a 6-digit concordance to every level and classify each link.
+
+    Each 6-digit pair is lifted to its ancestors at the same level. A link is 'equivalent' only
+    when each code's sole counterpart is the other, which means no activity moved in or out of
+    either one; any other link is 'partial'.
+    """
+
+    def lineage(code: str, parents: dict[str, str | None]) -> list[str]:
+        out = [code]
+        while parents[out[-1]]:
+            out.append(parents[out[-1]])
+        return out  # 6-digit code first, sector last
+
+    links: set[tuple[str, str]] = set()
+    for a, b in pairs:
+        la, lb = lineage(a, parents_from), lineage(b, parents_to)
+        if len(la) != len(lb):
+            raise ValueError(f"{a} and {b} sit at different depths")
+        links.update(zip(la, lb))
+    partners_from: dict[str, set[str]] = {}
+    partners_to: dict[str, set[str]] = {}
+    for a, b in links:
+        partners_from.setdefault(a, set()).add(b)
+        partners_to.setdefault(b, set()).add(a)
+    return {(a, b): "equivalent" if len(partners_from[a]) == 1 and len(partners_to[b]) == 1 else "partial" for a, b in links}
+
+
+def load_concordance(conn: psycopg.Connection) -> dict:
+    """Load the official 2017 to 2022 concordance, in both directions, at every level."""
+    with config.NAICS_CONCORDANCE_FILE.open(newline="") as f:
+        pairs = {(r["naics_2017"], r["naics_2022"]) for r in csv.DictReader(f)}
+    parents = {
+        v: dict(conn.execute("select code, parent_code from naics_codes where version = %s", (v,)).fetchall()) for v in (2017, 2022)
+    }
+    relations = derive_concordance(pairs, parents[2017], parents[2022])
+    conn.execute("delete from naics_concordance where (from_version, to_version) in ((2017, 2022), (2022, 2017))")
+    with conn.cursor().copy("copy naics_concordance (from_version, from_code, to_version, to_code, relation) from stdin") as copy:
+        for (a, b), relation in sorted(relations.items()):
+            copy.write_row((2017, a, 2022, b, relation))
+            copy.write_row((2022, b, 2017, a, relation))
+    counts = {"links": len(relations), "equivalent": sum(r == "equivalent" for r in relations.values())}
+    counts["partial"] = counts["links"] - counts["equivalent"]
+    return counts
 
 
 def validate_mapping(mapping: list[dict], industry_ids: set[str], naics: set[str]) -> list[str]:
