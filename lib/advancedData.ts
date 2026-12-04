@@ -1,4 +1,5 @@
-// Mocked advanced datasets to scaffold the Market 360° OS experience.
+// ILLUSTRATIVE SAMPLE DATA. Every value in this file is made up to scaffold the Market 360° OS
+// layout. Anything rendered from it must carry the "Illustrative sample" badge.
 
 export type ViewMode = "Beginner" | "Analyst" | "Executive" | "Quant";
 export type LayoutMode = "Dashboard" | "Research" | "Executive" | "Quant";
@@ -276,74 +277,11 @@ export const riskGrid: RiskItem[] = [
   }
 ];
 
-export const scenarios: Scenario[] = [
-  {
-    name: "Baseline",
-    narrative: "Steady demand, gradual cost normalization.",
-    impact: "Modest growth, stable margins.",
-    opportunities: ["Expand service mix", "Selective price increases"],
-    risks: ["Input volatility returns", "Labor attrition"],
-    kpis: ["Bookings growth", "Gross margin", "Retention"],
-    actions: ["Lock key suppliers", "Double down on top segments"]
-  },
-  {
-    name: "Demand surge",
-    narrative: "Macro tailwinds and stimulus boost consumption.",
-    impact: "Revenue accelerates; capacity strain risk.",
-    opportunities: ["Capacity expansion", "Premium packaging"],
-    risks: ["Stockouts", "Service degradation"],
-    kpis: ["Fill rate", "Backlog days", "NPS"],
-    actions: ["Flexible staffing", "Prioritize high-margin SKUs"]
-  },
-  {
-    name: "Regulatory clampdown",
-    narrative: "New standards increase compliance cost.",
-    impact: "Margin pressure; moat for compliant players.",
-    opportunities: ["Compliance-as-a-service", "Eco product line"],
-    risks: ["Penalties", "Delayed launches"],
-    kpis: ["Compliance cost", "Audit findings"],
-    actions: ["Embed controls", "Cross-functional tiger team"]
-  }
-];
-
 export const compareSet: CompareIndustry[] = [
   { id: "auto", name: "Automotive", growth: 5, margin: 14, capex: 18, risk: 62, complexity: 76 },
   { id: "semis", name: "Semiconductors", growth: 9, margin: 28, capex: 35, risk: 58, complexity: 88 },
   { id: "supply", name: "Supply Chain Tech", growth: 11, margin: 22, capex: 12, risk: 53, complexity: 64 },
   { id: "energy", name: "Energy Storage", growth: 13, margin: 25, capex: 40, risk: 66, complexity: 82 }
-];
-
-export const agentPresets: Agent[] = [
-  {
-    id: "analyst",
-    title: "Agent Analyst",
-    focus: "Explain fundamentals",
-    systemPrompt: "You are an industry analyst. Explain fundamentals clearly and concisely."
-  },
-  {
-    id: "quant",
-    title: "Agent Quant",
-    focus: "Forecast numbers",
-    systemPrompt: "You are a quantitative forecaster. Provide directional estimates and rationale."
-  },
-  {
-    id: "strategist",
-    title: "Agent Strategist",
-    focus: "Explore scenarios",
-    systemPrompt: "You are a strategist. Explore scenarios and strategic options."
-  },
-  {
-    id: "storyteller",
-    title: "Agent Storyteller",
-    focus: "Craft narratives",
-    systemPrompt: "You are a storyteller. Craft persuasive narratives and summaries."
-  },
-  {
-    id: "risk",
-    title: "Agent Risk Officer",
-    focus: "Map vulnerabilities",
-    systemPrompt: "You are a risk officer. Map vulnerabilities and mitigations."
-  }
 ];
 
 export const macroLinkages: MacroLinkage[] = [

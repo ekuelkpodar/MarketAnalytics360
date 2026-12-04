@@ -35,7 +35,7 @@ export default function CommandPalette({ commands }: { commands: Command[] }) {
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search commands: \"open macro\", \"run agents\", \"compare industries\""
+            placeholder="Search commands, e.g. run agents, go to comparison"
             className="w-full bg-transparent text-sm text-slate-900 outline-none"
           />
           <span className="text-xs text-slate-500">Esc</span>
