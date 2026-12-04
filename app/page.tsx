@@ -1,7 +1,6 @@
-/* eslint-disable @next/next/no-img-element */
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import IndustrySidebar from "../components/IndustrySidebar";
 import FilterBar from "../components/FilterBar";
 import OverviewPanel from "../components/OverviewPanel";
@@ -11,11 +10,19 @@ import MacroEnvironmentPanel from "../components/MacroEnvironmentPanel";
 import LeadingIndicatorsPanel from "../components/LeadingIndicatorsPanel";
 import LaggingIndicatorsPanel from "../components/LaggingIndicatorsPanel";
 import AiReportPanel from "../components/AiReportPanel";
-import { getIndustriesList, getIndustryData } from "../lib/dataLoader";
+import ObservedDataPanel from "../components/ObservedDataPanel";
+import { getIndustriesList, getIndustryData, missingSections } from "../lib/dataLoader";
 import { Region, Scenario, TimeHorizon } from "../lib/domainTypes";
 import AuthModal from "../components/AuthModal";
+import { useSession } from "../lib/useSession";
+import { EmptyState, InfoStateBadge } from "../components/common/InfoState";
 
 const industries = getIndustriesList();
+const NO_DATA = "No data yet";
+const detailedCount = industries.filter((i) => {
+  const b = getIndustryData(i.id);
+  return b !== undefined && missingSections(b).length === 0;
+}).length;
 
 export default function Page() {
   const [selectedIndustryId, setSelectedIndustryId] = useState(industries[0]?.id ?? "automotive");
@@ -23,14 +30,19 @@ export default function Page() {
   const [timeHorizon, setTimeHorizon] = useState<TimeHorizon>("Short-term");
   const [scenario, setScenario] = useState<Scenario>("Baseline");
   const [filterText, setFilterText] = useState("");
-  const [user, setUser] = useState<{ name: string; email: string } | null>(null);
+  const { mode: authMode, user, startDemo, signOut } = useSession();
+  const demo = authMode === "demo";
+  const signInLabel = demo ? "Start demo session" : "Sign in";
   const [authOpen, setAuthOpen] = useState(false);
-  const [authMode, setAuthMode] = useState<"signin" | "signup">("signin");
 
-  const bundle = useMemo(() => getIndustryData(selectedIndustryId), [selectedIndustryId]);
+  const bundle = useMemo(
+    () => getIndustryData(selectedIndustryId) ?? getIndustryData(industries[0].id)!,
+    [selectedIndustryId]
+  );
+  const missing = useMemo(() => missingSections(bundle), [bundle]);
 
   const proofPoints = [
-    { label: "Coverage", value: "25+ industries", detail: "Value chains, macro, indicators" },
+    { label: "Coverage", value: `${industries.length} industry profiles`, detail: `${detailedCount} with macro, indicator and risk detail` },
     { label: "AI-ready", value: "Structured context", detail: "Clean payloads for copilots" },
     { label: "Speed", value: "<2 min setup", detail: "No data wrangling required" }
   ];
@@ -38,35 +50,38 @@ export default function Page() {
   const strengths = [
     { title: "Executive clarity", body: "Board-ready narratives plus scenario pivots you can run live." },
     { title: "Signal-driven", body: "Leading/lagging indicators and AI summaries tuned to decisions, not noise." },
-    { title: "Enterprise posture", body: "Configurable OpenRouter settings, zero data persistence in the UI." }
+    { title: "Honest about gaps", body: "Missing sections are shown as missing, and AI output is labeled as unverified." }
   ];
 
   const steps = [
     { title: "Pick a sector", body: "Select an industry and region to load curated structures instantly." },
     { title: "Stress scenarios", body: "Shift horizon and scenarios to see how KPIs and risks reshape." },
-    { title: "Generate & share", body: "Use AI Reports for memos, trends, and daily story rollups." }
+    { title: "Generate & share", body: "Generate an AI report from the profile and download it as Markdown." }
   ];
 
   const topSegment = useMemo(() => {
-    const seg = [...bundle.demographics.customerSegments].sort((a, b) => (b.share ?? 0) - (a.share ?? 0))[0];
-    return seg ? `${seg.name} (${seg.type})` : "N/A";
-  }, [bundle.demographics.customerSegments]);
+    if (!bundle.demographics) return NO_DATA;
+    const seg = [...bundle.demographics.customerSegments].sort((a, b) => b.share - a.share)[0];
+    return seg ? `${seg.name} (${seg.type})` : NO_DATA;
+  }, [bundle.demographics]);
 
   const topRegion = useMemo(() => {
+    if (!bundle.demographics) return NO_DATA;
     const priority = { High: 3, Medium: 2, Low: 1 } as const;
     const regionEntry = [...bundle.demographics.regions].sort(
       (a, b) => (priority[b.importance as keyof typeof priority] ?? 0) - (priority[a.importance as keyof typeof priority] ?? 0)
     )[0];
-    return regionEntry ? `${regionEntry.name} • ${regionEntry.importance}` : "N/A";
-  }, [bundle.demographics.regions]);
+    return regionEntry ? `${regionEntry.name} • ${regionEntry.importance}` : NO_DATA;
+  }, [bundle.demographics]);
 
   const riskSpotlight = useMemo(() => {
+    if (!bundle.riskProfile) return NO_DATA;
     const impactRank = { High: 3, Medium: 2, Low: 1 } as const;
     const risk = [...bundle.riskProfile.risks].sort(
       (a, b) => (impactRank[b.impact as keyof typeof impactRank] ?? 0) - (impactRank[a.impact as keyof typeof impactRank] ?? 0)
     )[0];
-    return risk ? `${risk.item} (${risk.impact})` : "N/A";
-  }, [bundle.riskProfile.risks]);
+    return risk ? `${risk.item} (${risk.impact})` : NO_DATA;
+  }, [bundle.riskProfile]);
 
   const marginScore = useMemo(() => {
     const map = { Low: 1, Medium: 2, High: 3 };
@@ -79,31 +94,11 @@ export default function Page() {
 
   const indicatorCoverage = useMemo(
     () =>
-      `${bundle.indicators.leadingIndicators.length} leading • ${bundle.indicators.laggingIndicators.length} lagging`,
-    [bundle.indicators.leadingIndicators.length, bundle.indicators.laggingIndicators.length]
+      bundle.indicators
+        ? `${bundle.indicators.leadingIndicators.length} leading • ${bundle.indicators.laggingIndicators.length} lagging`
+        : NO_DATA,
+    [bundle.indicators]
   );
-
-  useEffect(() => {
-    try {
-      const stored = localStorage.getItem("ma360_user");
-      if (stored) setUser(JSON.parse(stored));
-    } catch {
-      setUser(null);
-    }
-  }, []);
-
-  const handleAuth = (authed: { name: string; email: string }) => {
-    setUser(authed);
-  };
-
-  const handleSignOut = () => {
-    setUser(null);
-    try {
-      localStorage.removeItem("ma360_user");
-    } catch {
-      // ignore
-    }
-  };
 
   return (
     <div className="min-h-screen">
@@ -128,36 +123,24 @@ export default function Page() {
               {user ? (
                 <>
                   <div className="rounded-full bg-white/10 px-3 py-2 text-xs font-semibold text-emerald-100">
-                    {user.name} • {user.email}
+                    {user.name}
+                    {user.email ? ` • ${user.email}` : ""}
+                    {demo ? " • demo" : ""}
                   </div>
                   <button
-                    onClick={handleSignOut}
+                    onClick={signOut}
                     className="rounded-full border border-emerald-300/60 bg-emerald-400/10 px-4 py-2 text-sm font-semibold text-emerald-100 shadow-lg shadow-emerald-500/20 transition hover:border-emerald-200 hover:bg-emerald-400/20"
                   >
                     Sign out
                   </button>
                 </>
               ) : (
-                <>
-                  <button
-                    onClick={() => {
-                      setAuthMode("signin");
-                      setAuthOpen(true);
-                    }}
-                    className="rounded-full border border-slate-700 px-4 py-2 text-sm font-semibold text-slate-100 transition hover:border-slate-500 hover:bg-slate-900/50"
-                  >
-                    Sign in
-                  </button>
-                  <button
-                    onClick={() => {
-                      setAuthMode("signup");
-                      setAuthOpen(true);
-                    }}
-                    className="rounded-full border border-emerald-300/60 bg-emerald-400/10 px-4 py-2 text-sm font-semibold text-emerald-100 shadow-lg shadow-emerald-500/20 transition hover:border-emerald-200 hover:bg-emerald-400/20"
-                  >
-                    Sign up
-                  </button>
-                </>
+                <button
+                  onClick={() => setAuthOpen(true)}
+                  className="rounded-full border border-emerald-300/60 bg-emerald-400/10 px-4 py-2 text-sm font-semibold text-emerald-100 shadow-lg shadow-emerald-500/20 transition hover:border-emerald-200 hover:bg-emerald-400/20"
+                >
+                  {signInLabel}
+                </button>
               )}
             </div>
           </header>
@@ -177,7 +160,7 @@ export default function Page() {
                 </h1>
                 <p className="max-w-2xl text-lg text-slate-200">
                   MarketAnalytics360 blends curated industry structures with on-demand AI reporting. See value chains,
-                  indicators, and daily narratives in minutes—ready for leadership decks, ICs, or board prep.
+                  indicator definitions, and macro context in minutes. Profiles are qualitative and not yet source-cited.
                 </p>
               </div>
               <div className="flex flex-wrap gap-3">
@@ -187,13 +170,12 @@ export default function Page() {
                       const el = document.getElementById("live-console");
                       if (el) el.scrollIntoView({ behavior: "smooth" });
                     } else {
-                      setAuthMode("signup");
                       setAuthOpen(true);
                     }
                   }}
                   className="rounded-lg bg-white px-4 py-3 text-sm font-semibold text-slate-900 shadow-lg shadow-emerald-500/30 transition hover:-translate-y-0.5 hover:shadow-xl"
                 >
-                  {user ? "Open the dashboard" : "Get started free"}
+                  {user ? "Open the dashboard" : signInLabel}
                 </button>
                 <button
                   onClick={() => {
@@ -245,7 +227,7 @@ export default function Page() {
                     </div>
                     <div className="flex items-center justify-between rounded-lg border border-slate-800 bg-slate-900/80 px-3 py-2">
                       <span>AI output</span>
-                      <span className="text-emerald-200">Report + trendline + stories</span>
+                      <span className="text-emerald-200">Report from the curated profile</span>
                     </div>
                   </div>
                 </div>
@@ -258,7 +240,7 @@ export default function Page() {
                   <div className="rounded-lg border border-slate-800 bg-slate-900 p-4">
                     <div className="text-xs uppercase tracking-wide text-emerald-100/80">Ready for AI</div>
                     <div className="text-2xl font-semibold text-white">Structured payloads</div>
-                    <div className="text-sm text-slate-200">Pipe context straight into OpenRouter to narrate trends.</div>
+                    <div className="text-sm text-slate-200">Profile context goes to the model through a server-side proxy.</div>
                   </div>
                 </div>
               </div>
@@ -305,39 +287,27 @@ export default function Page() {
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-700">Live console</p>
             <h2 className="text-3xl font-semibold text-slate-900">Explore the industry intelligence workspace.</h2>
             <p className="max-w-3xl text-slate-600">
-              Toggle industries, adjust horizon and scenarios, and generate AI reports with trend lines and daily story rollups
-              using your OpenRouter key.
+              Toggle industries, adjust horizon and scenarios, and generate AI reports from the curated profile.
             </p>
           </div>
           <div className="mt-6 rounded-3xl border border-slate-200 bg-white shadow-2xl shadow-emerald-500/10">
             <div className="relative flex min-h-[780px] overflow-hidden rounded-3xl border border-slate-100">
               {!user && (
                 <div className="absolute inset-0 z-30 flex flex-col items-center justify-center gap-4 bg-white/70 p-6 text-center backdrop-blur-sm">
-                  <div className="text-2xl font-semibold text-slate-900">Sign in to launch the console</div>
+                  <div className="text-2xl font-semibold text-slate-900">
+                    {demo ? "Start a demo session to open the console" : "Sign in to open the console"}
+                  </div>
                   <div className="max-w-xl text-slate-600">
-                    Create a free session to explore the industry dashboard, generate AI reports, and track trends.
-                    Demo-only authentication; replace with your IDP when ready.
+                    {demo
+                      ? "Explore the industry dashboard and generate AI reports. This is a demo session, not a real account: nothing is verified and no password is needed."
+                      : "Sign in or create an account to explore the industry dashboard and generate AI reports."}
                   </div>
-                  <div className="flex flex-wrap justify-center gap-3">
-                    <button
-                      onClick={() => {
-                        setAuthMode("signup");
-                        setAuthOpen(true);
-                      }}
-                      className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-lg transition hover:bg-emerald-700"
-                    >
-                      Sign up
-                    </button>
-                    <button
-                      onClick={() => {
-                        setAuthMode("signin");
-                        setAuthOpen(true);
-                      }}
-                      className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50"
-                    >
-                      Sign in
-                    </button>
-                  </div>
+                  <button
+                    onClick={() => setAuthOpen(true)}
+                    className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-lg transition hover:bg-emerald-700"
+                  >
+                    {signInLabel}
+                  </button>
                 </div>
               )}
               <IndustrySidebar
@@ -363,6 +333,12 @@ export default function Page() {
                       <div className="text-lg font-semibold text-slate-900">{bundle.industry.name}</div>
                       <div className="text-sm text-slate-600">
                         {region} • {timeHorizon} • {scenario}
+                      </div>
+                      <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-slate-600" data-testid="coverage-note">
+                        <InfoStateBadge state="curated" />
+                        {missing.length === 0
+                          ? "All profile sections are on file."
+                          : `${4 - missing.length} of 4 detail sections on file. Missing sections are shown as empty.`}
                       </div>
                     </div>
                     <div className="flex flex-wrap gap-2 text-xs font-semibold text-slate-800">
@@ -410,39 +386,48 @@ export default function Page() {
                             <div className="text-sm uppercase tracking-wide text-slate-500">Risk & Opportunities</div>
                             <div className="text-sm text-slate-700">Condensed view for prioritization</div>
                           </div>
-                          <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-700">
-                            {bundle.riskProfile.opportunities.length} opportunities
-                          </span>
+                          {bundle.riskProfile && (
+                            <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-700">
+                              {bundle.riskProfile.opportunities.length} opportunities
+                            </span>
+                          )}
                         </div>
-                        <div className="mt-3 space-y-2">
-                          {bundle.riskProfile.risks.slice(0, 3).map((risk) => (
-                            <div
-                              key={risk.item}
-                              className="flex items-start justify-between rounded-lg border border-amber-100 bg-amber-50 px-3 py-2"
-                            >
-                              <div>
-                                <div className="text-sm font-semibold text-amber-800">{risk.item}</div>
-                                <div className="text-xs text-amber-700">Impact: {risk.impact}</div>
-                              </div>
-                              <span className="rounded-full bg-white px-2 py-1 text-[11px] font-semibold text-amber-700">
-                                Watch
-                              </span>
+                        {!bundle.riskProfile && (
+                          <div className="mt-3">
+                            <EmptyState title="No risk profile yet" />
+                          </div>
+                        )}
+                        {bundle.riskProfile && (
+                          <>
+                            <div className="mt-3 space-y-2">
+                              {bundle.riskProfile.risks.slice(0, 3).map((risk) => (
+                                <div
+                                  key={risk.item}
+                                  className="flex items-start justify-between rounded-lg border border-amber-100 bg-amber-50 px-3 py-2"
+                                >
+                                  <div>
+                                    <div className="text-sm font-semibold text-amber-800">{risk.item}</div>
+                                    <div className="text-xs text-amber-700">Impact: {risk.impact}</div>
+                                  </div>
+                                </div>
+                              ))}
                             </div>
-                          ))}
-                        </div>
-                        <div className="mt-3 grid gap-2">
-                          {bundle.riskProfile.opportunities.slice(0, 3).map((opp) => (
-                            <div key={opp} className="rounded-lg border border-emerald-100 bg-emerald-50 px-3 py-2 text-sm text-emerald-800">
-                              {opp}
+                            <div className="mt-3 grid gap-2">
+                              {bundle.riskProfile.opportunities.slice(0, 3).map((opp) => (
+                                <div key={opp} className="rounded-lg border border-emerald-100 bg-emerald-50 px-3 py-2 text-sm text-emerald-800">
+                                  {opp}
+                                </div>
+                              ))}
                             </div>
-                          ))}
-                        </div>
+                          </>
+                        )}
                       </div>
                     </div>
                   </div>
+                  <ObservedDataPanel key={`observed-${bundle.industry.id}`} industryId={bundle.industry.id} />
                   <LeadingIndicatorsPanel indicators={bundle.indicators} />
                   <LaggingIndicatorsPanel indicators={bundle.indicators} />
-                  <AiReportPanel bundle={bundle} region={region} timeHorizon={timeHorizon} scenario={scenario} />
+                  <AiReportPanel key={`report-${bundle.industry.id}`} bundle={bundle} region={region} timeHorizon={timeHorizon} scenario={scenario} userKey={user?.email ?? ""} />
                 </main>
               </div>
             </div>
@@ -460,7 +445,7 @@ export default function Page() {
                   Launch MarketAnalytics360 for your next IC, earnings prep, or board update.
                 </h3>
                 <p className="text-lg text-slate-200">
-                  Bring your OpenRouter key, choose a sector, and generate professional-grade insight in a few clicks.
+                  Choose a sector, review the profile, and generate an AI report in a few clicks.
                 </p>
                 <div className="flex flex-wrap gap-3">
                   <a
@@ -486,19 +471,19 @@ export default function Page() {
                   </span>
                 </div>
                 <ul className="mt-3 space-y-2 text-slate-100">
-                  <li>• Paste your OpenRouter API key</li>
-                  <li>• Pick model and region/horizon</li>
-                  <li>• Generate report + trendline + top stories</li>
+                  <li>• Set the OpenRouter key and model on the server</li>
+                  <li>• Pick an industry and region/horizon</li>
+                  <li>• Generate and download the report</li>
                 </ul>
                 <div className="mt-4 rounded-lg border border-slate-800 bg-slate-950/40 px-3 py-2 text-xs text-emerald-100">
-                  No persistence of your prompts or outputs in the UI—bring your own key, keep control.
+                  The API key stays on the server. Prompts and outputs are not stored by the app.
                 </div>
               </div>
             </div>
           </div>
         </div>
       </section>
-      <AuthModal open={authOpen} mode={authMode} onClose={() => setAuthOpen(false)} onAuthed={handleAuth} />
+      <AuthModal open={authOpen} mode={authMode} onClose={() => setAuthOpen(false)} onDemoStart={startDemo} />
     </div>
   );
 }

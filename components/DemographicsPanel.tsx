@@ -1,18 +1,33 @@
 import { DemographicsProfile } from "../lib/domainTypes";
 import { Pie, PieChart, Cell, ResponsiveContainer, Tooltip } from "recharts";
+import { EmptyState, InfoStateBadge } from "./common/InfoState";
 
 const COLORS = ["#1F4B99", "#00B8A9", "#94A3B8", "#F59E0B", "#10B981"];
 
-export default function DemographicsPanel({ demographics }: { demographics: DemographicsProfile }) {
+export default function DemographicsPanel({ demographics }: { demographics: DemographicsProfile | null }) {
+  if (!demographics) {
+    return (
+      <div className="card p-4">
+        <div className="text-sm uppercase tracking-wide text-slate-500">Demographics</div>
+        <div className="mt-3">
+          <EmptyState title="No demographic profile yet" />
+        </div>
+      </div>
+    );
+  }
+
   const chartData = demographics.customerSegments.map((seg, idx) => ({
     name: seg.name,
-    value: seg.share ?? Math.max(5, Math.round(100 / demographics.customerSegments.length)),
+    value: seg.share,
     color: COLORS[idx % COLORS.length]
   }));
 
   return (
     <div className="card p-4">
-      <div className="text-sm uppercase tracking-wide text-slate-500">Demographics</div>
+      <div className="flex items-center justify-between gap-2">
+        <div className="text-sm uppercase tracking-wide text-slate-500">Demographics</div>
+        <InfoStateBadge state="estimated" />
+      </div>
       <div className="grid gap-4 md:grid-cols-2">
         <div>
           <div className="text-sm font-semibold text-slate-800">Customer segments</div>
@@ -22,10 +37,11 @@ export default function DemographicsPanel({ demographics }: { demographics: Demo
                 <span>
                   {seg.name} <span className="text-xs text-slate-500">({seg.type})</span>
                 </span>
-                <span className="text-xs font-semibold text-slate-600">{seg.share ?? "n/a"}%</span>
+                <span className="text-xs font-semibold text-slate-600">~{seg.share}%</span>
               </li>
             ))}
           </ul>
+          <p className="mt-2 text-xs text-slate-500">Shares are rough, uncited estimates.</p>
           <div className="mt-4">
             <div className="text-sm font-semibold text-slate-800">Regions</div>
             <div className="mt-2 flex flex-wrap gap-2">
@@ -42,7 +58,7 @@ export default function DemographicsPanel({ demographics }: { demographics: Demo
           <ResponsiveContainer width="100%" height="100%">
             <PieChart>
               <Pie data={chartData} dataKey="value" nameKey="name" innerRadius={40} outerRadius={80} paddingAngle={4}>
-                {chartData.map((entry, index) => (
+                {chartData.map((entry) => (
                   <Cell key={entry.name} fill={entry.color} />
                 ))}
               </Pie>

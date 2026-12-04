@@ -53,7 +53,7 @@ export interface Indicator {
   description: string;
   rationale: string;
   proxy?: string;
-  category: "Demand" | "Supply" | "Financial" | "Sentiment";
+  category: "Demand" | "Supply" | "Financial" | "Sentiment" | "Political";
 }
 
 export interface IndicatorSet {
@@ -72,8 +72,9 @@ export interface RiskOpportunityProfile {
 
 export interface IndustryDataBundle {
   industry: Industry;
-  demographics: DemographicsProfile;
-  macro: MacroEnvironment;
-  indicators: IndicatorSet;
-  riskProfile: RiskOpportunityProfile;
+  /** `null` means no data is on file for this industry. It is never filled with placeholders. */
+  demographics: DemographicsProfile | null;
+  macro: MacroEnvironment | null;
+  indicators: IndicatorSet | null;
+  riskProfile: RiskOpportunityProfile | null;
 }
