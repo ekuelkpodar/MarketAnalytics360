@@ -71,7 +71,7 @@ Phase 0 overlaps the start of Phase 1.
 
 ### Phase 0: stabilize the existing app (weeks 1–4)
 
-**Status: implemented.** Differences from the plan below: the AI "basket trend, company movers and top stories" snapshot was removed outright because it could only ever be invented; the mock charts on the indicator panels were removed; PDF and HTML export buttons were removed rather than wired (PDF moves to Phase 3); the sign-in modal became a labeled demo session with no password. Still open: `next` is on the latest 14.2 patch, but `npm audit` continues to report advisories that are only fixed in a newer major version, so a Next.js major upgrade is carried into Phase 1.
+**Status: implemented.** Differences from the plan below: the AI "basket trend, company movers and top stories" snapshot was removed outright because it could only ever be invented; the mock charts on the indicator panels were removed; PDF and HTML export buttons were removed rather than wired (PDF moves to Phase 3); the sign-in modal became a labeled demo session with no password. The Next.js major upgrade that was left open here was done in Phase 1.
 
 This is the blueprint's closing instruction: fix fallback data, authentication, secret handling, agent context, dependency security, export stubs, tests and CI before anything else.
 
@@ -108,7 +108,7 @@ Blueprint deliverables: secure backend, source catalog, taxonomy, first verified
 | UI: real series with source, freshness and stale warning | Done for the industry console. The OS page indicator hub is still sample data |
 | Managed auth, roles | Done in code for Supabase (`docs/SUPABASE.md`): email and password sign-in, session refresh, AI restricted to signed-in users, audit entries, roles table, row level security on every table. Verified against a stand-in auth server, not yet against a real Supabase project. No feature is restricted by role yet |
 | pgvector, object storage, FastAPI service | Not started. The web app reads Postgres directly for now; raw payloads are kept in Postgres |
-| Next.js major upgrade | Not started |
+| Next.js major upgrade | Done: Next.js 16 and React 19; `npm audit` reports no known vulnerabilities |
 
 | Workstream | Deliverables |
 |---|---|

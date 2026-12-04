@@ -124,8 +124,8 @@ describe("/api/industries/[id]/observed", () => {
   it("returns 404 for an unknown industry and not_connected without a database", async () => {
     vi.stubEnv("DATABASE_URL", "");
     const req = new Request("http://localhost/x");
-    expect((await GET(req, { params: { id: "nope" } })).status).toBe(404);
-    const res = await GET(req, { params: { id: "automotive" } });
+    expect((await GET(req, { params: Promise.resolve({ id: "nope" }) })).status).toBe(404);
+    const res = await GET(req, { params: Promise.resolve({ id: "automotive" }) });
     expect(await res.json()).toMatchObject({ status: "not_connected", naics: [] });
     vi.unstubAllEnvs();
   });

@@ -5,7 +5,7 @@ import { resetRateLimit } from "../lib/server/rateLimit";
 // null means Supabase is not configured at all (demo mode).
 let current: { user: { id: string; email: string } | null } | null = null;
 vi.mock("../lib/supabase/server", () => ({
-  createServerSupabase: () =>
+  createServerSupabase: async () =>
     current && {
       auth: { getUser: async () => ({ data: { user: current!.user }, error: current!.user ? null : new Error("no session") }) }
     }

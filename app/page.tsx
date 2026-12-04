@@ -1,4 +1,3 @@
-/* eslint-disable @next/next/no-img-element */
 "use client";
 
 import { useMemo, useState } from "react";
@@ -425,10 +424,10 @@ export default function Page() {
                       </div>
                     </div>
                   </div>
-                  <ObservedDataPanel industryId={bundle.industry.id} />
+                  <ObservedDataPanel key={`observed-${bundle.industry.id}`} industryId={bundle.industry.id} />
                   <LeadingIndicatorsPanel indicators={bundle.indicators} />
                   <LaggingIndicatorsPanel indicators={bundle.indicators} />
-                  <AiReportPanel bundle={bundle} region={region} timeHorizon={timeHorizon} scenario={scenario} userKey={user?.email ?? ""} />
+                  <AiReportPanel key={`report-${bundle.industry.id}`} bundle={bundle} region={region} timeHorizon={timeHorizon} scenario={scenario} userKey={user?.email ?? ""} />
                 </main>
               </div>
             </div>

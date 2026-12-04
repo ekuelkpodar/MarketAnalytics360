@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { getBrowserSupabase } from "../lib/supabase/browser";
 import { AppUser } from "../lib/useSession";
 
@@ -50,11 +50,6 @@ function AccountForm({ onClose }: { onClose: () => void }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
-
-  useEffect(() => {
-    setError(null);
-    setNotice(null);
-  }, [creating]);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -115,7 +110,13 @@ function AccountForm({ onClose }: { onClose: () => void }) {
           {busy ? "Working..." : creating ? "Create account" : "Sign in"}
         </button>
       </form>
-      <button onClick={() => setCreating((v) => !v)} className="mt-3 text-sm font-semibold text-emerald-700 hover:underline">
+      <button
+        onClick={() => {
+          setCreating((v) => !v);
+          setError(null);
+          setNotice(null);
+        }}
+        className="mt-3 text-sm font-semibold text-emerald-700 hover:underline">
         {creating ? "Already have an account? Sign in" : "New here? Create an account"}
       </button>
     </>

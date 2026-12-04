@@ -3,7 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { readSupabaseConfig } from "./lib/supabase/config";
 
 // Keeps the Supabase session cookie fresh. Does nothing when Supabase is not configured.
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const config = readSupabaseConfig();
   if (!config) return NextResponse.next();
 

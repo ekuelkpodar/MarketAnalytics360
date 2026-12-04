@@ -74,12 +74,6 @@ export default function AdvancedOS() {
   const valueChainMap = useMemo(() => getValueChainMap(focusIndustryId), [focusIndustryId]);
   const players = useMemo(() => getPlayersByIndustry(focusIndustryId), [focusIndustryId]);
 
-  // Agent output belongs to the industry it was generated for.
-  useEffect(() => {
-    setAgentResults([]);
-    setAgentError(null);
-  }, [focusIndustryId]);
-
   const selectedIndustryData = useMemo(
     () => compareSet.filter((c) => selectedIndustries.includes(c.id)),
     [selectedIndustries]
@@ -218,7 +212,12 @@ export default function AdvancedOS() {
           <select
             id="focus-industry"
             value={focusIndustryId}
-            onChange={(e) => setFocusIndustryId(e.target.value)}
+            onChange={(e) => {
+              setFocusIndustryId(e.target.value);
+              // Agent output belongs to the industry it was generated for.
+              setAgentResults([]);
+              setAgentError(null);
+            }}
             className="rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none"
           >
             {industries.map((i) => (

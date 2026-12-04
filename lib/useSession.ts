@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { getBrowserSupabase } from "./supabase/browser";
 
 export interface AppUser {
@@ -7,6 +7,42 @@ export interface AppUser {
 }
 
 const DEMO_KEY = "ma360_user";
+const DEMO_EVENT = "ma360-demo-session";
+
+// The demo session lives in localStorage; these let React read it as an external store.
+function subscribeDemo(onChange: () => void) {
+  window.addEventListener("storage", onChange);
+  window.addEventListener(DEMO_EVENT, onChange);
+  return () => {
+    window.removeEventListener("storage", onChange);
+    window.removeEventListener(DEMO_EVENT, onChange);
+  };
+}
+function readDemo(): string | null {
+  try {
+    return window.localStorage.getItem(DEMO_KEY);
+  } catch {
+    return null;
+  }
+}
+function writeDemo(value: string | null) {
+  try {
+    if (value === null) window.localStorage.removeItem(DEMO_KEY);
+    else window.localStorage.setItem(DEMO_KEY, value);
+  } catch {
+    // storage unavailable: the session will not survive a reload
+  }
+  window.dispatchEvent(new Event(DEMO_EVENT));
+}
+function parseDemo(raw: string | null): AppUser | null {
+  if (!raw) return null;
+  try {
+    const u = JSON.parse(raw);
+    return typeof u?.name === "string" ? { name: u.name, email: typeof u.email === "string" ? u.email : "" } : null;
+  } catch {
+    return null;
+  }
+}
 
 /**
  * The current session. With Supabase configured this is a real, verified account. Without it
@@ -15,56 +51,32 @@ const DEMO_KEY = "ma360_user";
 export function useSession() {
   const supabase = getBrowserSupabase();
   const mode: "supabase" | "demo" = supabase ? "supabase" : "demo";
-  const [user, setUser] = useState<AppUser | null>(null);
-  const [ready, setReady] = useState(false);
+
+  const demoRaw = useSyncExternalStore(subscribeDemo, readDemo, () => null);
+  const demoUser = useMemo(() => parseDemo(demoRaw), [demoRaw]);
+  const [account, setAccount] = useState<AppUser | null>(null);
 
   useEffect(() => {
-    if (!supabase) {
-      try {
-        const stored = localStorage.getItem(DEMO_KEY);
-        if (stored) setUser(JSON.parse(stored));
-      } catch {
-        setUser(null);
-      }
-      setReady(true);
-      return;
-    }
+    if (!supabase) return;
     // A leftover demo session must not look like a signed-in account.
-    try {
-      localStorage.removeItem(DEMO_KEY);
-    } catch {
-      // storage unavailable
-    }
+    writeDemo(null);
     const toUser = (u: { email?: string | null } | null | undefined): AppUser | null =>
       u ? { name: u.email?.split("@")[0] ?? "Account", email: u.email ?? "" } : null;
-    supabase.auth.getUser().then(({ data }) => {
-      setUser(toUser(data.user));
-      setReady(true);
-    });
-    const { data } = supabase.auth.onAuthStateChange((_event, session) => setUser(toUser(session?.user)));
+    supabase.auth.getUser().then(({ data }) => setAccount(toUser(data.user)));
+    const { data } = supabase.auth.onAuthStateChange((_event, session) => setAccount(toUser(session?.user)));
     return () => data.subscription.unsubscribe();
   }, [supabase]);
 
-  const startDemo = useCallback((u: AppUser) => {
-    try {
-      localStorage.setItem(DEMO_KEY, JSON.stringify(u));
-    } catch {
-      // continue without saving
-    }
-    setUser(u);
-  }, []);
+  const startDemo = useCallback((u: AppUser) => writeDemo(JSON.stringify(u)), []);
 
   const signOut = useCallback(async () => {
-    if (supabase) await supabase.auth.signOut();
-    else {
-      try {
-        localStorage.removeItem(DEMO_KEY);
-      } catch {
-        // ignore
-      }
+    if (supabase) {
+      await supabase.auth.signOut();
+      setAccount(null);
+    } else {
+      writeDemo(null);
     }
-    setUser(null);
   }, [supabase]);
 
-  return { mode, user, ready, startDemo, signOut };
+  return { mode, user: supabase ? account : demoUser, startDemo, signOut };
 }

@@ -18,9 +18,8 @@ export default function ObservedDataPanel({ industryId }: { industryId: string }
   const [activeCode, setActiveCode] = useState<string | null>(null);
 
   useEffect(() => {
+    // The parent remounts this panel (key = industry id), so it always starts in "loading".
     let cancelled = false;
-    setLoad({ state: "loading" });
-    setActiveCode(null);
     fetch(`/api/industries/${encodeURIComponent(industryId)}/observed`)
       .then(async (res) => {
         const data = (await res.json()) as IndustryObserved;

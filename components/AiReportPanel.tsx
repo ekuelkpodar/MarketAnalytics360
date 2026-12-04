@@ -39,11 +39,8 @@ export default function AiReportPanel({ bundle, region, timeHorizon, scenario, u
     getAiStatus().then(setAiStatus);
   }, [userKey]);
 
-  // A report belongs to the industry it was generated for.
-  useEffect(() => {
-    setResult("");
-    setError(null);
-  }, [bundle.industry.id]);
+  // A report belongs to the industry it was generated for: the parent remounts this panel
+  // (key = industry id) when the industry changes, which clears it.
 
   const context = buildIndustryContext(bundle, { region, timeHorizon, scenario, question });
 

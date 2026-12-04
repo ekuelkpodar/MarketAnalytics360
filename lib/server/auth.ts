@@ -20,7 +20,7 @@ export type AuthState =
  * before the profile exists, the user is a viewer.
  */
 export async function getAuthState(): Promise<AuthState> {
-  const supabase = createServerSupabase();
+  const supabase = await createServerSupabase();
   if (!supabase) return { mode: "demo", user: null };
   const { data, error } = await supabase.auth.getUser();
   if (error || !data.user) return { mode: "supabase", user: null };
