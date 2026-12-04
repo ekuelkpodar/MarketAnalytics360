@@ -27,12 +27,37 @@ but no authentication yet, so do not expose a deployment with a key to the publi
 - The `/os` page is a layout prototype. Sections marked "Illustrative sample" use made-up values.
 - AI output is generated from the profile only and is labeled as unverified.
 
+## Observed data (optional)
+The "Observed data" panel shows real U.S. employment, establishment and wage series by NAICS industry from
+the Bureau of Labor Statistics. It needs Postgres and one ingestion run. Without them the panel says the
+data backend is not connected and the rest of the app works as before.
+
+```bash
+docker compose up -d                                   # local Postgres 16
+export DATABASE_URL=postgresql://m360:m360@localhost:5432/m360
+cd pipeline
+uv run m360 setup                                      # schema, source registry, NAICS 2022, industry mapping
+uv run m360 ingest qcew --start 2022Q1                 # BLS QCEW, no key needed
+uv run m360 status                                     # freshness and row counts
+```
+Then start the web app with the same `DATABASE_URL` (add it to `.env.local`).
+
+Other jobs: `uv run m360 ingest bls` (CPI, payrolls, unemployment, earnings; set `BLS_API_KEY` because the
+keyless quota is small) and `uv run m360 ingest fred` (needs `FRED_API_KEY`; not yet run against the live API).
+
+- `db/migrations/` holds the schema. Every observation keeps the vintage it was first seen in, so revisions
+  never overwrite history.
+- `data/registry/sources.json` is the source registry: license, redistribution position, cadence, attribution.
+- `data/taxonomy/` holds NAICS 2022 and the mapping from the 93 profiles to NAICS codes, each marked
+  exact, partial or proxy. Four profiles have no NAICS equivalent.
+
 ## Checks
 ```bash
 npm run lint
 npm run typecheck
 npm test            # unit tests (Vitest)
 npm run build && npm run test:e2e   # browser smoke tests (Playwright)
+cd pipeline && uv run pytest        # pipeline tests; needs Postgres (TEST_DATABASE_URL)
 ```
 CI runs all of these on every push (`.github/workflows/ci.yml`).
 

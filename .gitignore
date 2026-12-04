@@ -11,3 +11,6 @@ yarn-error.log*
 test-results
 playwright-report
 tsconfig.tsbuildinfo
+.venv
+__pycache__
+.pytest_cache

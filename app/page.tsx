@@ -11,6 +11,7 @@ import MacroEnvironmentPanel from "../components/MacroEnvironmentPanel";
 import LeadingIndicatorsPanel from "../components/LeadingIndicatorsPanel";
 import LaggingIndicatorsPanel from "../components/LaggingIndicatorsPanel";
 import AiReportPanel from "../components/AiReportPanel";
+import ObservedDataPanel from "../components/ObservedDataPanel";
 import { getIndustriesList, getIndustryData, missingSections } from "../lib/dataLoader";
 import { Region, Scenario, TimeHorizon } from "../lib/domainTypes";
 import AuthModal from "../components/AuthModal";
@@ -439,6 +440,7 @@ export default function Page() {
                       </div>
                     </div>
                   </div>
+                  <ObservedDataPanel industryId={bundle.industry.id} />
                   <LeadingIndicatorsPanel indicators={bundle.indicators} />
                   <LaggingIndicatorsPanel indicators={bundle.indicators} />
                   <AiReportPanel bundle={bundle} region={region} timeHorizon={timeHorizon} scenario={scenario} />

@@ -1,0 +1,15 @@
+# Local Postgres for development: `docker compose up -d`, then
+#   DATABASE_URL=postgresql://m360:m360@localhost:5432/m360
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: m360
+      POSTGRES_PASSWORD: m360
+      POSTGRES_DB: m360
+    ports:
+      - "5432:5432"
+    volumes:
+      - m360-db:/var/lib/postgresql/data
+volumes:
+  m360-db:

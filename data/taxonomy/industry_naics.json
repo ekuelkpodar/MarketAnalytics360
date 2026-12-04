@@ -1,0 +1,1164 @@
+[
+  {
+    "industryId": "automotive",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "3361",
+        "fit": "partial"
+      },
+      {
+        "code": "3362",
+        "fit": "partial"
+      },
+      {
+        "code": "3363",
+        "fit": "partial"
+      }
+    ],
+    "note": "Manufacturing only. Dealers, financing and aftermarket service are classified elsewhere."
+  },
+  {
+    "industryId": "oil-gas-exploration-production",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "211",
+        "fit": "exact"
+      }
+    ]
+  },
+  {
+    "industryId": "pharmaceuticals",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "3254",
+        "fit": "exact"
+      }
+    ]
+  },
+  {
+    "industryId": "telecommunications",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "517",
+        "fit": "exact"
+      }
+    ]
+  },
+  {
+    "industryId": "electronics",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "334",
+        "fit": "exact"
+      }
+    ]
+  },
+  {
+    "industryId": "agriculture",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "11",
+        "fit": "exact"
+      }
+    ],
+    "note": "QCEW covers only part of agricultural employment; many farm workers and the self-employed are outside unemployment insurance coverage."
+  },
+  {
+    "industryId": "chemicals",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "325",
+        "fit": "exact"
+      }
+    ]
+  },
+  {
+    "industryId": "mining",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "212",
+        "fit": "exact"
+      }
+    ],
+    "note": "Mining except oil and gas."
+  },
+  {
+    "industryId": "food-beverage",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "311",
+        "fit": "partial"
+      },
+      {
+        "code": "312",
+        "fit": "partial"
+      }
+    ],
+    "note": "Manufacturing only. 312 also includes tobacco."
+  },
+  {
+    "industryId": "education",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "61",
+        "fit": "exact"
+      }
+    ],
+    "note": "Most education employment is in government-owned establishments, reported separately from private."
+  },
+  {
+    "industryId": "transportation-logistics",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "48-49",
+        "fit": "exact"
+      }
+    ]
+  },
+  {
+    "industryId": "utilities",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "22",
+        "fit": "partial"
+      },
+      {
+        "code": "562",
+        "fit": "partial"
+      }
+    ],
+    "note": "NAICS puts waste management (562) outside the utilities sector."
+  },
+  {
+    "industryId": "hospitality-tourism",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "72",
+        "fit": "partial"
+      },
+      {
+        "code": "5615",
+        "fit": "partial"
+      }
+    ]
+  },
+  {
+    "industryId": "professional-services",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "5411",
+        "fit": "partial"
+      },
+      {
+        "code": "5416",
+        "fit": "partial"
+      }
+    ],
+    "note": "Legal and management consulting only."
+  },
+  {
+    "industryId": "insurance",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "524",
+        "fit": "exact"
+      }
+    ]
+  },
+  {
+    "industryId": "aerospace-defense",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "3364",
+        "fit": "partial"
+      }
+    ],
+    "note": "Aerospace manufacturing only. Defense spans many other codes."
+  },
+  {
+    "industryId": "consumer-goods",
+    "naicsVersion": 2022,
+    "codes": [],
+    "note": "No NAICS category. The profile spans many manufacturing and retail codes."
+  },
+  {
+    "industryId": "media-entertainment",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "512",
+        "fit": "partial"
+      },
+      {
+        "code": "516",
+        "fit": "partial"
+      },
+      {
+        "code": "711",
+        "fit": "partial"
+      }
+    ]
+  },
+  {
+    "industryId": "renewable-energy",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "221114",
+        "fit": "partial"
+      },
+      {
+        "code": "221115",
+        "fit": "partial"
+      },
+      {
+        "code": "221116",
+        "fit": "partial"
+      },
+      {
+        "code": "221117",
+        "fit": "partial"
+      },
+      {
+        "code": "221111",
+        "fit": "partial"
+      }
+    ],
+    "note": "Power generation only. Equipment manufacturing and installation are classified elsewhere."
+  },
+  {
+    "industryId": "textiles-apparel",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "313",
+        "fit": "partial"
+      },
+      {
+        "code": "314",
+        "fit": "partial"
+      },
+      {
+        "code": "315",
+        "fit": "partial"
+      }
+    ]
+  },
+  {
+    "industryId": "forestry-paper-products",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "113",
+        "fit": "partial"
+      },
+      {
+        "code": "322",
+        "fit": "partial"
+      }
+    ]
+  },
+  {
+    "industryId": "commercial-services-supplies",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "561",
+        "fit": "proxy"
+      }
+    ],
+    "note": "Closest NAICS grouping; it is broader than the profile."
+  },
+  {
+    "industryId": "industrial-machinery",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "333",
+        "fit": "exact"
+      }
+    ]
+  },
+  {
+    "industryId": "packaging",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "3222",
+        "fit": "partial"
+      },
+      {
+        "code": "32616",
+        "fit": "partial"
+      },
+      {
+        "code": "33243",
+        "fit": "partial"
+      },
+      {
+        "code": "327213",
+        "fit": "partial"
+      }
+    ],
+    "note": "Packaging is split across paper, plastics, metal and glass manufacturing."
+  },
+  {
+    "industryId": "metals-mining",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "2122",
+        "fit": "partial"
+      },
+      {
+        "code": "331",
+        "fit": "partial"
+      }
+    ]
+  },
+  {
+    "industryId": "marine",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "483",
+        "fit": "exact"
+      }
+    ]
+  },
+  {
+    "industryId": "railroads",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "482",
+        "fit": "exact"
+      }
+    ],
+    "note": "Most railroad workers are covered by a separate unemployment insurance system, so QCEW reports little or no data for this code."
+  },
+  {
+    "industryId": "air-transportation",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "481",
+        "fit": "exact"
+      }
+    ]
+  },
+  {
+    "industryId": "space-industry",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "336414",
+        "fit": "partial"
+      },
+      {
+        "code": "336415",
+        "fit": "partial"
+      },
+      {
+        "code": "336419",
+        "fit": "partial"
+      }
+    ],
+    "note": "Space vehicle and missile manufacturing only. Launch services and satellite operators are classified elsewhere."
+  },
+  {
+    "industryId": "biotechnology",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "541714",
+        "fit": "partial"
+      },
+      {
+        "code": "325414",
+        "fit": "partial"
+      }
+    ]
+  },
+  {
+    "industryId": "information-services",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "519",
+        "fit": "partial"
+      },
+      {
+        "code": "518",
+        "fit": "partial"
+      }
+    ]
+  },
+  {
+    "industryId": "fishing-aquaculture",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "1141",
+        "fit": "partial"
+      },
+      {
+        "code": "1125",
+        "fit": "partial"
+      }
+    ],
+    "note": "QCEW covers only part of fishing employment."
+  },
+  {
+    "industryId": "tobacco",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "3122",
+        "fit": "exact"
+      }
+    ]
+  },
+  {
+    "industryId": "household-personal-products",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "3256",
+        "fit": "partial"
+      }
+    ]
+  },
+  {
+    "industryId": "luxury-goods",
+    "naicsVersion": 2022,
+    "codes": [],
+    "note": "No NAICS category. Luxury is a price tier, not an industry classification."
+  },
+  {
+    "industryId": "publishing",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "5131",
+        "fit": "exact"
+      }
+    ]
+  },
+  {
+    "industryId": "sporting-goods",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "33992",
+        "fit": "partial"
+      },
+      {
+        "code": "45911",
+        "fit": "partial"
+      }
+    ]
+  },
+  {
+    "industryId": "toys-games",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "33993",
+        "fit": "partial"
+      },
+      {
+        "code": "45912",
+        "fit": "partial"
+      }
+    ]
+  },
+  {
+    "industryId": "gambling",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "7132",
+        "fit": "partial"
+      },
+      {
+        "code": "72112",
+        "fit": "partial"
+      }
+    ]
+  },
+  {
+    "industryId": "art-auction",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "45992",
+        "fit": "partial"
+      }
+    ],
+    "note": "Art dealers only. Auction houses have no separate code."
+  },
+  {
+    "industryId": "music-industry",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "5122",
+        "fit": "partial"
+      }
+    ],
+    "note": "Recording and publishing only. Live performance and streaming are classified elsewhere."
+  },
+  {
+    "industryId": "photography",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "54192",
+        "fit": "exact"
+      }
+    ]
+  },
+  {
+    "industryId": "footwear",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "3162",
+        "fit": "partial"
+      },
+      {
+        "code": "4582",
+        "fit": "partial"
+      }
+    ]
+  },
+  {
+    "industryId": "cybersecurity",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "5415",
+        "fit": "proxy"
+      }
+    ],
+    "note": "No NAICS category. Computer systems design is the closest grouping and is much broader."
+  },
+  {
+    "industryId": "data-centers-hosting",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "518",
+        "fit": "exact"
+      }
+    ]
+  },
+  {
+    "industryId": "e-commerce",
+    "naicsVersion": 2022,
+    "codes": [],
+    "note": "NAICS 2022 removed the electronic shopping category; online retailers are classified by what they sell."
+  },
+  {
+    "industryId": "environmental-services-equipment",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "562",
+        "fit": "partial"
+      },
+      {
+        "code": "54162",
+        "fit": "partial"
+      }
+    ]
+  },
+  {
+    "industryId": "executive-legislative-offices",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "92114",
+        "fit": "exact"
+      }
+    ],
+    "note": "Government-owned; no private-sector data."
+  },
+  {
+    "industryId": "facility-services",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "5612",
+        "fit": "partial"
+      },
+      {
+        "code": "5617",
+        "fit": "partial"
+      }
+    ]
+  },
+  {
+    "industryId": "farming-crop-production",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "111",
+        "fit": "exact"
+      }
+    ],
+    "note": "QCEW covers only part of crop production employment."
+  },
+  {
+    "industryId": "fintech",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "522320",
+        "fit": "proxy"
+      }
+    ],
+    "note": "No NAICS category. Financial transaction processing is the closest code and covers only part of fintech."
+  },
+  {
+    "industryId": "freight-cargo-transportation",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "484",
+        "fit": "partial"
+      },
+      {
+        "code": "4885",
+        "fit": "partial"
+      },
+      {
+        "code": "492",
+        "fit": "partial"
+      }
+    ]
+  },
+  {
+    "industryId": "furniture",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "337",
+        "fit": "exact"
+      }
+    ]
+  },
+  {
+    "industryId": "heavy-electrical-equipment",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "3353",
+        "fit": "exact"
+      },
+      {
+        "code": "333611",
+        "fit": "partial"
+      }
+    ]
+  },
+  {
+    "industryId": "homebuilding",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "2361",
+        "fit": "exact"
+      }
+    ]
+  },
+  {
+    "industryId": "industrial-conglomerates",
+    "naicsVersion": 2022,
+    "codes": [],
+    "note": "No NAICS category. Conglomerates are classified by each establishment's own activity."
+  },
+  {
+    "industryId": "infrastructure-operations",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "4881",
+        "fit": "partial"
+      },
+      {
+        "code": "4883",
+        "fit": "partial"
+      },
+      {
+        "code": "48849",
+        "fit": "partial"
+      }
+    ]
+  },
+  {
+    "industryId": "it-services",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "5415",
+        "fit": "exact"
+      }
+    ]
+  },
+  {
+    "industryId": "jewelry-watchmaking",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "33991",
+        "fit": "partial"
+      },
+      {
+        "code": "45831",
+        "fit": "partial"
+      }
+    ]
+  },
+  {
+    "industryId": "legal-services",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "5411",
+        "fit": "exact"
+      }
+    ]
+  },
+  {
+    "industryId": "marine-ports-services",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "4883",
+        "fit": "exact"
+      }
+    ]
+  },
+  {
+    "industryId": "marketing-advertising",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "5418",
+        "fit": "exact"
+      }
+    ]
+  },
+  {
+    "industryId": "medical-devices",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "3391",
+        "fit": "partial"
+      },
+      {
+        "code": "334510",
+        "fit": "partial"
+      },
+      {
+        "code": "334517",
+        "fit": "partial"
+      }
+    ]
+  },
+  {
+    "industryId": "medical-equipment-supplies",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "3391",
+        "fit": "exact"
+      }
+    ]
+  },
+  {
+    "industryId": "motion-picture-video",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "5121",
+        "fit": "exact"
+      }
+    ]
+  },
+  {
+    "industryId": "nanotechnology",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "541713",
+        "fit": "partial"
+      }
+    ],
+    "note": "Research and development only."
+  },
+  {
+    "industryId": "natural-gas-distribution",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "2212",
+        "fit": "exact"
+      }
+    ]
+  },
+  {
+    "industryId": "non-metallic-mineral",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "327",
+        "fit": "exact"
+      }
+    ]
+  },
+  {
+    "industryId": "nursing-residential-care",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "623",
+        "fit": "exact"
+      }
+    ]
+  },
+  {
+    "industryId": "office-electronics",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "3341",
+        "fit": "proxy"
+      },
+      {
+        "code": "33331",
+        "fit": "proxy"
+      }
+    ],
+    "note": "No dedicated NAICS category; these are the closest broader codes."
+  },
+  {
+    "industryId": "oil-gas-equipment-services",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "213112",
+        "fit": "partial"
+      },
+      {
+        "code": "213111",
+        "fit": "partial"
+      },
+      {
+        "code": "333132",
+        "fit": "partial"
+      }
+    ]
+  },
+  {
+    "industryId": "oil-gas-refining-marketing",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "32411",
+        "fit": "partial"
+      },
+      {
+        "code": "4247",
+        "fit": "partial"
+      },
+      {
+        "code": "457",
+        "fit": "partial"
+      }
+    ]
+  },
+  {
+    "industryId": "online-media",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "51621",
+        "fit": "partial"
+      },
+      {
+        "code": "51929",
+        "fit": "partial"
+      }
+    ]
+  },
+  {
+    "industryId": "outsourcing-offshoring",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "5614",
+        "fit": "proxy"
+      }
+    ],
+    "note": "No NAICS category. Business support services is the closest grouping."
+  },
+  {
+    "industryId": "packaging-containers",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "3222",
+        "fit": "partial"
+      },
+      {
+        "code": "32616",
+        "fit": "partial"
+      },
+      {
+        "code": "33243",
+        "fit": "partial"
+      },
+      {
+        "code": "327213",
+        "fit": "partial"
+      }
+    ],
+    "note": "Packaging is split across paper, plastics, metal and glass manufacturing."
+  },
+  {
+    "industryId": "paints-coatings-adhesives",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "3255",
+        "fit": "exact"
+      }
+    ]
+  },
+  {
+    "industryId": "paper-forest-products",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "322",
+        "fit": "partial"
+      },
+      {
+        "code": "321",
+        "fit": "partial"
+      },
+      {
+        "code": "113",
+        "fit": "partial"
+      }
+    ]
+  },
+  {
+    "industryId": "personal-services",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "812",
+        "fit": "exact"
+      }
+    ]
+  },
+  {
+    "industryId": "pesticide-fertilizer-ag-chem",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "3253",
+        "fit": "exact"
+      }
+    ]
+  },
+  {
+    "industryId": "petroleum-coal-products",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "324",
+        "fit": "exact"
+      }
+    ]
+  },
+  {
+    "industryId": "plastics-rubber-products",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "326",
+        "fit": "exact"
+      }
+    ]
+  },
+  {
+    "industryId": "professional-commercial-equipment-distribution",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "4234",
+        "fit": "exact"
+      }
+    ]
+  },
+  {
+    "industryId": "public-transportation",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "485",
+        "fit": "exact"
+      }
+    ],
+    "note": "Much transit employment is in local-government-owned systems, reported separately from private."
+  },
+  {
+    "industryId": "publishing-broadcasting",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "513",
+        "fit": "partial"
+      },
+      {
+        "code": "516",
+        "fit": "partial"
+      }
+    ]
+  },
+  {
+    "industryId": "real-estate-management-development",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "531",
+        "fit": "partial"
+      },
+      {
+        "code": "2372",
+        "fit": "partial"
+      }
+    ]
+  },
+  {
+    "industryId": "recreational-vehicles",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "336214",
+        "fit": "partial"
+      },
+      {
+        "code": "336213",
+        "fit": "partial"
+      },
+      {
+        "code": "44121",
+        "fit": "partial"
+      }
+    ]
+  },
+  {
+    "industryId": "renewable-fuels",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "325193",
+        "fit": "partial"
+      }
+    ],
+    "note": "Ethanol only. Biodiesel has no separate code."
+  },
+  {
+    "industryId": "research-development-services",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "5417",
+        "fit": "exact"
+      }
+    ]
+  },
+  {
+    "industryId": "residential-services",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "5617",
+        "fit": "proxy"
+      },
+      {
+        "code": "8114",
+        "fit": "proxy"
+      }
+    ],
+    "note": "No NAICS category; these are the closest groupings."
+  },
+  {
+    "industryId": "restaurants",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "7225",
+        "fit": "exact"
+      }
+    ]
+  },
+  {
+    "industryId": "semiconductor-equipment",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "333242",
+        "fit": "exact"
+      }
+    ]
+  },
+  {
+    "industryId": "shipbuilding",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "3366",
+        "fit": "exact"
+      }
+    ]
+  },
+  {
+    "industryId": "saas",
+    "naicsVersion": 2022,
+    "codes": [
+      {
+        "code": "5132",
+        "fit": "partial"
+      },
+      {
+        "code": "518",
+        "fit": "partial"
+      }
+    ],
+    "note": "Software publishers and hosting; neither separates SaaS from other software."
+  }
+]

@@ -93,6 +93,23 @@ Exit criteria: no number appears on screen without being either sourced or label
 
 Blueprint deliverables: secure backend, source catalog, taxonomy, first verified datasets.
 
+**Status: data foundation in place; auth, the Next.js major upgrade and three datasets remain.**
+
+| Item | State |
+|---|---|
+| PostgreSQL schema with vintages, raw-record store, audit log | Done (`db/migrations/0001_foundation.sql`) |
+| Source registry with license and redistribution fields | Done (`data/registry/sources.json`) |
+| NAICS 2022 spine and mapping of all 93 profiles | Done; 89 mapped (exact, partial or proxy), 4 have no NAICS equivalent. ISIC, SIC and SOC crosswalks not started |
+| Ingestion pipeline (Python CLI, scheduled-job ready) | Done; no scheduler yet |
+| BLS QCEW (employment, establishments, wages by NAICS) | Done and loaded live, 2022 Q1 onward |
+| BLS headline series (CPI, payrolls, unemployment, earnings) | Job written and tested with fixtures; the keyless API quota blocked a live run, so it needs `BLS_API_KEY` |
+| FRED/ALFRED with source vintages | Job written and tested with fixtures; never run live (needs `FRED_API_KEY`) |
+| BEA and Census | Registered only; no ingestion job |
+| UI: real series with source, freshness and stale warning | Done for the industry console. The OS page indicator hub is still sample data |
+| Managed auth, roles | Not started; waiting on the hosting decision in section 8 |
+| pgvector, object storage, FastAPI service | Not started. The web app reads Postgres directly for now; raw payloads are kept in Postgres |
+| Next.js major upgrade | Not started |
+
 | Workstream | Deliverables |
 |---|---|
 | Backend | PostgreSQL with pgvector; a Python service (FastAPI) for ingestion and analytics; object storage for raw files. Managed auth (the blueprint lists Supabase Auth, Keycloak and Auth0) with roles and an audit log. |

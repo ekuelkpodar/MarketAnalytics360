@@ -10,17 +10,46 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: m360
+          POSTGRES_PASSWORD: m360
+          POSTGRES_DB: m360_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U m360" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgresql://m360:m360@localhost:5432/m360_test
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
+      - uses: astral-sh/setup-uv@v5
       - run: npm ci
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test
+      - name: Pipeline tests
+        working-directory: pipeline
+        run: uv run pytest -q
       - run: npm run build
       - run: npx playwright install --with-deps chromium
-      - run: npm run test:e2e
+      - name: Browser tests without a database
+        run: npm run test:e2e
+      - name: Seed the test database with the QCEW fixture
+        working-directory: pipeline
+        env:
+          DATABASE_URL: postgresql://m360:m360@localhost:5432/m360_test
+        run: |
+          psql "$DATABASE_URL" -c "drop schema public cascade; create schema public;"
+          uv run python scripts/seed_fixture.py
+      - name: Browser tests with a database
+        env:
+          E2E_DATABASE_URL: postgresql://m360:m360@localhost:5432/m360_test
+        run: npm run test:e2e

@@ -1,0 +1,117 @@
+{
+  "sources": [
+    {
+      "id": "census-naics",
+      "name": "North American Industry Classification System (NAICS) 2022",
+      "publisher": "U.S. Census Bureau",
+      "url": "https://www.census.gov/naics/",
+      "accessMethod": "Bulk file download",
+      "requiresKey": false,
+      "cost": "Free",
+      "coverage": "United States industry classification, 2-digit sectors to 6-digit industries",
+      "license": "U.S. government work",
+      "redistribution": "allowed",
+      "attribution": "U.S. Census Bureau, 2022 NAICS",
+      "notes": "Stored in data/taxonomy/naics_2022.csv.",
+      "status": "active"
+    },
+    {
+      "id": "bls",
+      "name": "Bureau of Labor Statistics",
+      "publisher": "U.S. Bureau of Labor Statistics",
+      "url": "https://www.bls.gov/",
+      "accessMethod": "QCEW open data CSV files; public data API v2 (JSON)",
+      "requiresKey": false,
+      "cost": "Free",
+      "coverage": "United States employment, wages, prices and productivity",
+      "license": "U.S. government work; BLS asks to be cited as the source",
+      "redistribution": "allowed",
+      "attribution": "U.S. Bureau of Labor Statistics",
+      "notes": "The public API allows 25 queries a day and 10 years per query without a registration key. A free key (BLS_API_KEY) raises both limits. BLS states that it cannot vouch for data or analyses derived from its data after retrieval.",
+      "status": "active"
+    },
+    {
+      "id": "fred",
+      "name": "FRED and ALFRED",
+      "publisher": "Federal Reserve Bank of St. Louis",
+      "url": "https://fred.stlouisfed.org/",
+      "accessMethod": "REST API (JSON)",
+      "requiresKey": true,
+      "cost": "Free",
+      "coverage": "Economic time series from many publishers, with historical vintages (ALFRED)",
+      "license": "FRED API terms of use; individual series can be owned by third parties",
+      "redistribution": "review",
+      "attribution": "Federal Reserve Bank of St. Louis, FRED, plus the original publisher of each series",
+      "notes": "Requires FRED_API_KEY. Review the API terms and each series' copyright notice before showing values to customers. The ingestion job is implemented but has not been run against the live API.",
+      "status": "planned"
+    },
+    {
+      "id": "bea",
+      "name": "Bureau of Economic Analysis",
+      "publisher": "U.S. Bureau of Economic Analysis",
+      "url": "https://www.bea.gov/",
+      "accessMethod": "REST API (JSON)",
+      "requiresKey": true,
+      "cost": "Free",
+      "coverage": "United States GDP, GDP by industry, input-output accounts",
+      "license": "U.S. government work",
+      "redistribution": "allowed",
+      "attribution": "U.S. Bureau of Economic Analysis",
+      "notes": "Requires a free API key. No ingestion job yet.",
+      "status": "planned"
+    },
+    {
+      "id": "census-econ",
+      "name": "Census economic data (County Business Patterns, Economic Census)",
+      "publisher": "U.S. Census Bureau",
+      "url": "https://www.census.gov/data/developers.html",
+      "accessMethod": "REST API (JSON)",
+      "requiresKey": true,
+      "cost": "Free",
+      "coverage": "United States establishment counts, employment and payroll by industry and geography",
+      "license": "U.S. government work",
+      "redistribution": "allowed",
+      "attribution": "U.S. Census Bureau",
+      "notes": "A free API key is required beyond light use. No ingestion job yet.",
+      "status": "planned"
+    }
+  ],
+  "datasets": [
+    {
+      "id": "naics-2022",
+      "sourceId": "census-naics",
+      "name": "NAICS 2022 codes and titles",
+      "description": "The 2022 NAICS structure: 2,125 codes from sector to 6-digit industry.",
+      "refreshCadence": "Every five years (next revision 2027)",
+      "staleAfterDays": 1900,
+      "methodologyUrl": "https://www.census.gov/naics/"
+    },
+    {
+      "id": "bls-qcew",
+      "sourceId": "bls",
+      "name": "Quarterly Census of Employment and Wages",
+      "description": "Employment, establishment counts and wages by NAICS industry and ownership, from unemployment insurance records. National level.",
+      "refreshCadence": "Quarterly, about five to six months after the quarter ends; earlier quarters are revised",
+      "staleAfterDays": 100,
+      "methodologyUrl": "https://www.bls.gov/cew/"
+    },
+    {
+      "id": "bls-timeseries",
+      "sourceId": "bls",
+      "name": "BLS headline series (CPI, payrolls, unemployment, earnings)",
+      "description": "National macro indicators from the Current Employment Statistics, Current Population Survey and Consumer Price Index programs.",
+      "refreshCadence": "Monthly",
+      "staleAfterDays": 45,
+      "methodologyUrl": "https://www.bls.gov/developers/"
+    },
+    {
+      "id": "fred-macro",
+      "sourceId": "fred",
+      "name": "FRED macro series with ALFRED vintages",
+      "description": "Core macro indicators with every published revision.",
+      "refreshCadence": "Varies by series (daily to quarterly)",
+      "staleAfterDays": 45,
+      "methodologyUrl": "https://fred.stlouisfed.org/docs/api/fred/"
+    }
+  ]
+}
