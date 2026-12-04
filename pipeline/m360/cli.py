@@ -4,7 +4,7 @@ from datetime import date
 
 from . import db, registry
 from .http import client
-from .sources import bls_timeseries, fred, qcew
+from .sources import bea, bls_timeseries, cbp, fred, qcew
 
 
 def _quarter(text: str) -> tuple[int, int]:
@@ -32,6 +32,10 @@ def main(argv: list[str] | None = None) -> None:
     b.add_argument("--start-year", type=int)
     f = which.add_parser("fred", help="FRED macro series with vintages (needs FRED_API_KEY)")
     f.add_argument("--series", nargs="+")
+    c = which.add_parser("cbp", help="Census County Business Patterns by NAICS (needs CENSUS_API_KEY)")
+    c.add_argument("--start-year", type=int, help="first year (default: five years back)")
+    c.add_argument("--end-year", type=int, help="last year (default: latest published)")
+    which.add_parser("bea", help="BEA value added by industry (needs BEA_API_KEY)")
 
     args = parser.parse_args(argv)
     with db.connect() as conn:
@@ -60,6 +64,10 @@ def main(argv: list[str] | None = None) -> None:
                     result = qcew.ingest(conn, http, start, args.end)
                 elif args.dataset == "bls":
                     result = bls_timeseries.ingest(conn, http, args.start_year)
+                elif args.dataset == "cbp":
+                    result = cbp.ingest(conn, http, args.start_year, args.end_year)
+                elif args.dataset == "bea":
+                    result = bea.ingest(conn, http)
                 else:
                     result = fred.ingest(conn, http, args.series)
     print(json.dumps(result, indent=2, default=str))

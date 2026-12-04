@@ -104,7 +104,8 @@ Blueprint deliverables: secure backend, source catalog, taxonomy, first verified
 | BLS QCEW (employment, establishments, wages by NAICS) | Done and loaded live, 2022 Q1 onward |
 | BLS headline series (CPI, payrolls, unemployment, earnings) | Job written and tested with fixtures; the keyless API quota blocked a live run, so it needs `BLS_API_KEY` |
 | FRED/ALFRED with source vintages | Job written and tested with fixtures; never run live (needs `FRED_API_KEY`) |
-| BEA and Census | Registered only; no ingestion job |
+| Census County Business Patterns (establishments, employment, payroll by NAICS) | Job written and tested with fixtures; never run live (needs `CENSUS_API_KEY`). Coded in NAICS 2017, so it needs a 2017 to 2022 concordance before it can sit beside QCEW in the UI |
+| BEA GDP by industry (annual value added) | Job written and tested with fixtures; never run live (needs `BEA_API_KEY`). BEA industry codes are not NAICS, so it needs a reviewed crosswalk before it is linked to profiles |
 | UI: real series with source, freshness and stale warning | Done for the industry console. The OS page indicator hub is still sample data |
 | Managed auth, roles | Done in code for Supabase (`docs/SUPABASE.md`): email and password sign-in, session refresh, AI restricted to signed-in users, audit entries, roles table, row level security on every table. Verified against a stand-in auth server, not yet against a real Supabase project. No feature is restricted by role yet |
 | pgvector, object storage, FastAPI service | Not started. The web app reads Postgres directly for now; raw payloads are kept in Postgres |

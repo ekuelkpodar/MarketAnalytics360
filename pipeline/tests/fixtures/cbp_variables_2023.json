@@ -1,0 +1,31 @@
+{
+ "variables": {
+  "NAICS2017": {
+   "label": "2017 NAICS code"
+  },
+  "ESTAB": {
+   "label": "Number of establishments"
+  },
+  "EMP": {
+   "label": "Number of employees"
+  },
+  "EMP_N": {
+   "label": "Noise range for number of employees"
+  },
+  "PAYANN": {
+   "label": "Annual payroll ($1,000)"
+  },
+  "PAYANN_N": {
+   "label": "Noise range for annual payroll"
+  },
+  "LFO": {
+   "label": "Legal form of organization code"
+  },
+  "EMPSZES": {
+   "label": "Employment size of establishments code"
+  },
+  "YEAR": {
+   "label": "Year"
+  }
+ }
+}

@@ -43,7 +43,10 @@ uv run m360 status                                     # freshness and row count
 Then start the web app with the same `DATABASE_URL` (add it to `.env.local`).
 
 Other jobs: `uv run m360 ingest bls` (CPI, payrolls, unemployment, earnings; set `BLS_API_KEY` because the
-keyless quota is small) and `uv run m360 ingest fred` (needs `FRED_API_KEY`; not yet run against the live API).
+keyless quota is small) and `uv run m360 ingest fred` (needs `FRED_API_KEY`), `uv run m360 ingest cbp` (Census County Business Patterns;
+needs `CENSUS_API_KEY`) and `uv run m360 ingest bea` (BEA value added by industry; needs `BEA_API_KEY`).
+All three keys are free. The FRED, Census and BEA jobs are tested with fixtures and have not yet been run
+against the live APIs. Their data is stored but not yet shown in the app.
 
 - `db/migrations/` holds the schema. Every observation keeps the vintage it was first seen in, so revisions
   never overwrite history.
