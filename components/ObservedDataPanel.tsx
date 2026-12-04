@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import classNames from "classnames";
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { IndustryObserved, NaicsBlock, NaicsFit, ObservedSeries } from "../lib/observedTypes";
-import { formatPeriod, formatValue, MEASURE_LABELS, yearOverYear } from "../lib/observedFormat";
+import { AnnualBlock, DatasetInfo, IndustryObserved, NaicsBlock, NaicsFit, ObservedSeries } from "../lib/observedTypes";
+import { displayUnit, formatPeriod, formatValue, MEASURE_LABELS, noiseText, yearOverYear } from "../lib/observedFormat";
 import { EmptyState, InfoStateBadge } from "./common/InfoState";
 
 const FIT_TEXT: Record<NaicsFit, { label: string; detail: string; className: string }> = {
@@ -117,7 +117,88 @@ function Body({ data, activeCode, onSelect }: { data: IndustryObserved; activeCo
           The publisher does not state a release date in these files, so the date each value was retrieved is recorded instead.
         </div>
       )}
+
+      {data.annualDataset && active.annual && <AnnualSection block={active} annual={active.annual} dataset={data.annualDataset} naicsVersion={data.naicsVersion} />}
     </div>
+  );
+}
+
+/** Census County Business Patterns for the selected category. */
+function AnnualSection({ block, annual, dataset, naicsVersion }: { block: NaicsBlock; annual: AnnualBlock; dataset: DatasetInfo; naicsVersion: number }) {
+  const [showTable, setShowTable] = useState(false);
+  const older = annual.links.filter((l) => l.version !== naicsVersion);
+  const partial = older.filter((l) => l.relation === "partial");
+  const equivalent = older.find((l) => l.relation === "equivalent");
+  return (
+    <section className="space-y-3 border-t border-slate-200 pt-3" data-testid="annual-section" aria-label="County Business Patterns">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <div className="text-sm font-semibold text-slate-800">Annual business counts</div>
+          <div className="text-xs text-slate-600">Census County Business Patterns: establishments, mid-March employment and annual payroll, United States</div>
+        </div>
+        {annual.series.length > 0 && (
+          <button onClick={() => setShowTable((v) => !v)} className="rounded border border-slate-200 px-2 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50">
+            {showTable ? "Show charts" : "Show as table"}
+          </button>
+        )}
+      </div>
+
+      {!dataset.lastSuccess ? (
+        <EmptyState title="County Business Patterns has not been loaded">
+          No Census data is on file yet. Run the <code>cbp</code> ingestion job (see README) to show it here.
+        </EmptyState>
+      ) : (
+        <>
+          {dataset.isStale && (
+            <div role="alert" className="rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-xs text-amber-900" data-testid="annual-stale-warning">
+              <span className="font-semibold">This data may be out of date.</span> It was last refreshed on {dataset.lastSuccess.slice(0, 10)}, more than{" "}
+              {dataset.staleAfterDays} days ago.
+            </div>
+          )}
+          {annual.series.length > 0 ? (
+            <>
+              {equivalent && (
+                <p className="text-xs text-slate-600" data-testid="annual-match">
+                  Census codes these years in NAICS {equivalent.version}.{" "}
+                  {equivalent.code === block.code
+                    ? `NAICS ${equivalent.version} ${equivalent.code} covers the same businesses as NAICS ${naicsVersion} ${block.code}.`
+                    : `NAICS ${equivalent.version} ${equivalent.code} (${equivalent.title}) was renumbered to NAICS ${naicsVersion} ${block.code} and covers the same businesses.`}
+                </p>
+              )}
+              <div className="grid gap-3 md:grid-cols-3">
+                {annual.series.map((s) =>
+                  showTable ? <SeriesTable key={s.measure} series={s} testPrefix="annual-" /> : <SeriesChart key={s.measure} series={s} testPrefix="annual-" />
+                )}
+              </div>
+            </>
+          ) : partial.length > 0 ? (
+            <EmptyState title={`Not shown for NAICS ${block.code}: the category changed in ${naicsVersion}`}>
+              Census codes these years in NAICS {partial[0].version}, where this category did not exist in the same form. The closest older{" "}
+              {partial.length === 1 ? "category is" : "categories are"}{" "}
+              {partial
+                .slice(0, 4)
+                .map((l) => `${l.code} ${l.title}`)
+                .join("; ")}
+              {partial.length > 4 ? `; and ${partial.length - 4} more` : ""}. Each covers a different set of businesses, so their values are not shown as if they were
+              this category.
+            </EmptyState>
+          ) : (
+            <EmptyState title={`No published Census values for NAICS ${block.code}`}>
+              Census holds no disclosed national values for this category. Nothing is estimated in their place.
+            </EmptyState>
+          )}
+          <div className="border-t border-slate-100 pt-2 text-xs text-slate-500" data-testid="annual-source">
+            Source: {dataset.attribution},{" "}
+            <a className="underline" href={dataset.methodologyUrl ?? dataset.sourceUrl} target="_blank" rel="noreferrer">
+              {dataset.name}
+            </a>
+            . Last refreshed {dataset.lastSuccess.slice(0, 10)}. Published {dataset.refreshCadence.toLowerCase()}. Employment is for the pay period that includes
+            March 12. Census changes employment and payroll values by a small random amount and withholds values that would identify a single business. These
+            counts come from a different program than the BLS figures above and will not match them.
+          </div>
+        </>
+      )}
+    </section>
   );
 }
 
@@ -141,18 +222,19 @@ function NaicsCharts({ block }: { block: NaicsBlock }) {
   );
 }
 
-function SeriesHeader({ series }: { series: ObservedSeries }) {
+function SeriesHeader({ series, testPrefix = "" }: { series: ObservedSeries; testPrefix?: string }) {
   const last = series.points[series.points.length - 1];
   const yoy = yearOverYear(series.points);
   const revised = series.points.filter((p) => p.revisions > 0).length;
+  const noise = noiseText(last.flag);
   return (
     <div>
       <div className="text-sm font-semibold text-slate-800">{MEASURE_LABELS[series.measure]}</div>
-      <div className="mt-1 text-2xl font-semibold text-slate-900" data-testid={`latest-${series.measure}`}>
+      <div className="mt-1 text-2xl font-semibold text-slate-900" data-testid={`${testPrefix}latest-${series.measure}`}>
         {formatValue(series.measure, last.value)}
       </div>
       <div className="text-xs text-slate-500">
-        {formatPeriod(last.period, series.frequency)} · {series.unit}
+        {formatPeriod(last.period, series.frequency)} · {displayUnit(series)}
       </div>
       <div className="mt-1 flex flex-wrap items-center gap-1 text-xs text-slate-600">
         {yoy === null ? (
@@ -168,27 +250,30 @@ function SeriesHeader({ series }: { series: ObservedSeries }) {
         )}
       </div>
       {revised > 0 && <div className="mt-1 text-xs text-slate-500">{revised} value(s) revised by the publisher since first stored.</div>}
+      {noise && <div className="mt-1 text-xs text-slate-500">{noise}.</div>}
     </div>
   );
 }
 
-function SeriesChart({ series }: { series: ObservedSeries }) {
+function SeriesChart({ series, testPrefix }: { series: ObservedSeries; testPrefix?: string }) {
   const data = series.points.map((p) => ({ ...p, label: formatPeriod(p.period, series.frequency) }));
   return (
     <div className="rounded-lg border border-slate-100 bg-slate-50 p-3">
-      <SeriesHeader series={series} />
+      <SeriesHeader series={series} testPrefix={testPrefix} />
       <div className="mt-2 h-32" role="img" aria-label={`${MEASURE_LABELS[series.measure]} over time`}>
         <ResponsiveContainer width="100%" height="100%">
           <LineChart data={data} margin={{ top: 4, right: 4, bottom: 0, left: 0 }}>
             <CartesianGrid stroke="#e2e8f0" vertical={false} />
             <XAxis dataKey="label" tickLine={false} axisLine={false} tick={{ fontSize: 10, fill: "#64748b" }} minTickGap={40} />
             <YAxis
-              width={44}
+              width={series.measure === "annual_payroll" ? 56 : 44}
               tickLine={false}
               axisLine={false}
               tick={{ fontSize: 10, fill: "#64748b" }}
               domain={["auto", "auto"]}
-              tickFormatter={(v: number) => Intl.NumberFormat("en-US", { notation: "compact" }).format(v)}
+              tickFormatter={(v: number) =>
+                series.measure === "annual_payroll" ? formatValue(series.measure, v) : Intl.NumberFormat("en-US", { notation: "compact" }).format(v)
+              }
             />
             <Tooltip formatter={(v: number) => [formatValue(series.measure, Number(v)), MEASURE_LABELS[series.measure]]} />
             <Line type="linear" dataKey="value" stroke="#1F4B99" strokeWidth={2} dot={false} isAnimationActive={false} />
@@ -200,10 +285,10 @@ function SeriesChart({ series }: { series: ObservedSeries }) {
   );
 }
 
-function SeriesTable({ series }: { series: ObservedSeries }) {
+function SeriesTable({ series, testPrefix }: { series: ObservedSeries; testPrefix?: string }) {
   return (
     <div className="rounded-lg border border-slate-100 bg-slate-50 p-3">
-      <SeriesHeader series={series} />
+      <SeriesHeader series={series} testPrefix={testPrefix} />
       <div className="mt-2 max-h-40 overflow-y-auto">
         <table className="w-full text-xs">
           <thead className="text-left text-slate-500">

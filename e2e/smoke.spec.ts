@@ -22,7 +22,8 @@ test("main console: demo session, missing data shown as missing, no key in the b
   await page.getByPlaceholder(/search|filter/i).first().fill("Aerospace");
   await page.getByRole("button", { name: /Aerospace/ }).first().click();
   await expect(page.getByTestId("coverage-note")).toContainText("0 of 4 detail sections");
-  await expect(page.locator("#live-console [data-empty-state]")).toHaveCount(6);
+  // With a database there is one more: the Census section has nothing for this category either.
+  await expect(page.locator("#live-console [data-empty-state]")).toHaveCount(HAS_DB ? 7 : 6);
   await expect(page.getByText("Mass market consumers")).toHaveCount(0);
 
   // AI is server-configured; with no key the button is disabled and there is nowhere to type one.
@@ -78,9 +79,39 @@ test("observed data: real series with source and mapping, or an honest empty sta
   await expect(panel.getByTestId("observed-source")).toContainText("U.S. Bureau of Labor Statistics");
   await expect(panel.getByTestId("stale-warning")).toHaveCount(0);
 
-  // A mapped code the fixture holds nothing for shows an empty state, not zeros.
+  // County Business Patterns sits below, matched through the NAICS concordance. The Census values
+  // are the synthetic test extract in pipeline/tests/fixtures/cbp_us_synthetic.json.
+  const annual = panel.getByTestId("annual-section");
+  await expect(annual.getByTestId("annual-match")).toContainText("NAICS 2017 3361 covers the same businesses as NAICS 2022 3361");
+  await expect(annual.getByTestId("annual-latest-establishments")).toHaveText("408");
+  await expect(annual.getByTestId("annual-latest-employment_mid_march")).toHaveText("153,000");
+  await expect(annual.getByTestId("annual-latest-annual_payroll")).toHaveText("$12.24B");
+  await expect(annual).toContainText("+2.0% vs. a year earlier");
+  await expect(annual).toContainText("Census noise applied to this value: 2% to under 5%");
+  await expect(annual.getByTestId("annual-source")).toContainText("U.S. Census Bureau");
+  await expect(annual.getByTestId("annual-stale-warning")).toHaveCount(0);
+  await annual.getByRole("button", { name: "Show as table" }).click();
+  await expect(annual.getByRole("cell", { name: "150,000" })).toBeVisible();
+
+  // A mapped code the fixtures hold nothing for shows empty states, not zeros.
   await panel.getByRole("tab", { name: /NAICS 3362/ }).click();
   await expect(panel).toContainText("No published values for NAICS 3362");
+  await expect(annual).toContainText("No published Census values for NAICS 3362");
+
+  // Census withheld employment and payroll for this one: only the establishment count appears.
+  await panel.getByRole("tab", { name: /NAICS 3363/ }).click();
+  await expect(annual.getByTestId("annual-latest-establishments")).toHaveText("5,100");
+  await expect(annual.getByTestId("annual-latest-employment_mid_march")).toHaveCount(0);
+  await expect(annual.getByTestId("annual-latest-annual_payroll")).toHaveCount(0);
+
+  // Shoe retailers were reorganised in NAICS 2022. Census has 2017-coded shoe store values on
+  // file, and they must not be shown as if they were the 2022 category.
+  await page.getByPlaceholder("Search industries...").fill("Footwear");
+  await page.getByRole("button", { name: /^Footwear/ }).first().click();
+  await panel.getByRole("tab", { name: /NAICS 4582/ }).click();
+  await expect(annual).toContainText("Not shown for NAICS 4582");
+  await expect(annual).toContainText("4482 Shoe Stores");
+  await expect(annual.locator('[data-testid^="annual-latest-"]')).toHaveCount(0);
 
   // A profile with no NAICS equivalent says so.
   await page.getByPlaceholder("Search industries...").fill("E-commerce");

@@ -3,11 +3,26 @@ import { ObservedPoint, ObservedSeries } from "./observedTypes";
 export const MEASURE_LABELS: Record<ObservedSeries["measure"], string> = {
   employment: "Employment",
   establishments: "Establishments",
-  avg_weekly_wage: "Average weekly wage"
+  avg_weekly_wage: "Average weekly wage",
+  employment_mid_march: "Employment (mid-March)",
+  annual_payroll: "Annual payroll"
 };
+
+/** Census publishes payroll in thousands of dollars; it is shown in dollars, abbreviated. */
+export function displayUnit(series: Pick<ObservedSeries, "measure" | "unit">): string {
+  return series.measure === "annual_payroll" ? "USD, abbreviated" : series.unit;
+}
+
+const NOISE: Record<string, string> = { G: "under 2%", H: "2% to under 5%", J: "5% or more" };
+/** Census changes each published value by a small random amount to protect businesses. */
+export function noiseText(flag: string | null | undefined): string | null {
+  return flag && NOISE[flag] ? `Census noise applied to this value: ${NOISE[flag]}` : null;
+}
 
 export function formatValue(measure: ObservedSeries["measure"], value: number): string {
   if (measure === "avg_weekly_wage") return `$${value.toLocaleString("en-US")}`;
+  if (measure === "annual_payroll")
+    return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", notation: "compact", maximumSignificantDigits: 4 }).format(value * 1000);
   return value.toLocaleString("en-US");
 }
 

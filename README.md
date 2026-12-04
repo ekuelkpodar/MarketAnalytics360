@@ -46,7 +46,7 @@ Other jobs: `uv run m360 ingest bls` (CPI, payrolls, unemployment, earnings; set
 keyless quota is small) and `uv run m360 ingest fred` (needs `FRED_API_KEY`), `uv run m360 ingest cbp` (Census County Business Patterns;
 needs `CENSUS_API_KEY`) and `uv run m360 ingest bea` (BEA value added by industry; needs `BEA_API_KEY`).
 All three keys are free. The FRED, Census and BEA jobs are tested with fixtures and have not yet been run
-against the live APIs. Their data is stored but not yet shown in the app.
+against the live APIs. County Business Patterns appears in the industry console once loaded; FRED and BEA data is stored but not yet shown.
 
 - `db/migrations/` holds the schema. Every observation keeps the vintage it was first seen in, so revisions
   never overwrite history.
