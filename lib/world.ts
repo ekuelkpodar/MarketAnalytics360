@@ -537,3 +537,24 @@ export function standardGroups(countries: Country[]): CountryGroup[] {
   }
   return [...by.values()].sort((a, b) => a.id.localeCompare(b.id));
 }
+
+// ---------- units and ticks ----------
+
+/** Turn "thousand persons" or "million EUR" into a plain count and the unit that is left. */
+export function plainUnit(value: number, unit: string): { value: number; unit: string } {
+  const m = /^(thousand|million)\s+(.*)$/.exec(unit);
+  return m ? { value: value * (m[1] === "thousand" ? 1e3 : 1e6), unit: m[2] } : { value, unit };
+}
+
+/** Round tick values (1, 2, 5 times a power of ten) that fall inside a positive range, for a ratio scale. */
+export function ratioTicks(min: number, max: number): number[] {
+  if (!(min > 0) || !(max > min)) return [];
+  const out: number[] = [];
+  for (let power = Math.floor(Math.log10(min)); power <= Math.ceil(Math.log10(max)); power++) {
+    for (const step of [1, 2, 5]) {
+      const tick = step * 10 ** power;
+      if (tick >= min && tick <= max) out.push(tick);
+    }
+  }
+  return out;
+}

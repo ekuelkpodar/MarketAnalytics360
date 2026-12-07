@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { CartesianGrid, ResponsiveContainer, Scatter, ScatterChart, Tooltip, XAxis, YAxis, ZAxis } from "recharts";
 import {
-  correlation, CountryGroup, formatIndicator, formatWorldPeriod, Indicator, INDICATOR_CATEGORIES, INDICATORS, pairCountries, ScatterPoint, SERIES_COLORS, WorldOverview
+  correlation, CountryGroup, ratioTicks, formatIndicator, formatWorldPeriod, Indicator, INDICATOR_CATEGORIES, INDICATORS, pairCountries, ScatterPoint, SERIES_COLORS, WorldOverview
 } from "../../lib/world";
 import { EmptyState, InfoStateBadge } from "../common/InfoState";
 
@@ -35,6 +35,10 @@ export default function ScatterSection({
     () => correlation(points.map((p) => ({ x: logX ? Math.log(p.x) : p.x, y: logY ? Math.log(p.y) : p.y }))),
     [points, logX, logY]
   );
+  const ticks = (key: "x" | "y") => {
+    const t = ratioTicks(Math.min(...points.map((p) => p[key])), Math.max(...points.map((p) => p[key])));
+    return t.length >= 3 ? t : undefined;
+  };
   const marked = [...new Set([...(selected ? [selected] : []), ...compare])];
   const rest = points.filter((p) => !marked.includes(p.iso3));
   const fx = (v: number) => formatIndicator(x.format, v);
@@ -101,9 +105,9 @@ export default function ScatterSection({
               <ResponsiveContainer width="100%" height={380}>
                 <ScatterChart margin={{ top: 8, right: 24, bottom: 28, left: 8 }}>
                   <CartesianGrid stroke="#e2e8f0" />
-                  <XAxis type="number" dataKey="x" name={x.short} scale={logX ? "log" : "linear"} domain={["auto", "auto"]} tickCount={8} tickFormatter={fx} tick={{ fontSize: 11, fill: "#64748b" }} tickLine={false} axisLine={{ stroke: "#cbd5e1" }}
+                  <XAxis type="number" dataKey="x" name={x.short} scale={logX ? "log" : "linear"} domain={["auto", "auto"]} ticks={logX ? ticks("x") : undefined} tickCount={8} tickFormatter={fx} tick={{ fontSize: 11, fill: "#64748b" }} tickLine={false} axisLine={{ stroke: "#cbd5e1" }}
                     label={{ value: `${x.label} (${x.unit})${logX ? ", ratio scale" : ""}`, position: "insideBottom", offset: -16, fontSize: 11, fill: "#475569" }} />
-                  <YAxis type="number" dataKey="y" name={y.short} scale={logY ? "log" : "linear"} domain={["auto", "auto"]} tickFormatter={fy} tick={{ fontSize: 11, fill: "#64748b" }} tickLine={false} axisLine={false} width={72}
+                  <YAxis type="number" dataKey="y" name={y.short} scale={logY ? "log" : "linear"} domain={["auto", "auto"]} ticks={logY ? ticks("y") : undefined} tickFormatter={fy} tick={{ fontSize: 11, fill: "#64748b" }} tickLine={false} axisLine={false} width={72}
                     />
                   <ZAxis range={[40, 40]} />
                   <Tooltip

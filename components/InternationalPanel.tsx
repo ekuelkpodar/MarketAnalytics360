@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { IndustryInternational, InternationalTable } from "../lib/international";
+import { plainUnit } from "../lib/world";
 import { EmptyState, InfoStateBadge } from "./common/InfoState";
 
 type Load = { state: "loading" } | { state: "failed" } | { state: "done"; data: IndustryInternational };
@@ -17,7 +18,7 @@ function Table({ table, country }: { table: InternationalTable; country: string 
     <div className="rounded-lg border border-slate-200 p-3" data-testid={`international-${table.measure}-${table.level}`}>
       <div className="text-sm font-semibold text-slate-800">{what}: {table.scope.title}</div>
       <div className="text-[11px] text-slate-500">
-        ISIC {table.level} {table.scope.code} · {table.unit} · {table.rows.length} countries report it; the {Math.min(TOP, table.rows.length)} largest are listed
+        ISIC {table.level} {table.scope.code} · {plainUnit(0, table.unit).unit} · {table.rows.length} countries report it; the {Math.min(TOP, table.rows.length)} largest are listed
       </div>
       <table className="mt-2 w-full text-left text-xs">
         <thead className="text-slate-500"><tr><th className="py-1">Country</th><th className="py-1 text-right">Value</th><th className="py-1 text-right">Share of its total</th><th className="py-1 text-right">Year</th></tr></thead>
@@ -25,7 +26,7 @@ function Table({ table, country }: { table: InternationalTable; country: string 
           {rows.map((r) => (
             <tr key={r.iso3} className={r.iso3 === country ? "border-t border-slate-200 bg-sky-50 font-medium" : "border-t border-slate-100"}>
               <td className="py-1 pl-1 text-slate-900">{r.name}{r.flag ? <span className="text-slate-500"> ({r.flag.toLowerCase()})</span> : null}</td>
-              <td className="py-1 text-right tabular-nums">{number(r.value)}</td>
+              <td className="py-1 text-right tabular-nums">{number(plainUnit(r.value, table.unit).value)}</td>
               <td className="py-1 text-right tabular-nums text-slate-700">{r.share != null ? `${r.share.toFixed(1)}%` : "not on file"}</td>
               <td className="py-1 pr-1 text-right text-slate-600">{r.year}</td>
             </tr>

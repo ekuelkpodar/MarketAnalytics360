@@ -3,7 +3,7 @@ import { buildWorldEvidence } from "../lib/evidence";
 import { comparableDivision } from "../lib/international";
 import { fuelShock, marketShock, propagateCost } from "../lib/scenarios";
 import {
-  conditionOf, correlation, CountryDetail, CountrySeries, CountryValue, indicatorById, INDICATORS, median, pairCountries, scoreAgainst, standardGroups,
+  conditionOf, correlation, CountryDetail, CountrySeries, CountryValue, indicatorById, INDICATORS, median, pairCountries, plainUnit, ratioTicks, scoreAgainst, standardGroups,
   subtractSeries, unusualMove, WorldPoint
 } from "../lib/world";
 import { alertFires } from "../components/world/Watchlist";
@@ -202,5 +202,18 @@ describe("facts for a question about countries", () => {
     expect(facts[3].text).toContain("United States (10.0%)");
     expect(facts.some((f) => f.text.includes("China"))).toBe(false); // no share without a total
     expect(facts.some((f) => f.text.includes("81"))).toBe(false); // not one of the facts sent
+  });
+});
+
+describe("units and ticks", () => {
+  it("writes scaled units out in full", () => {
+    expect(plainUnit(59.5, "thousand persons")).toEqual({ value: 59500, unit: "persons" });
+    expect(plainUnit(2, "million EUR, current prices")).toEqual({ value: 2e6, unit: "EUR, current prices" });
+    expect(plainUnit(3, "% of GDP")).toEqual({ value: 3, unit: "% of GDP" });
+  });
+
+  it("picks round ticks for a ratio scale", () => {
+    expect(ratioTicks(1300, 60000)).toEqual([2000, 5000, 10000, 20000, 50000]);
+    expect(ratioTicks(-1, 10)).toEqual([]);
   });
 });

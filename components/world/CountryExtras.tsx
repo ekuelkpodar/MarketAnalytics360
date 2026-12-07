@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { DatasetInfo } from "../../lib/observedTypes";
-import { Condition, CONDITIONS_METHOD, CountryIndustries, CountryTrade, formatIndicator, formatWorldPeriod, Scorecard, TradeSide } from "../../lib/world";
+import { Condition, CONDITIONS_METHOD, CountryIndustries, CountryTrade, formatIndicator, formatWorldPeriod, plainUnit, Scorecard, TradeSide } from "../../lib/world";
 import { InfoStateBadge } from "../common/InfoState";
 
 const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", notation: "compact", maximumSignificantDigits: 3 });
@@ -184,7 +184,7 @@ export function IndustriesPanel({ items }: { items: CountryIndustries[] }) {
           <div key={it.measure} className="rounded-lg border border-slate-200 p-3">
             <div className="flex items-baseline justify-between gap-2">
               <span className="text-sm font-semibold text-slate-800">{it.measure === "employment" ? "Employment" : "Gross value added"}, {it.year}</span>
-              <span className="text-xs text-slate-600">{it.total != null ? `${formatIndicator("number", it.total)} ${it.unit}` : it.unit}</span>
+              <span className="text-xs text-slate-600">{it.total != null ? `${formatIndicator("number", plainUnit(it.total, it.unit).value)} ${plainUnit(0, it.unit).unit}` : plainUnit(0, it.unit).unit}</span>
             </div>
             <div className="mt-1 text-[11px] font-semibold uppercase tracking-wide text-slate-500">{it.total != null ? "Share of the total" : "Level"}, largest first</div>
             <Bars rows={it.rows.slice(0, 10).map((r) => ({ key: r.code, label: `${r.title}${r.flag ? ` (${r.flag.toLowerCase()})` : ""}`, value: r.value, share: r.share }))} />

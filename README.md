@@ -37,30 +37,89 @@ only through BEA industries that equal it, add up to it, or (with a warning) con
 
 ![Suppliers and customers of motor vehicle manufacturing](docs/screenshots/linkages.png)
 
-**World view (`/world`).** Country-level data for about 215 economies: growth, prices, labor, external
-accounts and the structure of output (World Bank), estimates and five-year projections (IMF), central bank
-policy rates and exchange rates (BIS), and monthly commodity prices (World Bank).
+**World view (`/world`).** Country-level data for about 215 economies from seven publishers, none needing a key:
 
-- A tile for every economy, colored by the chosen indicator, with the world and group totals above it.
+- Annual: growth, prices, labor, external accounts, public finances, people, energy and emissions, innovation,
+  tariffs and governance (World Bank); estimates and five-year projections (IMF).
+- Monthly and quarterly: consumer price inflation, quarterly GDP growth, unemployment, industrial production,
+  leading indicators, policy rates, exchange rates, real house prices and private credit (BIS, OECD).
+- Goods trade by partner and product group for 169 reporting countries (World Bank WITS).
+- Employment by industry for most countries (ILOSTAT) and value added by industry for Europe (Eurostat).
+
+A map colors every economy by the chosen indicator, with the world and group totals above it. The same values
+are available as tiles and as a table.
+
 - "As known on": pick a date to see the values this app held then, leaving out later revisions.
-- Download the current view as CSV. Save views in the browser. The address bar holds the view, so it can be shared.
+- Narrow the page to a World Bank region or income group, or to a group you make yourself.
+- Download the current view as CSV, print it or save it as PDF. Save views and a watchlist in the browser.
+  The address bar holds the view, so it can be shared.
 
-![World view: real GDP growth by economy](docs/screenshots/world-heatmap.png)
+![World map: real GDP growth by economy](docs/screenshots/world-map.png)
 
-Select an economy for its indicators, the IMF's projections (dashed, labeled "Forecast"), a growth-cycle
-position (derived, with the method shown), and the structure of output with a path down to the industry
-profiles in each sector through NAICS and ISIC.
+Select an economy for the full picture. "Where things stand now" sets the latest monthly and quarterly
+readings beside a year earlier and the ten-year average:
+
+![Current conditions for Germany](docs/screenshots/world-conditions.png)
+
+A scorecard places the economy among its peers (same World Bank income group), with the middle value and rank
+calculated here:
+
+![Germany beside its peers](docs/screenshots/world-scorecard.png)
+
+Goods trade by partner and product group, as the country reported it:
+
+![Germany's goods trade](docs/screenshots/world-trade.png)
+
+Where people work and where output comes from, by broad industry:
+
+![Germany by industry](docs/screenshots/world-industries.png)
+
+The panel also holds every indicator with a trend line, the IMF's projections (dashed, labeled "Forecast"), a
+growth-cycle position (derived, with the method shown), and a path down to the industry profiles in each
+sector through NAICS and ISIC.
 
 ![Country panel for Germany](docs/screenshots/world-country.png)
+
+Put any two indicators against each other. The correlation is calculated here and the text says plainly
+that a pattern is not a cause.
+
+![Income and life expectancy](docs/screenshots/world-scatter.png)
 
 Compare up to five economies on one axis, as published or indexed to 100.
 
 ![Comparing economies](docs/screenshots/world-compare.png)
 
-"What changed" lists policy rate moves, large commodity price moves and publisher revisions, calculated from
-stored values with no commentary added.
+"What changed" lists policy rate moves, large commodity price moves, monthly moves far outside a series' own
+history, and publisher revisions. All are calculated from stored values with no commentary added.
 
 ![What changed and commodity prices](docs/screenshots/world-changes.png)
+
+"Ask about these countries" sends a question to a language model together with the figures on file for the
+selected countries, and lists those figures under the answer. It needs the AI settings below and has not
+been run against a live model yet.
+
+**What-if scenarios (`/scenarios`).** Simple arithmetic on observed figures, labeled "Hypothetical", with every
+assumption listed beside the result. None is a forecast.
+
+- If fuel prices change: the first-round effect on each economy's fuel trade balance, as a share of GDP.
+- If a market buys less: which economies depend most on selling goods to it, and what a fall would be worth.
+- If an input gets dearer: which U.S. industries see costs rise most, directly and through their suppliers.
+
+![Fuel price scenario](docs/screenshots/scenario-fuel.png)
+
+![Input cost scenario](docs/screenshots/scenario-input.png)
+
+**Data and coverage (`/data`).** What each indicator means and where it comes from, when each dataset was last
+refreshed and when the next refresh is due, how much is on file for each country, and the addresses that
+return the same figures as JSON for your own tools.
+
+![Datasets and freshness](docs/screenshots/data-freshness.png)
+
+**Other countries in the industry console.** Each profile shows the matching international industry in other
+countries. International statistics are coarser than the profiles, so the panel names the wider industry the
+figures are for.
+
+![Pharmaceuticals abroad](docs/screenshots/international.png)
 
 **OS page (`/os`).** A layout prototype for the wider product. Sections marked "Illustrative sample" use
 made-up values and say so.
@@ -109,7 +168,9 @@ export DATABASE_URL=postgresql://m360:m360@localhost:5432/m360
 cd pipeline
 uv run m360 setup                                      # schema, source registry, NAICS, crosswalks, industry mapping
 uv run m360 ingest qcew --start 2022Q1                 # BLS QCEW, no key needed
-uv run m360 ingest global                              # countries, World Bank, IMF, BIS, commodity prices; no key
+uv run m360 ingest global                              # countries, World Bank, IMF, BIS, OECD, commodity prices; no key
+uv run m360 ingest industry-intl                       # ILOSTAT and Eurostat industry data; no key
+uv run m360 ingest trade                               # goods trade for every reporter; no key, about an hour
 uv run m360 ingest io                                  # BEA input-output use table; no key
 uv run m360 status                                     # freshness and row counts
 ```
@@ -119,7 +180,9 @@ Then start the web app with the same `DATABASE_URL` (add it to `.env.local`).
 | Job | Data | Key | Status |
 |---|---|---|---|
 | `m360 ingest qcew` | BLS employment, establishments and wages by NAICS | none | Run live; shown in the console |
-| `m360 ingest global` | Countries; World Bank indicators and commodity prices; IMF World Economic Outlook; BIS policy rates and exchange rates | none | Run live; shown in the world view |
+| `m360 ingest global` | Countries; World Bank indicators and commodity prices; IMF World Economic Outlook; BIS policy rates and exchange rates; the monthly and quarterly BIS and OECD series (`m360 ingest current` runs those alone) | none | Run live; shown in the world view |
+| `m360 ingest industry-intl` | ILOSTAT employment by industry; Eurostat value added and employment by industry | none | Run live; shown in the world view and the console |
+| `m360 ingest trade` | World Bank WITS goods trade by partner and product group | none | Run live; shown in the world view and the scenarios |
 | `m360 ingest io` | BEA input-output use table, 2017 benchmark | none | Run live; shown in the console |
 | `m360 ingest cbp` | Census County Business Patterns | `CENSUS_API_KEY` | Tested with fixtures only; shown in the console once loaded |
 | `m360 ingest bea` | BEA value added by industry | `BEA_API_KEY` | Tested with fixtures only; shown in the console once loaded |
@@ -132,9 +195,15 @@ All keys are free. Set them as environment variables; never commit them.
 industry jobs weekly. It does nothing until the repository has an `INGEST_DATABASE_URL` secret; keyed jobs run
 only when their key is also a secret. It can be started by hand with a list of jobs.
 
-**Not built yet.** Trade flows between countries (UN Comtrade and WTO need keys), industry-level data for
-other countries (OECD, Eurostat, UNIDO, ILOSTAT), email or push alerts, and saved views tied to an account
-(they are kept in the browser).
+**Not built yet.**
+
+- Email or push alerts, and watchlists or saved views tied to an account. The watchlist and saved views live
+  in the browser and are checked when the page opens.
+- Nowcasts. None is shown because none has been tested against simple baselines.
+- Cross-border lending and investment, services trade, and trade in value added (multi-country input-output).
+- Industry data below the broad sector outside Europe (UNIDO), and firm-level data anywhere.
+- Scenarios that follow a shock past the first round (prices, demand, exchange rates).
+- A public API with keys and rate limits. The JSON addresses listed on `/data` are open and read-only.
 
 How the data is kept honest:
 
@@ -148,7 +217,9 @@ How the data is kept honest:
 - `data/taxonomy/isic_rev4.csv` and `naics_2022_to_isic_4.csv` are the international classification and the
   Census link to it from NAICS 2022.
 - `data/registry/global_indicators.json` lists the country indicators and says whether each is observed,
-  estimated by the publisher, or a forecast.
+  estimated by the publisher, a forecast, or calculated here from two others.
+- `data/geo/world_110m.json` holds the map outlines (Natural Earth, public domain); the script beside it
+  rebuilds them.
 - `data/taxonomy/bea_industries.csv` and `bea_naics_2017.csv` are BEA's industry codes and their NAICS codes.
   Each BEA industry is marked `equivalent`, `broader`, `narrower` or `overlap` against each NAICS code.
 
@@ -166,6 +237,8 @@ sign-in, AI is disabled unless `ALLOW_UNAUTHENTICATED_AI=true`. See `docs/SUPABA
 - Year-over-year changes are calculated from observed values and labeled "Derived".
 - IMF projections are labeled "Forecast"; the World Bank's modelled unemployment and population figures are
   labeled "Estimated".
+- Scenario results are labeled "Hypothetical" and list their assumptions; they are arithmetic, not forecasts.
+- Trade figures are goods only, as declared by the reporting country.
 - The `/os` page is mostly illustrative sample data, labeled as such; its "Global macro" section is real.
 
 ## Checks
