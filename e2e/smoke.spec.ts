@@ -16,8 +16,8 @@ test("main console: demo session, missing data shown as missing, no key in the b
 
   // Automotive has full detail on file.
   await expect(page.getByTestId("coverage-note")).toContainText("All profile sections are on file");
-  // Without a database the observed-data and linkages panels each say so.
-  await expect(page.locator("#live-console [data-empty-state]")).toHaveCount(HAS_DB ? 0 : 2);
+  // Without a database the observed-data, linkages and other-countries panels each say so.
+  await expect(page.locator("#live-console [data-empty-state]")).toHaveCount(HAS_DB ? 0 : 3);
   if (HAS_DB) {
     // Suppliers and customers come from BEA's benchmark table; the shares are calculated, so the panel is "derived".
     const linkages = page.getByTestId("linkages-panel");
@@ -27,6 +27,13 @@ test("main console: demo session, missing data shown as missing, no key in the b
     await expect(linkages.getByTestId("linkages-suppliers")).toContainText("Motor vehicle metal stamping");
     await expect(linkages.getByTestId("linkages-customers")).toContainText("final use");
     await expect(linkages.getByTestId("linkages-source")).toContainText("Benchmark year 2017");
+
+    // Abroad, the profile can only be shown as the whole of manufacturing, and the panel says so.
+    const abroad = page.getByTestId("international-panel");
+    await expect(abroad.getByTestId("international-scope")).toContainText("wider industry than the profile");
+    await expect(abroad.getByTestId("international-employment-section")).toContainText("Manufacturing");
+    await abroad.getByTestId("international-country").selectOption("DEU");
+    await expect(abroad.locator("tr.bg-sky-50")).toContainText("Germany");
   }
 
   // An industry without detail shows empty states, not generic numbers.
@@ -34,7 +41,7 @@ test("main console: demo session, missing data shown as missing, no key in the b
   await page.getByRole("button", { name: /Aerospace/ }).first().click();
   await expect(page.getByTestId("coverage-note")).toContainText("0 of 4 detail sections");
   // With a database there are two more: the Census and BEA sections have nothing for this category either.
-  await expect(page.locator("#live-console [data-empty-state]")).toHaveCount(HAS_DB ? 8 : 7);
+  await expect(page.locator("#live-console [data-empty-state]")).toHaveCount(HAS_DB ? 8 : 8);
   await expect(page.getByText("Mass market consumers")).toHaveCount(0);
 
   // AI is server-configured; with no key the button is disabled and there is nowhere to type one.
@@ -181,6 +188,9 @@ test("world view: country values, drill-down, comparison and labels", async ({ p
   // The seeded extract holds real published values for 13 economies and four groups.
   const overview = page.getByTestId("world-overview");
   await expect(overview.locator('[data-info-state="observed"]')).toBeVisible();
+  // The map is the default layout; tiles and the table list every economy.
+  await expect(page.getByTestId("world-map").locator('path[data-iso3="DEU"] title')).toContainText("Germany:");
+  await page.getByTestId("display-tiles").click();
   await expect(page.locator("[data-testid=world-tiles] button")).toHaveCount(13);
   await expect(page.getByTestId("world-aggregates")).toContainText("World");
   await expect(overview.getByTestId("world-source")).toContainText("World Bank");
@@ -188,12 +198,44 @@ test("world view: country values, drill-down, comparison and labels", async ({ p
   // Drill into a country: derived cycle position with its method, projections labeled as forecasts.
   await page.locator('[data-testid=world-tiles] button[data-iso3="DEU"]').click();
   const country = page.getByTestId("country-panel");
-  await expect(country.getByRole("heading", { name: "Germany" })).toBeVisible();
+  await expect(country.getByRole("heading", { name: "Germany", exact: true })).toBeVisible();
   await expect(page.getByTestId("cycle-position").locator('[data-info-state="derived"]')).toBeVisible();
   await expect(page.getByTestId("cycle-position")).toContainText("ten-year average");
   await expect(country.locator('[data-info-state="forecast"]').first()).toBeVisible();
   await expect(page.getByTestId("outlook-chart")).toContainText("projections, not measurements");
   await expect(page).toHaveURL(/country=DEU/);
+
+  // Monthly and quarterly readings, the peer scorecard, trade and industry structure.
+  await expect(page.getByTestId("country-conditions")).toContainText("a year earlier");
+  await expect(page.getByTestId("country-conditions").locator('[data-info-state="derived"]')).toBeVisible();
+  await expect(page.getByTestId("country-trade")).toContainText("United States");
+  await expect(page.getByTestId("country-trade")).toContainText("goods, 2023");
+  await expect(page.getByTestId("country-industries")).toContainText("Manufacturing");
+  await expect(page.getByTestId("country-industries")).toContainText("Gross value added");
+  await expect(page.getByTestId("country-scorecard")).toContainText("beside its peers: High income");
+  await expect(page.getByTestId("country-scorecard")).toContainText(/\d of 5/);
+
+  // Watching an indicator keeps it in a list in this browser.
+  await page.getByTestId("watch-button").click();
+  await expect(page.getByTestId("watchlist")).toContainText("Germany: GDP growth");
+  await expect(page.getByTestId("watchlist")).toContainText("No change");
+
+  // Two indicators against each other: a calculation, with a table behind the chart.
+  const scatter = page.getByTestId("scatter-panel");
+  await expect(scatter.locator('[data-info-state="derived"]')).toBeVisible();
+  await expect(scatter.getByTestId("scatter-summary")).toContainText("13 economies have both values");
+  await scatter.getByRole("button", { name: "Show table" }).click();
+  await expect(scatter.getByTestId("scatter-table")).toContainText("Germany");
+
+  // A calculated indicator is labeled as such.
+  await page.getByTestId("indicator-select").selectOption("real_policy_rate");
+  await expect(page.getByTestId("world-overview").locator('[data-info-state="derived"]')).toBeVisible();
+  await page.getByTestId("indicator-select").selectOption("gdp_growth");
+
+  // Narrowing to a group shows its middle value.
+  await page.getByTestId("group-select").selectOption("income:High income");
+  await expect(page.getByTestId("group-summary")).toContainText("middle value");
+  await page.getByTestId("group-select").selectOption("");
 
   // Down to industry profiles through ISIC, and from there to the console.
   await page.getByTestId("country-structure").getByRole("button", { name: /Show \d+ industry profiles?/ }).nth(1).click();
@@ -222,4 +264,46 @@ test("world view: country values, drill-down, comparison and labels", async ({ p
   expect(csv.headers()["content-type"]).toContain("text/csv");
   expect(await csv.text()).toContain("DEU,Germany");
   expect(errors).toEqual([]);
+});
+
+test("scenarios: every result is labeled hypothetical and states its assumptions", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.goto("/scenarios");
+  await expect(page.getByRole("heading", { name: "What-if scenarios" })).toBeVisible();
+  if (!HAS_DB) {
+    await expect(page.locator("[data-empty-state]")).toContainText("Data backend not connected");
+    expect(errors).toEqual([]);
+    return;
+  }
+  for (const id of ["scenario-fuel", "scenario-market", "scenario-input"]) {
+    await expect(page.getByTestId(id).locator('[data-info-state="hypothetical"]')).toBeVisible();
+    await expect(page.getByTestId(id)).toContainText("What this assumes");
+  }
+  // Fuel: a net exporter gains from dearer fuel and loses when the sign flips.
+  const nigeria = page.getByTestId("fuel-table").locator("tr", { hasText: "Nigeria" });
+  await expect(nigeria).toContainText("+");
+  await page.getByTestId("fuel-pct").fill("-20");
+  await expect(nigeria).toContainText("−");
+  // A market buying less: Mexico depends most on the United States among the seeded economies.
+  await expect(page.getByTestId("market-table").locator("tbody tr").first()).toContainText("Mexico");
+  // Input costs through the U.S. supply chain.
+  await expect(page.getByTestId("input-table").locator("tbody tr").first()).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("data page: dictionary without a database; freshness and coverage with one", async ({ page }) => {
+  await page.goto("/data");
+  await expect(page.getByTestId("data-dictionary")).toContainText("Real GDP growth");
+  await expect(page.getByTestId("data-dictionary").locator('[data-info-state="derived"]').first()).toBeVisible();
+  await expect(page.getByTestId("data-api")).toContainText("/api/world");
+  if (!HAS_DB) {
+    await expect(page.locator("[data-empty-state]")).toContainText("Data backend not connected");
+    await expect(page.getByTestId("data-coverage")).toHaveCount(0);
+    return;
+  }
+  await expect(page.getByTestId("data-freshness")).toContainText("World Development Indicators");
+  await page.getByTestId("coverage-filter").fill("germ");
+  await expect(page.getByTestId("data-coverage").locator("tbody tr")).toHaveCount(1);
+  await expect(page.getByTestId("data-coverage").locator("tbody tr")).toContainText("Yes");
 });

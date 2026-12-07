@@ -2,7 +2,7 @@ import { IndustryLinkages } from "./linkages";
 import { formatMillions } from "./linkages";
 import { formatPeriod, formatValue, MEASURE_LABELS, yearOverYear } from "./observedFormat";
 import { IndustryObserved, ObservedSeries } from "./observedTypes";
-import { CompareResult, formatIndicator, formatWorldPeriod, WorldPulse } from "./world";
+import { CompareResult, CountryDetail, formatIndicator, formatWorldPeriod, WorldPulse } from "./world";
 
 /** One fact handed to the model, with where it came from. */
 export interface Evidence {
@@ -127,7 +127,64 @@ export function buildEvidence(input: {
     }
   }
 
-  return out.slice(0, MAX_ITEMS).map((e, i) => ({ id: `S${i + 1}`, ...e }));
+  return numbered(out);
+}
+
+const numbered = (items: Omit<Evidence, "id">[]): Evidence[] => items.slice(0, MAX_ITEMS).map((e, i) => ({ id: `S${i + 1}`, ...e }));
+
+export const WORLD_EVIDENCE_RULES = `A "Official data" section follows the question. Rules:
+- Its items are official statistics and calculations on them. Quote their figures and no other figures; if you do not have a figure, say it is not on file.
+- After every figure you use, give the item's id in square brackets, for example [S3].
+- Items marked "forecast" are the publisher's projections; say so when you use them.
+- Items marked "derived" were calculated from official values by this application.
+- Do not calculate new figures from the items, and do not extend them to other periods or countries.
+- Trade figures are goods only, as declared by the reporting country.`;
+
+/** Indicators that go to the model for each country: the picture a reader would ask about first. */
+const COUNTRY_FACTS = [
+  "gdp_usd", "gdp_per_capita_ppp", "population", "weo_gdp_growth", "gdp_growth_quarterly", "cpi_inflation", "unemployment_monthly", "policy_rate", "real_policy_rate",
+  "current_account_gdp", "weo_gov_debt_gdp", "weo_fiscal_balance_gdp", "private_credit_gdp", "trade_gdp", "age_65_plus"
+];
+
+/** Facts about countries for a question on the world page. Nothing is added that is not on file. */
+export function buildWorldEvidence(details: CountryDetail[]): Evidence[] {
+  const out: Omit<Evidence, "id">[] = [];
+  const perCountry = Math.max(6, Math.floor(MAX_ITEMS / Math.max(1, details.length)));
+  for (const d of details) {
+    if (d.status !== "ok" || !d.country) continue;
+    const mine: Omit<Evidence, "id">[] = [];
+    const name = d.country.name;
+    for (const id of COUNTRY_FACTS) {
+      const s = d.series.find((x) => x.indicator.id === id);
+      if (!s) continue;
+      const dataset = d.datasets.find((x) => x.id === s.indicator.dataset);
+      const source = `${s.indicator.derived ? "Calculated from " : ""}${dataset ? `${dataset.attribution}, ${dataset.name}` : s.indicator.dataset}`;
+      const actual = s.points.filter((p) => !p.forecast);
+      const last = actual[actual.length - 1];
+      if (last) {
+        mine.push({
+          text: `${name}: ${shortName(s.indicator.short)} was ${formatIndicator(s.indicator.format, last.value)} (${s.unit}) in ${formatWorldPeriod(last.period, s.frequency)}.`,
+          source,
+          kind: s.indicator.infoState === "forecast" ? "estimated" : s.indicator.infoState
+        });
+      }
+      const projected = s.points.find((p) => p.forecast);
+      if (projected) {
+        mine.push({ text: `${name}: ${shortName(s.indicator.short)} is projected at ${formatIndicator(s.indicator.format, projected.value)} in ${formatWorldPeriod(projected.period, s.frequency)}.`, source, kind: "forecast" });
+      }
+    }
+    if (d.trade?.dataset) {
+      const source = `Calculated from ${d.trade.dataset.attribution}, ${d.trade.dataset.name}`;
+      for (const [word, side] of [["exports", d.trade.exports], ["imports", d.trade.imports]] as const) {
+        const top = side.partners.filter((p) => p.share != null).slice(0, 4);
+        if (top.length) mine.push({ text: `${name}: largest partners for goods ${word} in ${d.trade.year}, as a share of the total: ${top.map((p) => `${p.name} (${p.share!.toFixed(1)}%)`).join("; ")}.`, source, kind: "derived" });
+        const goods = side.products.filter((p) => p.share != null).slice(0, 3);
+        if (goods.length) mine.push({ text: `${name}: largest product groups in goods ${word} in ${d.trade.year}: ${goods.map((p) => `${p.name} (${p.share!.toFixed(1)}%)`).join("; ")}.`, source, kind: "derived" });
+      }
+    }
+    out.push(...mine.slice(0, perCountry));
+  }
+  return numbered(out);
 }
 
 export function renderEvidence(evidence: Evidence[]): string {

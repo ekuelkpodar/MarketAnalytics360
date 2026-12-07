@@ -11,7 +11,7 @@ const pts = (start: number, values: number[], forecastFrom?: number): WorldPoint
 describe("indicator catalog", () => {
   it("has unique ids and says what kind of number each is", () => {
     expect(new Set(INDICATORS.map((i) => i.id)).size).toBe(INDICATORS.length);
-    for (const i of INDICATORS) expect(["observed", "estimated", "forecast"]).toContain(i.infoState);
+    for (const i of INDICATORS) expect(["observed", "estimated", "forecast", "derived"]).toContain(i.infoState);
     expect(INDICATORS.filter((i) => i.dataset === "imf-weo").every((i) => i.infoState === "forecast")).toBe(true);
     expect(INDICATORS.find((i) => i.id === "unemployment")?.infoState).toBe("estimated");
   });

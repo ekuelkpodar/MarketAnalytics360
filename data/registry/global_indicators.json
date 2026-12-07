@@ -266,6 +266,24 @@
       "description": "The central bank's main policy interest rate at the end of the month, as compiled by the Bank for International Settlements."
     },
     {
+      "id": "real_policy_rate",
+      "label": "Policy rate after inflation",
+      "short": "Real policy rate",
+      "unit": "% per year",
+      "format": "rate",
+      "category": "Rates and currencies",
+      "dataset": "bis-policy-rates",
+      "sourceCode": "policy rate − consumer price inflation",
+      "infoState": "derived",
+      "derived": {
+        "minus": [
+          "policy_rate",
+          "cpi_inflation"
+        ]
+      },
+      "description": "The central bank policy rate minus consumer price inflation over the previous twelve months, for months where both are published. Calculated here from two BIS series; a rough guide to how tight policy is, not a published statistic."
+    },
+    {
       "id": "usd_exchange_rate",
       "label": "Exchange rate, local currency per US dollar",
       "short": "Currency per USD",

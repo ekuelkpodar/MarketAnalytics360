@@ -60,7 +60,7 @@ def seed_global(conn) -> None:
                 conn,
                 dataset,
                 [
-                    store.SeriesDef(r["key"], r["name"], r["measure"], r["unit"], r["frequency"], r["geography"], country_iso3=r["country_iso3"])
+                    store.SeriesDef(r["key"], r["name"], r["measure"], r["unit"], r["frequency"], r["geography"], country_iso3=r["country_iso3"], isic_code=r["isic_code"] or None)
                     for r in series
                     if r["dataset_id"] == dataset
                 ],
@@ -72,6 +72,27 @@ def seed_global(conn) -> None:
             ]
             stats["observations_new"] = store.record_observations(conn, ids, obs, raw_id, date.today())
             print(dataset, stats["observations_new"])
+
+
+def seed_trade(conn) -> None:
+    """A real extract of goods trade for the fixture economies; partners outside the fixture are left out."""
+    body = (FIXTURES / "trade_partners.csv").read_bytes()
+    with db.ingestion_run(conn, "wits-trade", {"fixture": "trade_partners.csv"}) as (run_id, stats):
+        raw_id = store.save_raw(conn, "wits-trade", run_id, "fixture://trade_partners.csv", body, "text/csv")
+        with (FIXTURES / "trade_products.csv").open(newline="") as f:
+            for r in csv.DictReader(f):
+                conn.execute(
+                    "insert into trade_products (year, reporter_iso3, product_code, product_name, flow, value_usd, raw_record_id) values (%s,%s,%s,%s,%s,%s,%s)",
+                    (r["year"], r["reporter_iso3"], r["product_code"], r["product_name"], r["flow"], r["value_usd"], raw_id),
+                )
+        rows = list(csv.DictReader(body.decode().splitlines()))
+        for r in rows:
+            conn.execute(
+                "insert into trade_partners (year, reporter_iso3, partner_iso3, flow, value_usd, raw_record_id) values (%s,%s,%s,%s,%s,%s)",
+                (r["year"], r["reporter_iso3"], r["partner_iso3"], r["flow"], r["value_usd"], raw_id),
+            )
+        stats["observations_new"] = len(rows)
+        print("wits-trade", len(rows))
 
 
 def seed_input_output(conn) -> None:
@@ -117,6 +138,7 @@ def main() -> None:
         registry.load_isic(conn)
         conn.commit()
         seed_global(conn)
+        seed_trade(conn)
         seed_input_output(conn)
         transport = httpx.MockTransport(lambda request: httpx.Response(200, content=FIXTURE.read_bytes()))
         with httpx.Client(transport=transport) as http:

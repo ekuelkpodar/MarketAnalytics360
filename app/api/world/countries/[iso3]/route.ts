@@ -1,12 +1,12 @@
 import { NextResponse } from "next/server";
 import { getIndustryData } from "../../../../../lib/dataLoader";
 import { getPool } from "../../../../../lib/server/db";
-import { getCountryDetail, parseAsOf } from "../../../../../lib/server/world";
+import { EMPTY_DETAIL, getCountryDetail, parseAsOf } from "../../../../../lib/server/world";
 import { CountryDetail } from "../../../../../lib/world";
 
 export const dynamic = "force-dynamic";
 
-const empty = (status: CountryDetail["status"]): CountryDetail => ({ status, country: null, asOf: null, series: [], cycle: null, datasets: [], sectors: [] });
+const empty = (status: CountryDetail["status"]): CountryDetail => ({ ...EMPTY_DETAIL, status });
 
 export async function GET(request: Request, { params }: { params: Promise<{ iso3: string }> }) {
   const { iso3 } = await params;

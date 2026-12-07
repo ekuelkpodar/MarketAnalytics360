@@ -15,6 +15,8 @@ export interface AiRequest {
   temperature?: number;
   /** Ask the server to add the official data it holds for this industry and the wider economy. */
   industryId?: string;
+  /** Ask the server to add the figures it holds for these countries (ISO3 codes, at most five). */
+  countries?: string[];
 }
 
 export interface AiAnswer {

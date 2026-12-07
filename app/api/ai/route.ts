@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getIndustryData } from "../../../lib/dataLoader";
-import { Evidence, EVIDENCE_RULES, renderEvidence, unknownCitations } from "../../../lib/evidence";
+import { Evidence, EVIDENCE_RULES, renderEvidence, unknownCitations, WORLD_EVIDENCE_RULES } from "../../../lib/evidence";
 import { audit, getAuthState } from "../../../lib/server/auth";
 import { getPool } from "../../../lib/server/db";
-import { collectEvidence } from "../../../lib/server/evidence";
+import { collectEvidence, collectWorldEvidence } from "../../../lib/server/evidence";
 import { readAiConfig, runCompletion } from "../../../lib/server/openrouter";
 import { allowRequest } from "../../../lib/server/rateLimit";
 
@@ -15,7 +15,9 @@ const bodySchema = z.object({
   userPrompt: z.string().min(1).max(60000),
   temperature: z.number().min(0).max(2).optional(),
   /** When set, the server adds official data on file for this industry and the wider economy. */
-  industryId: z.string().min(1).max(100).optional()
+  industryId: z.string().min(1).max(100).optional(),
+  /** When set, the server adds the figures on file for these countries. */
+  countries: z.array(z.string().regex(/^[A-Z]{3}$/)).min(1).max(5).optional()
 });
 
 const REQUESTS_PER_MINUTE = 20;
@@ -81,12 +83,18 @@ export async function POST(request: Request) {
   // Official data is read on the server, so the browser cannot alter what the model is told is official.
   let evidence: Evidence[] = [];
   const pool = getPool();
-  const { industryId, ...prompts } = parsed.data;
+  const { industryId, countries, ...prompts } = parsed.data;
   if (industryId && pool && getIndustryData(industryId)) {
     evidence = await collectEvidence(pool, industryId).catch(() => []);
+  } else if (countries && pool) {
+    evidence = await collectWorldEvidence(pool, countries).catch(() => []);
+  }
+  // A question about countries is answered from the data on file or not at all.
+  if (countries && evidence.length === 0) {
+    return NextResponse.json({ error: "No figures are on file for these countries, so the question was not sent to the model." }, { status: 422 });
   }
   const completion = evidence.length
-    ? { ...prompts, systemPrompt: `${prompts.systemPrompt}\n\n${EVIDENCE_RULES}`, userPrompt: `${prompts.userPrompt}\n\n${renderEvidence(evidence)}` }
+    ? { ...prompts, systemPrompt: `${prompts.systemPrompt}\n\n${countries ? WORLD_EVIDENCE_RULES : EVIDENCE_RULES}`, userPrompt: `${prompts.userPrompt}\n\n${renderEvidence(evidence)}` }
     : prompts;
 
   try {

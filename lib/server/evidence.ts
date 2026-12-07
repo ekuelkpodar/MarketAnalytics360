@@ -1,9 +1,9 @@
-import { buildEvidence, Evidence } from "../evidence";
+import { buildEvidence, buildWorldEvidence, Evidence } from "../evidence";
 import { indicatorById } from "../world";
 import { Queryable } from "./db";
 import { getIndustryObserved } from "./industrySeries";
 import { getIndustryLinkages } from "./linkages";
-import { getCompare, getWorldPulse } from "./world";
+import { getCompare, getCountryDetail, getWorldPulse } from "./world";
 
 const MACRO: [string, string[]][] = [
   ["weo_gdp_growth", ["WLD", "USA", "CHN", "EMU"]],
@@ -24,4 +24,10 @@ export async function collectEvidence(db: Queryable, industryId: string): Promis
     ...MACRO.map(([id, countries]) => quiet(getCompare(db, indicatorById(id)!, countries, null)))
   ]);
   return buildEvidence({ observed, linkages, pulse, macro: macro.filter((m) => m !== null) });
+}
+
+/** Facts for the model about up to five countries. A country that fails or has no data is left out. */
+export async function collectWorldEvidence(db: Queryable, iso3s: string[]): Promise<Evidence[]> {
+  const details = await Promise.all(iso3s.slice(0, 5).map((iso3) => getCountryDetail(db, iso3, null, () => null).catch(() => null)));
+  return buildWorldEvidence(details.filter((d) => d !== null));
 }

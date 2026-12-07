@@ -2,7 +2,7 @@ import catalog from "../data/registry/global_indicators.json";
 import { DatasetInfo } from "./observedTypes";
 
 export type IndicatorFormat = "percent" | "usd" | "number" | "rate" | "price";
-export type IndicatorState = "observed" | "estimated" | "forecast";
+export type IndicatorState = "observed" | "estimated" | "forecast" | "derived";
 
 export interface Indicator {
   id: string;
@@ -15,6 +15,8 @@ export interface Indicator {
   sourceCode: string;
   infoState: IndicatorState;
   description: string;
+  /** Present when the value is calculated here: the first indicator minus the second, period by period. */
+  derived?: { minus: [string, string] };
 }
 
 export const INDICATORS = catalog.indicators as Indicator[];
@@ -93,6 +95,10 @@ export interface CountryDetail {
   series: CountrySeries[];
   cycle: CyclePosition | null;
   datasets: DatasetInfo[];
+  conditions: Condition[];
+  scorecard: Scorecard | null;
+  trade: CountryTrade | null;
+  industries: CountryIndustries[];
   /** Industry profiles grouped by the broad sector their ISIC classes fall in. */
   sectors: SectorProfiles[];
 }
@@ -106,7 +112,7 @@ export interface CompareResult {
 }
 
 export interface ChangeItem {
-  kind: "policy_rate" | "commodity" | "revision" | "refresh";
+  kind: "policy_rate" | "commodity" | "unusual" | "revision" | "refresh";
   title: string;
   detail: string;
   period: string | null;
@@ -322,4 +328,212 @@ export function overviewToCsv(overview: WorldOverview): string {
     ]);
   }
   return rows.map((r) => r.map(csvCell).join(",")).join("\n") + "\n";
+}
+
+// ---------- calculated indicators ----------
+
+/** First series minus the second, for periods both have. Projections are left out. */
+export function subtractSeries(a: WorldPoint[], b: WorldPoint[]): WorldPoint[] {
+  const other = new Map(b.filter((p) => !p.forecast).map((p) => [p.period, p.value]));
+  return a
+    .filter((p) => !p.forecast && other.has(p.period))
+    .map((p) => ({ period: p.period, value: Number((p.value - other.get(p.period)!).toFixed(4)), revisions: 0 }));
+}
+
+export function median(values: number[]): number | null {
+  if (values.length === 0) return null;
+  const s = [...values].sort((x, y) => x - y);
+  const mid = Math.floor(s.length / 2);
+  return s.length % 2 ? s[mid] : (s[mid - 1] + s[mid]) / 2;
+}
+
+// ---------- current conditions ----------
+
+export type ConditionId = "growth" | "prices" | "jobs" | "production" | "credit" | "outlook";
+export interface Condition {
+  id: ConditionId;
+  label: string;
+  indicator: Indicator;
+  frequency: CountrySeries["frequency"];
+  period: string;
+  value: number;
+  /** The value one year earlier, when on file. */
+  yearAgo: number | null;
+  /** Average of the ten years before the latest period, when at least five years are on file. */
+  average: number | null;
+  direction: "up" | "down" | "flat" | null;
+}
+
+/** Which monthly or quarterly indicator stands for each part of the cycle, in display order. */
+export const CONDITION_SOURCES: { id: ConditionId; label: string; indicator: string }[] = [
+  { id: "growth", label: "Growth", indicator: "gdp_growth_quarterly" },
+  { id: "prices", label: "Prices", indicator: "cpi_inflation" },
+  { id: "jobs", label: "Jobs", indicator: "unemployment_monthly" },
+  { id: "production", label: "Production", indicator: "industrial_production" },
+  { id: "credit", label: "Credit", indicator: "private_credit_gdp" },
+  { id: "outlook", label: "Leading indicator", indicator: "leading_indicator" }
+];
+
+export const CONDITIONS_METHOD =
+  "Each reading is the latest published value, set beside the value a year earlier and the average of the previous ten years. " +
+  "'Up' and 'down' compare with a year earlier and say nothing about whether the change is good or bad. " +
+  "Indicators a country does not publish through these sources are left out.";
+
+const shiftYears = (period: string, years: number) => `${Number(period.slice(0, 4)) - years}${period.slice(4)}`;
+
+export function conditionOf(id: ConditionId, label: string, s: CountrySeries): Condition | null {
+  const actual = s.points.filter((p) => !p.forecast);
+  const last = actual[actual.length - 1];
+  if (!last) return null;
+  const yearAgo = actual.find((p) => p.period === shiftYears(last.period, 1))?.value ?? null;
+  const window = actual.filter((p) => p.period < last.period && p.period >= shiftYears(last.period, 10));
+  const perYear = s.frequency === "monthly" ? 12 : s.frequency === "quarterly" ? 4 : 1;
+  const average = window.length >= perYear * 5 ? window.reduce((sum, p) => sum + p.value, 0) / window.length : null;
+  const diff = yearAgo == null ? null : last.value - yearAgo;
+  const direction = diff == null ? null : Math.abs(diff) < 0.05 ? "flat" : diff > 0 ? "up" : "down";
+  return { id, label, indicator: s.indicator, frequency: s.frequency, period: last.period, value: last.value, yearAgo, average, direction };
+}
+
+export function conditions(series: CountrySeries[]): Condition[] {
+  return CONDITION_SOURCES.flatMap(({ id, label, indicator }) => {
+    const s = series.find((x) => x.indicator.id === indicator);
+    const c = s ? conditionOf(id, label, s) : null;
+    return c ? [c] : [];
+  });
+}
+
+// ---------- scorecard against peers ----------
+
+export interface ScoreRow {
+  indicator: Indicator;
+  frequency: string;
+  period: string;
+  value: number;
+  peerMedian: number;
+  /** Number of peers with a comparable value, this country included. */
+  peers: number;
+  /** 1 is the highest value in the group. */
+  rank: number;
+}
+export interface Scorecard {
+  /** What the peers have in common, for example "High income". */
+  group: string;
+  basis: "income group" | "region";
+  rows: ScoreRow[];
+}
+
+export const MIN_PEERS = 5;
+
+/** Rank among peers, 1 being the highest value. Null when too few peers have a value. */
+export function scoreAgainst(value: number, peerValues: number[]): { peerMedian: number; peers: number; rank: number } | null {
+  if (peerValues.length < MIN_PEERS) return null;
+  return { peerMedian: median(peerValues)!, peers: peerValues.length, rank: peerValues.filter((v) => v > value).length + 1 };
+}
+
+// ---------- trade and industries by country ----------
+
+export interface TradeSide {
+  total: number | null;
+  partners: { iso3: string; name: string; value: number; share: number | null }[];
+  products: { code: string; name: string; value: number; share: number | null }[];
+}
+export interface CountryTrade {
+  year: number;
+  exports: TradeSide;
+  imports: TradeSide;
+  dataset: DatasetInfo | null;
+}
+export interface CountryIndustries {
+  measure: "employment" | "value_added";
+  year: number;
+  unit: string;
+  total: number | null;
+  rows: { code: string; title: string; value: number; share: number | null; flag: string | null }[];
+  dataset: DatasetInfo | null;
+}
+
+// ---------- two indicators together ----------
+
+export interface ScatterPoint {
+  iso3: string;
+  name: string;
+  region: string | null;
+  incomeGroup: string | null;
+  x: number;
+  y: number;
+  xPeriod: string;
+  yPeriod: string;
+}
+
+export function pairCountries(x: CountryValue[], y: CountryValue[]): ScatterPoint[] {
+  const other = new Map(y.map((c) => [c.iso3, c]));
+  return x.flatMap((c) => {
+    const o = other.get(c.iso3);
+    return o
+      ? [{ iso3: c.iso3, name: c.name, region: c.region, incomeGroup: c.incomeGroup, x: c.current.value, y: o.current.value, xPeriod: c.current.period, yPeriod: o.current.period }]
+      : [];
+  });
+}
+
+/** Pearson correlation. Null with fewer than ten points or no variation. */
+export function correlation(points: { x: number; y: number }[]): number | null {
+  const n = points.length;
+  if (n < 10) return null;
+  const mx = points.reduce((s, p) => s + p.x, 0) / n;
+  const my = points.reduce((s, p) => s + p.y, 0) / n;
+  let sxy = 0, sxx = 0, syy = 0;
+  for (const p of points) {
+    sxy += (p.x - mx) * (p.y - my);
+    sxx += (p.x - mx) ** 2;
+    syy += (p.y - my) ** 2;
+  }
+  return sxx > 0 && syy > 0 ? sxy / Math.sqrt(sxx * syy) : null;
+}
+
+// ---------- unusual moves ----------
+
+export const UNUSUAL_THRESHOLD = 3;
+const MIN_HISTORY = 36;
+
+/**
+ * How unusual the latest period-to-period change is against the series' own history, in
+ * standard deviations of earlier changes. Null when there is too little history or no variation.
+ */
+export function unusualMove(points: WorldPoint[], relative: boolean): { z: number; change: number; latest: WorldPoint; previous: WorldPoint } | null {
+  const actual = points.filter((p) => !p.forecast);
+  if (actual.length < MIN_HISTORY + 2) return null;
+  const changes: number[] = [];
+  for (let i = 1; i < actual.length; i++) {
+    const from = actual[i - 1].value;
+    if (relative && from === 0) return null;
+    changes.push(relative ? ((actual[i].value - from) / Math.abs(from)) * 100 : actual[i].value - from);
+  }
+  const last = changes[changes.length - 1];
+  const earlier = changes.slice(0, -1);
+  const mean = earlier.reduce((s, v) => s + v, 0) / earlier.length;
+  const sd = Math.sqrt(earlier.reduce((s, v) => s + (v - mean) ** 2, 0) / earlier.length);
+  if (!(sd > 0)) return null;
+  return { z: (last - mean) / sd, change: last, latest: actual[actual.length - 1], previous: actual[actual.length - 2] };
+}
+
+// ---------- country groups ----------
+
+export interface CountryGroup {
+  id: string;
+  name: string;
+  members: string[];
+}
+
+/** Groups built from the World Bank's own regions and income groups, largest first. */
+export function standardGroups(countries: Country[]): CountryGroup[] {
+  const by = new Map<string, CountryGroup>();
+  for (const c of countries) {
+    for (const [kind, name] of [["region", c.region], ["income", c.incomeGroup]] as const) {
+      if (!name) continue;
+      const id = `${kind}:${name}`;
+      if (!by.has(id)) by.set(id, { id, name, members: [] });
+      by.get(id)!.members.push(c.iso3);
+    }
+  }
+  return [...by.values()].sort((a, b) => a.id.localeCompare(b.id));
 }
