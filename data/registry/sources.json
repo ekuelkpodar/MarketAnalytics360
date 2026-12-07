@@ -448,6 +448,96 @@
       "refreshCadence": "Annual, as countries report to UN Comtrade",
       "staleAfterDays": 400,
       "methodologyUrl": "https://wits.worldbank.org/wits/wits/witshelp/Content/Data_Retrieval/P/Intro/C2.Types_of_Tables.htm"
+    },
+    {
+      "id": "oecd-bond-yields",
+      "sourceId": "oecd",
+      "name": "Long-term interest rates",
+      "description": "Monthly yields on ten-year government bonds.",
+      "refreshCadence": "Monthly",
+      "staleAfterDays": 60,
+      "methodologyUrl": "https://www.oecd.org/en/data/indicators/long-term-interest-rates.html"
+    },
+    {
+      "id": "oecd-short-rates",
+      "sourceId": "oecd",
+      "name": "Short-term interest rates",
+      "description": "Monthly three-month interbank rates.",
+      "refreshCadence": "Monthly",
+      "staleAfterDays": 60,
+      "methodologyUrl": "https://www.oecd.org/en/data/indicators/short-term-interest-rates.html"
+    },
+    {
+      "id": "oecd-share-prices",
+      "sourceId": "oecd",
+      "name": "Share prices",
+      "description": "Monthly national share price indices, 2015 = 100.",
+      "refreshCadence": "Monthly",
+      "staleAfterDays": 60,
+      "methodologyUrl": "https://www.oecd.org/en/data/indicators/share-prices.html"
+    },
+    {
+      "id": "bis-debt-service",
+      "sourceId": "bis",
+      "name": "Debt service ratios",
+      "description": "Quarterly share of income that households and companies spend on interest and repayments.",
+      "refreshCadence": "Quarterly",
+      "staleAfterDays": 120,
+      "methodologyUrl": "https://data.bis.org/topics/DSR"
+    },
+    {
+      "id": "bis-credit-households",
+      "sourceId": "bis",
+      "name": "Credit to households",
+      "description": "Quarterly household borrowing as a share of GDP.",
+      "refreshCadence": "Quarterly",
+      "staleAfterDays": 120,
+      "methodologyUrl": "https://data.bis.org/topics/TOTAL_CREDIT"
+    },
+    {
+      "id": "bis-credit-companies",
+      "sourceId": "bis",
+      "name": "Credit to non-financial companies",
+      "description": "Quarterly corporate borrowing as a share of GDP.",
+      "refreshCadence": "Quarterly",
+      "staleAfterDays": 120,
+      "methodologyUrl": "https://data.bis.org/topics/TOTAL_CREDIT"
+    },
+    {
+      "id": "bis-credit-government",
+      "sourceId": "bis",
+      "name": "Credit to general government",
+      "description": "Quarterly government debt at nominal value as a share of GDP.",
+      "refreshCadence": "Quarterly",
+      "staleAfterDays": 120,
+      "methodologyUrl": "https://data.bis.org/topics/TOTAL_CREDIT"
+    },
+    {
+      "id": "oecd-eo-growth",
+      "sourceId": "oecd",
+      "name": "Economic Outlook: GDP growth",
+      "description": "OECD estimates and projections. Years from the publication year onward are projections.",
+      "refreshCadence": "June and December, with interim updates",
+      "staleAfterDays": 200,
+      "methodologyUrl": "https://www.oecd.org/en/topics/economic-outlook.html"
+    },
+    {
+      "id": "oecd-eo-inflation",
+      "sourceId": "oecd",
+      "name": "Economic Outlook: inflation",
+      "description": "OECD estimates and projections. Years from the publication year onward are projections.",
+      "refreshCadence": "June and December, with interim updates",
+      "staleAfterDays": 200,
+      "methodologyUrl": "https://www.oecd.org/en/topics/economic-outlook.html"
+    },
+    {
+      "id": "oecd-eo-unemployment",
+      "sourceId": "oecd",
+      "name": "Economic Outlook: unemployment",
+      "description": "OECD estimates and projections. Years from the publication year onward are projections.",
+      "refreshCadence": "June and December, with interim updates",
+      "staleAfterDays": 200,
+      "methodologyUrl": "https://www.oecd.org/en/topics/economic-outlook.html"
     }
   ]
 }

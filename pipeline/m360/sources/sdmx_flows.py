@@ -30,9 +30,11 @@ class Flow:
     measure: str
     label: str
     unit: str
-    frequency: str  # monthly or quarterly
+    frequency: str  # monthly, quarterly or annual
     area_column: str = "REF_AREA"
     start: str = "2000"
+    # A publisher's outlook: years from the retrieval year onward are its projections.
+    outlook: bool = False
 
     def request_url(self) -> str:
         if self.url.startswith(BIS):
@@ -49,11 +51,23 @@ FLOWS: dict[str, Flow] = {
     "oecd-cli": Flow(f"{OECD}/OECD.SDD.STES,DSD_STES@DF_CLI,/.M.LI...AA...H", "leading_indicator", "Composite leading indicator", "index, long-term trend = 100", "monthly", start="2000-01"),
     "oecd-unemployment": Flow(f"{OECD}/OECD.SDD.TPS,DSD_LFS@DF_IALFS_UNE_M,/..._Z.Y._T.Y_GE15..M", "unemployment_monthly", "Unemployment rate, seasonally adjusted", "% of labor force", "monthly", start="2000-01"),
     "oecd-industrial-production": Flow(f"{OECD}/OECD.SDD.STES,DSD_STES@DF_INDSERV,/.M.PRVM.IX.BTE.Y...", "industrial_production", "Industrial production, seasonally adjusted", "index, 2015 = 100", "monthly", start="2000-01"),
+    "oecd-bond-yields": Flow(f"{OECD}/OECD.SDD.STES,DSD_STES@DF_FINMARK,/.M.IRLT......", "bond_yield_10y", "Long-term government bond yield", "% per year", "monthly", start="2000-01"),
+    "oecd-short-rates": Flow(f"{OECD}/OECD.SDD.STES,DSD_STES@DF_FINMARK,/.M.IR3TIB......", "short_rate_3m", "Three-month interbank rate", "% per year", "monthly", start="2000-01"),
+    "oecd-share-prices": Flow(f"{OECD}/OECD.SDD.STES,DSD_STES@DF_FINMARK,/.M.SHARE......", "share_prices", "Share prices", "index, 2015 = 100", "monthly", start="2000-01"),
+    "bis-debt-service": Flow(f"{BIS}/WS_DSR/1.0/Q..P", "debt_service_ratio", "Debt service ratio, private non-financial sector", "% of income", "quarterly", area_column="BORROWERS_CTY"),
+    "bis-credit-households": Flow(f"{BIS}/WS_TC/2.0/Q..H.A.M.770.A", "household_debt_gdp", "Credit to households", "% of GDP", "quarterly", area_column="BORROWERS_CTY"),
+    "bis-credit-companies": Flow(f"{BIS}/WS_TC/2.0/Q..N.A.M.770.A", "corporate_debt_gdp", "Credit to non-financial companies", "% of GDP", "quarterly", area_column="BORROWERS_CTY"),
+    "bis-credit-government": Flow(f"{BIS}/WS_TC/2.0/Q..G.A.N.770.A", "government_debt_gdp", "Credit to general government, nominal value", "% of GDP", "quarterly", area_column="BORROWERS_CTY"),
+    "oecd-eo-growth": Flow(f"{OECD}/OECD.ECO.MAD,DSD_EO@DF_EO,/.GDPV_ANNPCT.A", "oecd_gdp_growth", "Real GDP growth, OECD estimate and projection", "% per year", "annual", start="2015", outlook=True),
+    "oecd-eo-inflation": Flow(f"{OECD}/OECD.ECO.MAD,DSD_EO@DF_EO,/.CPI_YTYPCT.A", "oecd_inflation", "Consumer price inflation, OECD estimate and projection", "% per year", "annual", start="2015", outlook=True),
+    "oecd-eo-unemployment": Flow(f"{OECD}/OECD.ECO.MAD,DSD_EO@DF_EO,/.UNR.A", "oecd_unemployment", "Unemployment rate, OECD estimate and projection", "% of labor force", "annual", start="2015", outlook=True),
 }
 
 
 def period_start(text: str, frequency: str) -> date | None:
     try:
+        if frequency == "annual":
+            return date(int(text), 1, 1)
         if frequency == "quarterly":
             year, quarter = text.split("-Q")
             return date(int(year), (int(quarter) - 1) * 3 + 1, 1)
@@ -63,13 +77,14 @@ def period_start(text: str, frequency: str) -> date | None:
         return None
 
 
-def parse(body: bytes, flow: Flow, areas: dict[str, tuple[str, str]]) -> tuple[list[SeriesDef], list[Obs]]:
+def parse(body: bytes, flow: Flow, areas: dict[str, tuple[str, str]], today: date | None = None) -> tuple[list[SeriesDef], list[Obs]]:
     """Rows with no value, in another frequency, or for an area not in the country list are skipped."""
     reader = csv.DictReader(io.StringIO(body.decode("utf-8-sig")))
     needed = {"OBS_VALUE", "TIME_PERIOD", "FREQ", flow.area_column}
     if not reader.fieldnames or not needed <= set(reader.fieldnames):
         raise RuntimeError("Unexpected response; the format may have changed")
-    want = "M" if flow.frequency == "monthly" else "Q"
+    want = {"monthly": "M", "quarterly": "Q", "annual": "A"}[flow.frequency]
+    first_projection = (today or date.today()).year if flow.outlook else None
     defs: dict[str, SeriesDef] = {}
     seen: dict[tuple[str, date], str] = {}
     for r in reader:
@@ -84,7 +99,8 @@ def parse(body: bytes, flow: Flow, areas: dict[str, tuple[str, str]]) -> tuple[l
         if (iso3, when) in seen and seen[(iso3, when)] != value:
             raise RuntimeError(f"Two different values for {iso3} {r['TIME_PERIOD']}; the query no longer selects one series per area")
         seen[(iso3, when)] = value
-    return list(defs.values()), [Obs(iso3, when, value) for (iso3, when), value in seen.items()]
+    status = lambda when: "forecast" if first_projection is not None and when.year >= first_projection else None  # noqa: E731
+    return list(defs.values()), [Obs(iso3, when, value, status(when)) for (iso3, when), value in seen.items()]
 
 
 def area_lookup(conn: psycopg.Connection) -> dict[str, tuple[str, str]]:
@@ -108,7 +124,7 @@ def ingest(conn: psycopg.Connection, http: httpx.Client, dataset_id: str, today:
         url = flow.request_url()
         resp = request(http, "GET", url)
         resp.raise_for_status()
-        defs, observations = parse(resp.content, flow, areas)
+        defs, observations = parse(resp.content, flow, areas, today)
         if not observations:
             raise RuntimeError(f"{dataset_id} parsed to zero observations; the format may have changed")
         raw_id = save_raw(conn, dataset_id, run_id, url, resp.content, resp.headers.get("content-type"))

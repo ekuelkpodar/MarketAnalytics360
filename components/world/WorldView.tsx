@@ -12,6 +12,7 @@ import { EmptyState, InfoStateBadge } from "../common/InfoState";
 import AskBox from "./AskBox";
 import { indicatorFormatter, SeriesChart, Sparkline } from "./charts";
 import { ConditionsPanel, IndustriesPanel, ScorecardPanel, TradePanel } from "./CountryExtras";
+import { AnaloguesPanel, NowcastPanel, PressurePanel, ProjectionsPanel } from "./CountryInsights";
 import ScatterSection from "./ScatterSection";
 import Watchlist, { addWatch, readWatch, WatchItem, writeWatch } from "./Watchlist";
 import WorldMap from "./WorldMap";
@@ -132,6 +133,7 @@ export default function WorldView() {
           </p>
         </div>
         <nav className="flex flex-wrap gap-2 text-sm print:hidden">
+          <Link href="/overview" className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-medium text-slate-700 hover:bg-slate-50">Global dashboard</Link>
           <Link href="/scenarios" className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-medium text-slate-700 hover:bg-slate-50">What-if scenarios</Link>
           <Link href="/data" className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-medium text-slate-700 hover:bg-slate-50">Data and coverage</Link>
           <button type="button" data-testid="print-button" onClick={() => window.print()} className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-medium text-slate-700 hover:bg-slate-50">Print or save as PDF</button>
@@ -565,7 +567,7 @@ function CountrySection({
   if (load.state === "failed" || !load.data.country) {
     return <section className="card p-4" data-testid="country-panel"><EmptyState title="Country could not be loaded">Nothing is shown in its place.</EmptyState></section>;
   }
-  const { country, series, cycle, datasets, sectors, conditions, scorecard, trade, industries } = load.data;
+  const { country, series, cycle, datasets, sectors, conditions, scorecard, trade, industries, pressure, analogues, projections, nowcast } = load.data;
   const byId = new Map(series.map((s) => [s.indicator.id, s]));
   const outlook = ["weo_gdp_growth", "weo_inflation"].flatMap((id) => (byId.get(id) ? [byId.get(id)!] : []));
   const latestOf = (id: string) => {
@@ -619,6 +621,7 @@ function CountrySection({
           </div>
 
           <ConditionsPanel items={conditions} onIndicator={onIndicator} />
+          <NowcastPanel nowcast={nowcast} name={country.name} />
 
           <div className="mt-3 space-y-3" data-testid="country-indicators">
             {INDICATOR_CATEGORIES.filter((category) => category !== "Structure").map((category) => {
@@ -653,6 +656,7 @@ function CountrySection({
             })}
           </div>
 
+          <PressurePanel checks={pressure} onIndicator={onIndicator} />
           <ScorecardPanel card={scorecard} name={country.name} onIndicator={onIndicator} />
 
           {outlook.length > 0 && (
@@ -672,6 +676,8 @@ function CountrySection({
             </div>
           )}
 
+          <ProjectionsPanel rows={projections} />
+          <AnaloguesPanel data={analogues} name={country.name} />
           <TradePanel trade={trade} onSelect={onSelect} />
           <IndustriesPanel items={industries} />
 

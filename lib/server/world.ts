@@ -4,6 +4,7 @@ import {
   formatIndicator, formatWorldPeriod, Indicator, indicatorById, INDICATORS, oldestComparable, percentChange, pickCurrent, scoreAgainst, Scorecard, ScoreRow,
   SectorProfiles, shareOf, subtractSeries, TradeSide, UNUSUAL_THRESHOLD, unusualMove, WorldOverview, WorldPoint, WorldPulse
 } from "../world";
+import { analogues, compareProjections, nowcast, pressureChecks } from "../insights";
 import { Queryable } from "./db";
 import { datasetInfo } from "./industrySeries";
 
@@ -57,7 +58,7 @@ function groupBySeries(rows: Row[]): Map<string, { head: Row; points: WorldPoint
   return out;
 }
 
-async function countryMap(db: Queryable): Promise<Map<string, Country>> {
+export async function countryMap(db: Queryable): Promise<Map<string, Country>> {
   const { rows } = await db.query(`select iso3, name, region, income_group, is_aggregate from countries`);
   return new Map(rows.map((r) => [r.iso3, { iso3: r.iso3, name: r.name, region: r.region, incomeGroup: r.income_group, isAggregate: r.is_aggregate }]));
 }
@@ -68,7 +69,7 @@ type SeriesGroup = { head: Pick<Row, "country_iso3" | "unit" | "frequency">; poi
  * One indicator's series by country. A calculated indicator is worked out from its two parts,
  * each read as known on the same date.
  */
-async function indicatorSeries(db: Queryable, indicator: Indicator, asOf: string | null, since: string, iso3s: string[] | null): Promise<SeriesGroup[]> {
+export async function indicatorSeries(db: Queryable, indicator: Indicator, asOf: string | null, since: string, iso3s: string[] | null): Promise<SeriesGroup[]> {
   if (indicator.derived) {
     const [a, b] = await Promise.all(indicator.derived.minus.map((id) => indicatorSeries(db, indicatorById(id)!, asOf, since, iso3s)));
     const other = new Map(b.map((g) => [g.head.country_iso3, g]));
@@ -173,6 +174,9 @@ export async function getCountryDetail(db: Queryable, iso3: string, asOf: string
   }
   series.sort((a, b) => INDICATORS.indexOf(a.indicator) - INDICATORS.indexOf(b.indicator));
   const growth = series.find((s) => s.indicator.id === "weo_gdp_growth");
+  const priceSeries = series.find((s) => s.indicator.id === "weo_inflation");
+  const quarterly = series.find((s) => s.indicator.id === "gdp_growth_quarterly");
+  const production = series.find((s) => s.indicator.id === "industrial_production");
   return {
     status: series.length ? "ok" : "no_data",
     country,
@@ -181,6 +185,10 @@ export async function getCountryDetail(db: Queryable, iso3: string, asOf: string
     cycle: growth ? cyclePosition(growth.points) : null,
     datasets: datasets.filter((d): d is DatasetInfo => d !== null),
     conditions: conditions(series),
+    pressure: country.isAggregate ? [] : pressureChecks(series, country.incomeGroup),
+    analogues: growth && priceSeries ? analogues(growth.points, priceSeries.points) : null,
+    projections: compareProjections(series),
+    nowcast: quarterly && production ? nowcast(quarterly.points, production.points) : null,
     scorecard,
     trade,
     industries,
@@ -189,7 +197,7 @@ export async function getCountryDetail(db: Queryable, iso3: string, asOf: string
 }
 
 export const EMPTY_DETAIL: CountryDetail = {
-  status: "no_data", country: null, asOf: null, series: [], cycle: null, datasets: [], conditions: [], scorecard: null, trade: null, industries: [], sectors: []
+  status: "no_data", country: null, asOf: null, series: [], cycle: null, datasets: [], conditions: [], pressure: [], analogues: null, projections: [], nowcast: null, scorecard: null, trade: null, industries: [], sectors: []
 };
 
 /**
@@ -252,8 +260,11 @@ export async function getCountryTrade(db: Queryable, iso3: string): Promise<Coun
     const part = partners.rows.filter((r) => r.flow === flow && Number(r.year) === year);
     const totalRow = prod.find((r) => r.product_code === "Total") ?? part.find((r) => r.partner_iso3 === "WLD");
     const total = totalRow ? Number(totalRow.value_usd) : null;
+    const shares = part.filter((r) => r.partner_iso3 !== "WLD").map((r) => shareOf(Number(r.value_usd), total)).filter((v): v is number => v != null);
     return {
       total,
+      topShare: shares.length ? shares[0] : null,
+      topThreeShare: shares.length >= 3 ? shares[0] + shares[1] + shares[2] : null,
       partners: part.filter((r) => r.partner_iso3 !== "WLD").slice(0, TOP_PARTNERS)
         .map((r) => ({ iso3: r.partner_iso3, name: r.name, value: Number(r.value_usd), share: shareOf(Number(r.value_usd), total) })),
       products: prod.filter((r) => r.product_code !== "Total")

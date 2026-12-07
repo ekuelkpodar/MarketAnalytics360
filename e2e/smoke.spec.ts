@@ -215,6 +215,19 @@ test("world view: country values, drill-down, comparison and labels", async ({ p
   await expect(page.getByTestId("country-scorecard")).toContainText("beside its peers: High income");
   await expect(page.getByTestId("country-scorecard")).toContainText(/\d of 5/);
 
+  // Rule-of-thumb checks, two forecasters side by side, similar past years, and a growth estimate that states its own record.
+  const pressure = page.getByTestId("country-pressure");
+  await expect(pressure).toContainText(/Pressure points: \d of \d lines crossed/);
+  await expect(pressure).toContainText("not a rating or a prediction");
+  await expect(pressure).toContainText("Not applied to high-income economies");
+  await expect(pressure.locator('[data-info-state="derived"]')).toBeVisible();
+  await expect(page.getByTestId("country-projections").locator('[data-info-state="forecast"]')).toBeVisible();
+  await expect(page.getByTestId("country-projections")).toContainText("OECD");
+  await expect(page.getByTestId("country-analogues")).toContainText("history, not a forecast");
+  await expect(page.getByTestId("country-nowcast").locator('[data-info-state="estimated"]')).toBeVisible();
+  await expect(page.getByTestId("nowcast-track")).toContainText(/Record over \d+ past quarters/);
+  await expect(page.getByTestId("country-trade")).toContainText("the largest three");
+
   // Watching an indicator keeps it in a list in this browser.
   await page.getByTestId("watch-button").click();
   await expect(page.getByTestId("watchlist")).toContainText("Germany: GDP growth");
@@ -263,6 +276,50 @@ test("world view: country values, drill-down, comparison and labels", async ({ p
   const csv = await page.request.get("/api/world?indicator=gdp_growth&format=csv");
   expect(csv.headers()["content-type"]).toContain("text/csv");
   expect(await csv.text()).toContain("DEU,Germany");
+  expect(errors).toEqual([]);
+});
+
+test("global dashboard: headline numbers, breadth, regions and the cycle map, all labeled", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.goto("/overview");
+  await expect(page.getByRole("heading", { name: "Global dashboard" })).toBeVisible();
+
+  if (!HAS_DB) {
+    await expect(page.locator("[data-empty-state]")).toContainText("Data backend not connected");
+    await expect(page.getByTestId("overview-headlines")).toHaveCount(0);
+    expect(errors).toEqual([]);
+    return;
+  }
+
+  // World totals are the IMF's projections; medians are calculated here and say so.
+  const headlines = page.getByTestId("overview-headlines");
+  await expect(headlines).toContainText("World growth");
+  await expect(headlines.locator('[data-info-state="forecast"]').first()).toBeVisible();
+  await expect(headlines.locator('[data-info-state="derived"]').first()).toBeVisible();
+  await expect(headlines).toContainText("Middle value across central banks");
+
+  // Breadth: a share of reporting economies, with the count it is based on.
+  const breadth = page.getByTestId("overview-breadth");
+  await expect(breadth.locator('[data-info-state="derived"]')).toBeVisible();
+  await expect(page.getByTestId("breadth-inflation_rising")).toContainText(/\d+%\s*of \d+ economies/);
+
+  await expect(page.getByTestId("overview-regions")).toContainText("Europe & Central Asia");
+
+  // Every economy against its own past: the four counts add up, and a table sits behind the chart.
+  const cycle = page.getByTestId("cycle-map");
+  await expect(cycle.locator('[data-info-state="derived"]')).toBeVisible();
+  await expect(cycle.getByTestId("cycle-counts")).toContainText("of 13");
+  await cycle.getByRole("button", { name: "Show table" }).click();
+  await expect(cycle.getByTestId("cycle-table").locator("tbody tr")).toHaveCount(13);
+  await cycle.getByTestId("cycle-region").selectOption("North America");
+  await expect(cycle.getByTestId("cycle-table").locator("tbody tr")).toHaveCount(1);
+
+  await expect(page.getByTestId("overview-sources")).toContainText("International Monetary Fund");
+
+  // A headline opens its indicator in the world view.
+  await headlines.getByRole("link", { name: /Typical policy rate/ }).click();
+  await expect(page).toHaveURL(/\/world\?indicator=policy_rate/);
   expect(errors).toEqual([]);
 });
 

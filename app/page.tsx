@@ -300,7 +300,8 @@ export default function Page() {
               Toggle industries, adjust horizon and scenarios, and generate AI reports from the curated profile.
             </p>
             <p className="text-sm text-slate-600">
-              For countries, rates, currencies and commodity prices, open the{" "}
+              For the world economy on one page, open the{" "}
+              <Link href="/overview" className="font-semibold text-emerald-700 underline underline-offset-2" data-testid="overview-link">global dashboard</Link>. For countries, rates, currencies and commodity prices, open the{" "}
               <Link href="/world" className="font-semibold text-emerald-700 underline underline-offset-2" data-testid="world-link">world view</Link>.
             </p>
           </div>

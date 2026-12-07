@@ -136,6 +136,11 @@ function TradeColumn({ title, side, onSelect }: { title: string; side: TradeSide
         <span className="text-sm font-semibold text-slate-800">{title}</span>
         <span className="text-sm tabular-nums text-slate-900">{side.total != null ? usd.format(side.total) : "No total on file"}</span>
       </div>
+      {side.topThreeShare != null && (
+        <div className="mt-1 text-xs text-slate-700">
+          The largest partner takes {side.topShare!.toFixed(0)}% and the largest three {side.topThreeShare.toFixed(0)}%{side.topThreeShare >= 50 ? ": a concentrated set of partners" : ""}.
+        </div>
+      )}
       {side.partners.length > 0 && (
         <>
           <div className="mt-2 text-[11px] font-semibold uppercase tracking-wide text-slate-500">Largest partners, share of the total</div>

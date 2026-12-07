@@ -1,3 +1,4 @@
+import type { Analogues, Nowcast, PressureCheck, ProjectionRow } from "./insights";
 import catalog from "../data/registry/global_indicators.json";
 import { DatasetInfo } from "./observedTypes";
 
@@ -96,6 +97,10 @@ export interface CountryDetail {
   cycle: CyclePosition | null;
   datasets: DatasetInfo[];
   conditions: Condition[];
+  pressure: PressureCheck[];
+  analogues: Analogues | null;
+  projections: ProjectionRow[];
+  nowcast: Nowcast | null;
   scorecard: Scorecard | null;
   trade: CountryTrade | null;
   industries: CountryIndustries[];
@@ -434,6 +439,9 @@ export function scoreAgainst(value: number, peerValues: number[]): { peerMedian:
 
 export interface TradeSide {
   total: number | null;
+  /** Share of the total going to (or coming from) the largest partner and the largest three. */
+  topShare: number | null;
+  topThreeShare: number | null;
   partners: { iso3: string; name: string; value: number; share: number | null }[];
   products: { code: string; name: string; value: number; share: number | null }[];
 }

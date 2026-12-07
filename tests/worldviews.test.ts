@@ -185,11 +185,11 @@ describe("facts for a question about countries", () => {
       { indicator: indicatorById("weo_gdp_growth")!, unit: "% per year", frequency: "annual", points: [pt("2025-01-01", 0.2), pt("2026-01-01", 1.1, true)] },
       { indicator: indicatorById("life_expectancy")!, unit: "years", frequency: "annual", points: [pt("2024-01-01", 81)] }
     ],
-    datasets: [dataset], conditions: [], scorecard: null, industries: [], sectors: [],
+    datasets: [dataset], conditions: [], pressure: [], analogues: null, projections: [], nowcast: null, scorecard: null, industries: [], sectors: [],
     trade: {
       year: 2023, dataset: { ...dataset, id: "wits-trade", attribution: "World Bank WITS", name: "Goods trade" },
-      exports: { total: 100, partners: [{ iso3: "USA", name: "United States", value: 10, share: 10 }], products: [{ code: "84-85_MachElec", name: "Mach and Elec", value: 27, share: 27 }] },
-      imports: { total: null, partners: [{ iso3: "CHN", name: "China", value: 9, share: null }], products: [] }
+      exports: { total: 100, topShare: 10, topThreeShare: null, partners: [{ iso3: "USA", name: "United States", value: 10, share: 10 }], products: [{ code: "84-85_MachElec", name: "Mach and Elec", value: 27, share: 27 }] },
+      imports: { total: null, topShare: null, topThreeShare: null, partners: [{ iso3: "CHN", name: "China", value: 9, share: null }], products: [] }
     }
   };
 

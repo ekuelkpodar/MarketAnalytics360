@@ -49,6 +49,30 @@ def test_monthly_and_quarterly_flows(conn):
     ]
 
 
+def test_outlook_flow_marks_the_year_in_progress_and_later_as_projections(conn):
+    load_countries(conn)
+    body = "FREQ,REF_AREA,TIME_PERIOD,OBS_VALUE\nA,USA,2025,2.3\nA,USA,2026,1.9\nA,USA,2027,1.7\nQ,USA,2026-Q1,0.4\nA,OECD,2026,1.8\n"
+    with client(lambda request: httpx.Response(200, text=body)) as http:
+        sdmx_flows.ingest(conn, http, "oecd-eo-growth", today=date(2026, 12, 1))
+    rows = conn.execute(
+        "select s.measure, s.frequency, o.period_start, o.value, o.status_code from observations o join series s on s.id = o.series_id order by 3"
+    ).fetchall()
+    assert rows == [
+        ("oecd_gdp_growth", "annual", date(2025, 1, 1), Decimal("2.3"), None),
+        ("oecd_gdp_growth", "annual", date(2026, 1, 1), Decimal("1.9"), "forecast"),
+        ("oecd_gdp_growth", "annual", date(2027, 1, 1), Decimal("1.7"), "forecast"),
+    ]
+
+
+def test_debt_flows_read_the_borrower_country_column(conn):
+    load_countries(conn)
+    body = "FREQ,BORROWERS_CTY,TIME_PERIOD,OBS_VALUE\nQ,US,2026-Q2,14.2\nQ,5R,2026-Q2,11\n"
+    with client(lambda request: httpx.Response(200, text=body)) as http:
+        out = sdmx_flows.ingest(conn, http, "bis-debt-service", today=date(2026, 12, 1))
+    assert (out["series"], out["observations_new"]) == (1, 1)
+    assert conn.execute("select country_iso3, measure from series").fetchall() == [("USA", "debt_service_ratio")]
+
+
 def test_flow_refuses_two_values_for_one_period(conn):
     load_countries(conn)
     body = "FREQ,REF_AREA,TIME_PERIOD,OBS_VALUE\nM,US,2026-10,2.9\nM,US,2026-10,3.4\n"
