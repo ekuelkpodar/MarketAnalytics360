@@ -1,7 +1,7 @@
 # MarketAnalytics360
 
-An industry intelligence dashboard: 93 industry profiles, official U.S. statistics matched to each profile
-through NAICS, and AI reports written from the profile. Every figure on screen is labeled with what it is —
+An industry and economy intelligence dashboard: 93 industry profiles, official U.S. statistics matched to each
+profile through NAICS, a world view of about 215 economies, and AI reports grounded in that data. Every figure on screen is labeled with what it is —
 observed, derived, estimated, sample or AI-generated — and where data is missing the app says so instead of
 filling the gap.
 
@@ -30,10 +30,46 @@ than the category is shown with a warning.
 > The figures in this last screenshot are **synthetic test values**, not Census or BEA data. Those two
 > ingestion jobs need free API keys and have not yet been run against the live services.
 
+**Suppliers and customers.** For each NAICS category of a profile, the largest inputs the industry buys and
+the largest buyers of its product, from the U.S. Bureau of Economic Analysis input-output accounts (2017
+benchmark, the latest detailed table). Shares are calculated here and labeled "Derived". A category is shown
+only through BEA industries that equal it, add up to it, or (with a warning) contain it.
+
+![Suppliers and customers of motor vehicle manufacturing](docs/screenshots/linkages.png)
+
+**World view (`/world`).** Country-level data for about 215 economies: growth, prices, labor, external
+accounts and the structure of output (World Bank), estimates and five-year projections (IMF), central bank
+policy rates and exchange rates (BIS), and monthly commodity prices (World Bank).
+
+- A tile for every economy, colored by the chosen indicator, with the world and group totals above it.
+- "As known on": pick a date to see the values this app held then, leaving out later revisions.
+- Download the current view as CSV. Save views in the browser. The address bar holds the view, so it can be shared.
+
+![World view: real GDP growth by economy](docs/screenshots/world-heatmap.png)
+
+Select an economy for its indicators, the IMF's projections (dashed, labeled "Forecast"), a growth-cycle
+position (derived, with the method shown), and the structure of output with a path down to the industry
+profiles in each sector through NAICS and ISIC.
+
+![Country panel for Germany](docs/screenshots/world-country.png)
+
+Compare up to five economies on one axis, as published or indexed to 100.
+
+![Comparing economies](docs/screenshots/world-compare.png)
+
+"What changed" lists policy rate moves, large commodity price moves and publisher revisions, calculated from
+stored values with no commentary added.
+
+![What changed and commodity prices](docs/screenshots/world-changes.png)
+
 **OS page (`/os`).** A layout prototype for the wider product. Sections marked "Illustrative sample" use
 made-up values and say so.
 
 ![OS page prototype](docs/screenshots/os.png)
+
+Its "Global macro" section is real data from the same backend:
+
+![Real macro figures on the OS page](docs/screenshots/os-macro.png)
 
 ## Quick start
 
@@ -53,8 +89,15 @@ AI calls go through a server route (`/api/ai`), so the OpenRouter key never reac
 2. Set `OPENROUTER_API_KEY` and `OPENROUTER_MODEL` (a model ID from your OpenRouter dashboard).
 3. Restart the server.
 
-The route is rate limited and requires a signed-in user once sign-in is configured. AI output is generated
-from the profile only and is labeled as unverified.
+The route is rate limited and requires a signed-in user once sign-in is configured.
+
+When the data backend is connected, the server adds a numbered list of official facts to every request: the
+industry's employment, establishments and wages, its largest inputs and buyers, world and U.S. growth and
+inflation (with IMF projections marked as forecasts), policy rates and key commodity prices. The model is told
+to quote only those figures and cite each by its id. The list is shown under the answer, and an answer that
+cites an id it was not given is flagged. AI output is still labeled as unverified: the citations show where a
+figure should have come from, they do not prove the model copied it correctly. This path has been tested with
+the real data but not yet against a live model (no key in the development environment).
 
 ## Observed data (optional)
 
@@ -66,6 +109,8 @@ export DATABASE_URL=postgresql://m360:m360@localhost:5432/m360
 cd pipeline
 uv run m360 setup                                      # schema, source registry, NAICS, crosswalks, industry mapping
 uv run m360 ingest qcew --start 2022Q1                 # BLS QCEW, no key needed
+uv run m360 ingest global                              # countries, World Bank, IMF, BIS, commodity prices; no key
+uv run m360 ingest io                                  # BEA input-output use table; no key
 uv run m360 status                                     # freshness and row counts
 ```
 
@@ -74,12 +119,22 @@ Then start the web app with the same `DATABASE_URL` (add it to `.env.local`).
 | Job | Data | Key | Status |
 |---|---|---|---|
 | `m360 ingest qcew` | BLS employment, establishments and wages by NAICS | none | Run live; shown in the console |
+| `m360 ingest global` | Countries; World Bank indicators and commodity prices; IMF World Economic Outlook; BIS policy rates and exchange rates | none | Run live; shown in the world view |
+| `m360 ingest io` | BEA input-output use table, 2017 benchmark | none | Run live; shown in the console |
 | `m360 ingest cbp` | Census County Business Patterns | `CENSUS_API_KEY` | Tested with fixtures only; shown in the console once loaded |
 | `m360 ingest bea` | BEA value added by industry | `BEA_API_KEY` | Tested with fixtures only; shown in the console once loaded |
 | `m360 ingest bls` | CPI, payrolls, unemployment, earnings | `BLS_API_KEY` (keyless quota is small) | Tested with fixtures only; stored, not yet shown |
 | `m360 ingest fred` | FRED macro series with revision history | `FRED_API_KEY` | Tested with fixtures only; stored, not yet shown |
 
 All keys are free. Set them as environment variables; never commit them.
+
+**Scheduled refresh.** `.github/workflows/refresh-data.yml` runs the keyless global jobs daily and the U.S.
+industry jobs weekly. It does nothing until the repository has an `INGEST_DATABASE_URL` secret; keyed jobs run
+only when their key is also a secret. It can be started by hand with a list of jobs.
+
+**Not built yet.** Trade flows between countries (UN Comtrade and WTO need keys), industry-level data for
+other countries (OECD, Eurostat, UNIDO, ILOSTAT), email or push alerts, and saved views tied to an account
+(they are kept in the browser).
 
 How the data is kept honest:
 
@@ -90,6 +145,10 @@ How the data is kept honest:
   proxy. Four profiles have no NAICS equivalent and say so.
 - `data/taxonomy/` also holds NAICS 2022, NAICS 2017 and the official concordance between them. Each link is
   marked `equivalent` (same set of businesses, safe to compare) or `partial` (overlapping, not the same series).
+- `data/taxonomy/isic_rev4.csv` and `naics_2022_to_isic_4.csv` are the international classification and the
+  Census link to it from NAICS 2022.
+- `data/registry/global_indicators.json` lists the country indicators and says whether each is observed,
+  estimated by the publisher, or a forecast.
 - `data/taxonomy/bea_industries.csv` and `bea_naics_2017.csv` are BEA's industry codes and their NAICS codes.
   Each BEA industry is marked `equivalent`, `broader`, `narrower` or `overlap` against each NAICS code.
 
@@ -105,7 +164,9 @@ sign-in, AI is disabled unless `ALLOW_UNAUTHENTICATED_AI=true`. See `docs/SUPABA
 - Industry profiles under `/data` are hand-written qualitative summaries without source citations.
 - Observed series come straight from the publishers' records; nothing is estimated or filled in.
 - Year-over-year changes are calculated from observed values and labeled "Derived".
-- The `/os` page is mostly illustrative sample data, labeled as such.
+- IMF projections are labeled "Forecast"; the World Bank's modelled unemployment and population figures are
+  labeled "Estimated".
+- The `/os` page is mostly illustrative sample data, labeled as such; its "Global macro" section is real.
 
 ## Checks
 

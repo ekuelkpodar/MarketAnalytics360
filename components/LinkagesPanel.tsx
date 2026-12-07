@@ -134,9 +134,9 @@ function PartyList({ title, caption, rows, testId, empty }: { title: string; cap
           {rows.map((r) => (
             <li key={r.code} className="text-xs" title={`${r.title}: ${formatMillions(r.value)}`}>
               <div className="flex justify-between gap-2">
-                <span className="truncate text-slate-800">
-                  {r.title}
-                  {r.kind === "final" && <span className="ml-1 rounded-full border border-slate-200 px-1.5 text-[10px] text-slate-500">final use</span>}
+                <span className="flex min-w-0 items-center gap-1 text-slate-800">
+                  <span className="truncate">{r.title}</span>
+                  {r.kind === "final" && <span className="shrink-0 rounded-full border border-slate-200 px-1.5 text-[10px] text-slate-500">final use</span>}
                 </span>
                 <span className="shrink-0 tabular-nums text-slate-900">{r.share != null ? `${r.share.toFixed(1)}%` : "—"} <span className="text-slate-400">{formatMillions(r.value)}</span></span>
               </div>
