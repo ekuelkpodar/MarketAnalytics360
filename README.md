@@ -52,6 +52,8 @@ against the live APIs. County Business Patterns appears in the industry console 
   never overwrite history.
 - `data/taxonomy/` holds NAICS 2022, NAICS 2017 and the official concordance between them. The pipeline marks
   each link `equivalent` (same set of businesses, safe to compare) or `partial` (overlapping, not the same series).
+- `data/taxonomy/bea_industries.csv` and `bea_naics_2017.csv` are BEA's industry codes and their NAICS codes. The
+  pipeline marks each BEA industry `equivalent`, `broader`, `narrower` or `overlap` against each NAICS code.
 - `data/registry/sources.json` is the source registry: license, redistribution position, cadence, attribution.
 - `data/taxonomy/` holds NAICS 2022 and the mapping from the 93 profiles to NAICS codes, each marked
   exact, partial or proxy. Four profiles have no NAICS equivalent.

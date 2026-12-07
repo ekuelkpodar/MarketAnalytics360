@@ -20,7 +20,7 @@ def _quarter(text: str) -> tuple[int, int]:
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(prog="m360", description="MarketAnalytics360 data pipeline")
     sub = parser.add_subparsers(dest="command", required=True)
-    sub.add_parser("setup", help="apply migrations, then load the source registry, NAICS, the NAICS concordance and the industry mapping")
+    sub.add_parser("setup", help="apply migrations, then load the source registry, NAICS, the NAICS concordance, the BEA crosswalk and the industry mapping")
     sub.add_parser("status", help="show dataset freshness and row counts")
 
     ingest = sub.add_parser("ingest", help="ingest a dataset")
@@ -49,6 +49,9 @@ def main(argv: list[str] | None = None) -> None:
             with db.ingestion_run(conn, "naics-2017-2022-concordance", {"file": "data/taxonomy/naics_2017_to_2022.csv"}) as (_, stats):
                 result["naics_concordance"] = registry.load_concordance(conn)
                 stats["raw_records"] = result["naics_concordance"]["links"]
+            with db.ingestion_run(conn, "bea-naics-crosswalk", {"file": "data/taxonomy/bea_naics_2017.csv"}) as (_, stats):
+                result["bea_crosswalk"] = registry.load_bea_crosswalk(conn)
+                stats["raw_records"] = result["bea_crosswalk"]["links"]
             result["industry_mapping"] = registry.load_industry_mapping(conn)
             conn.commit()
         elif args.command == "status":

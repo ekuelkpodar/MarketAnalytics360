@@ -53,11 +53,11 @@
       "accessMethod": "REST API (JSON)",
       "requiresKey": true,
       "cost": "Free",
-      "coverage": "United States GDP, GDP by industry, input-output accounts",
+      "coverage": "United States GDP, GDP by industry, input-output accounts, and BEA's industry classification",
       "license": "U.S. government work",
       "redistribution": "allowed",
       "attribution": "U.S. Bureau of Economic Analysis",
-      "notes": "Requires BEA_API_KEY (free). The ingestion job is implemented but has not been run against the live API. BEA industry codes are based on NAICS but are not NAICS codes.",
+      "notes": "Requires BEA_API_KEY (free) for data. The ingestion job is implemented but has not been run against the live API. BEA industry codes are based on NAICS but are not NAICS codes; data/taxonomy/bea_industries.csv and bea_naics_2017.csv hold BEA's own table of industry codes and their 2017 NAICS codes, taken from the 'NAICS Codes' sheet of its 2017 detail-level Use table workbook (no key needed).",
       "status": "planned"
     },
     {
@@ -148,6 +148,15 @@
       "refreshCadence": "Quarterly releases; annual estimates are revised each September",
       "staleAfterDays": 120,
       "methodologyUrl": "https://www.bea.gov/data/gdp/gdp-industry"
+    },
+    {
+      "id": "bea-naics-crosswalk",
+      "sourceId": "bea",
+      "name": "BEA industry codes and their NAICS codes",
+      "description": "BEA's four levels of industry codes (582 codes) and the 2017 NAICS codes of each detail industry. Links to every NAICS level, and to NAICS 2022, are derived and marked equivalent, broader, narrower or overlap.",
+      "refreshCadence": "Revised with BEA's comprehensive updates, about every five years",
+      "staleAfterDays": 1900,
+      "methodologyUrl": "https://www.bea.gov/data/industries/input-output-accounts-data"
     }
   ]
 }

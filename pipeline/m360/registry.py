@@ -99,6 +99,117 @@ def load_concordance(conn: psycopg.Connection) -> dict:
     return counts
 
 
+def _six_digit_descendants(parents: dict[str, str | None]) -> dict[str, set[str]]:
+    """For every code, the 6-digit codes at or beneath it."""
+    out: dict[str, set[str]] = {}
+    for code in parents:
+        if len(code) == 6 and code.isdigit():
+            node: str | None = code
+            while node:
+                out.setdefault(node, set()).add(code)
+                node = parents[node]
+    return out
+
+
+def derive_bea_links(
+    bea_parents: dict[str, str | None],
+    detail_naics: list[tuple[str, str]],
+    naics_parents: dict[int, dict[str, str | None]],
+    concordance: set[tuple[str, str]],
+) -> dict[tuple[str, int, str], str]:
+    """Relate every BEA industry to every NAICS code it touches, in NAICS 2017 and 2022.
+
+    BEA states the 2017 NAICS codes of each detail industry. Everything is compared at the
+    6-digit level, where NAICS industries do not overlap:
+
+    - 'broader' needs every 6-digit industry of the NAICS code to sit wholly inside the BEA
+      industry. An industry BEA splits between two of its own industries is not wholly in either.
+    - 'narrower' needs everything in the BEA industry to fall inside the NAICS code.
+    - both together are 'equivalent'; neither is 'overlap'.
+
+    A BEA industry that includes something NAICS does not classify (owner-occupied housing,
+    customs duties, government) can never be narrower than, or equivalent to, a NAICS code.
+    For NAICS 2022 the 6-digit industries are carried across with the official concordance.
+    """
+    six = {v: _six_digit_descendants(p) for v, p in naics_parents.items()}
+    details: dict[str, set[str]] = {}  # BEA code -> BEA detail industries beneath it
+    for code, parent in bea_parents.items():
+        if not any(p == code for p in bea_parents.values()):  # a leaf, i.e. a detail industry
+            node: str | None = code
+            while node:
+                details.setdefault(node, set()).add(code)
+                node = bea_parents[node]
+    covers: dict[str, set[str]] = {}  # BEA detail -> 2017 6-digit industries
+    claimed_by: dict[str, set[str]] = {}  # 2017 6-digit industry -> BEA details naming it
+    for detail, naics in detail_naics:
+        for c in six[2017].get(naics, set()):
+            covers.setdefault(detail, set()).add(c)
+            claimed_by.setdefault(c, set()).add(detail)
+    to_2022: dict[str, set[str]] = {}
+    to_2017: dict[str, set[str]] = {}
+    for a, b in concordance:
+        to_2022.setdefault(a, set()).add(b)
+        to_2017.setdefault(b, set()).add(a)
+    ancestors = {v: {c: [c] for c in p} for v, p in naics_parents.items()}
+    for v, p in naics_parents.items():
+        for c in p:
+            while p[ancestors[v][c][-1]]:
+                ancestors[v][c].append(p[ancestors[v][c][-1]])
+
+    links: dict[tuple[str, int, str], str] = {}
+    for bea, under in details.items():
+        touched = set().union(*(covers.get(d, set()) for d in under))
+        if not touched:
+            continue
+        whole = {c for c in touched if claimed_by[c] <= under}
+        outside_naics = any(d not in covers for d in under)
+        for version in naics_parents:
+            reach = touched if version == 2017 else set().union(*(to_2022.get(c, set()) for c in touched))
+            for naics in {a for c in reach for a in ancestors[version][c]}:
+                members = six[version][naics]
+                sources = members if version == 2017 else set().union(*(to_2017.get(c, set()) for c in members))
+                bea_holds_all = sources <= whole
+                naics_holds_all = reach <= members and not outside_naics
+                links[(bea, version, naics)] = (
+                    "equivalent" if bea_holds_all and naics_holds_all else "broader" if bea_holds_all else "narrower" if naics_holds_all else "overlap"
+                )
+    return links
+
+
+def load_bea_crosswalk(conn: psycopg.Connection) -> dict:
+    """Load BEA's industry list and its links to NAICS 2017 and 2022. Needs the NAICS concordance."""
+    with config.BEA_INDUSTRIES_FILE.open(newline="") as f:
+        industries = list(csv.DictReader(f))
+    with config.BEA_NAICS_FILE.open(newline="") as f:
+        detail_naics = [(r["bea_detail_code"], r["naics_2017"]) for r in csv.DictReader(f)]
+    with config.NAICS_CONCORDANCE_FILE.open(newline="") as f:
+        concordance = {(r["naics_2017"], r["naics_2022"]) for r in csv.DictReader(f)}
+    naics_parents = {
+        v: dict(conn.execute("select code, parent_code from naics_codes where version = %s", (v,)).fetchall()) for v in (2017, 2022)
+    }
+    if not naics_parents[2017]:
+        raise SystemExit("NAICS 2017 is not loaded. Run `m360 setup`.")
+    bea_parents = {r["code"]: r["parent_code"] or None for r in industries}
+    links = derive_bea_links(bea_parents, detail_naics, naics_parents, concordance)
+
+    conn.execute("delete from bea_naics")
+    order = {"sector": 0, "summary": 1, "underlying_summary": 2, "detail": 3}
+    for r in sorted(industries, key=lambda r: order[r["level"]]):  # parents first
+        conn.execute(
+            """insert into bea_industries (code, title, level, parent_code, note) values (%s, %s, %s, %s, %s)
+               on conflict (code) do update set title = excluded.title, level = excluded.level,
+                 parent_code = excluded.parent_code, note = excluded.note""",
+            (r["code"], r["title"], r["level"], r["parent_code"] or None, r["note"] or None),
+        )
+    with conn.cursor().copy("copy bea_naics (bea_code, naics_version, naics_code, relation) from stdin") as copy:
+        for (bea, version, naics), relation in sorted(links.items()):
+            copy.write_row((bea, version, naics, relation))
+    counts = {"industries": len(industries), "links": len(links)}
+    for relation in ("equivalent", "broader", "narrower", "overlap"):
+        counts[relation] = sum(r == relation for r in links.values())
+    return counts
+
+
 def validate_mapping(mapping: list[dict], industry_ids: set[str], naics: set[str]) -> list[str]:
     """Return a list of problems; empty means the mapping is consistent."""
     problems = []

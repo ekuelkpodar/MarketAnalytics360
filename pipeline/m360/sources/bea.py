@@ -1,8 +1,8 @@
 """BEA GDP by industry: annual value added by industry, national level. Requires BEA_API_KEY.
 
 Industries carry BEA's own codes (for example '3361MV' for motor vehicles), which are based on
-NAICS but are not NAICS codes, so the series are not linked to NAICS here. That link needs a
-reviewed crosswalk. BEA's API returns only current estimates, so a revision appears as a new
+NAICS but are not NAICS codes, so the series carry no NAICS code. They are read against NAICS
+through BEA's own industry table (the bea_naics table and bea_series_naics_2022 view). BEA's API returns only current estimates, so a revision appears as a new
 vintage dated the day we retrieve it.
 
 NOTE: BEA's error format was checked against the live API; the data request and response

@@ -7,6 +7,8 @@ REGISTRY_FILE = REPO_ROOT / "data" / "registry" / "sources.json"
 NAICS_FILE = REPO_ROOT / "data" / "taxonomy" / "naics_2022.csv"
 NAICS_2017_FILE = REPO_ROOT / "data" / "taxonomy" / "naics_2017.csv"
 NAICS_CONCORDANCE_FILE = REPO_ROOT / "data" / "taxonomy" / "naics_2017_to_2022.csv"
+BEA_INDUSTRIES_FILE = REPO_ROOT / "data" / "taxonomy" / "bea_industries.csv"
+BEA_NAICS_FILE = REPO_ROOT / "data" / "taxonomy" / "bea_naics_2017.csv"
 INDUSTRY_NAICS_FILE = REPO_ROOT / "data" / "taxonomy" / "industry_naics.json"
 INDUSTRIES_FILE = REPO_ROOT / "data" / "industries.json"
 
