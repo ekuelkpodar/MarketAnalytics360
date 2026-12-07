@@ -20,6 +20,7 @@ class SeriesDef:
     naics_code: str | None = None
     seasonal_adjustment: str = "not seasonally adjusted"
     country_iso3: str | None = None
+    isic_code: str | None = None
 
 
 @dataclass(frozen=True)
@@ -53,22 +54,22 @@ def upsert_series(conn: psycopg.Connection, dataset_id: str, defs: list[SeriesDe
     conn.execute(
         """create temp table if not exists _series_in (
              key text, name text, measure text, unit text, frequency text, geography text, ownership text,
-             naics_version integer, naics_code text, seasonal_adjustment text, country_iso3 text) on commit drop"""
+             naics_version integer, naics_code text, seasonal_adjustment text, country_iso3 text, isic_code text) on commit drop"""
     )
     conn.execute("truncate _series_in")
     with conn.cursor().copy(
-        "copy _series_in (key, name, measure, unit, frequency, geography, ownership, naics_version, naics_code, seasonal_adjustment, country_iso3) from stdin"
+        "copy _series_in (key, name, measure, unit, frequency, geography, ownership, naics_version, naics_code, seasonal_adjustment, country_iso3, isic_code) from stdin"
     ) as copy:
         for d in defs:
             copy.write_row(
-                (d.key, d.name, d.measure, d.unit, d.frequency, d.geography, d.ownership, d.naics_version, d.naics_code, d.seasonal_adjustment, d.country_iso3)
+                (d.key, d.name, d.measure, d.unit, d.frequency, d.geography, d.ownership, d.naics_version, d.naics_code, d.seasonal_adjustment, d.country_iso3, d.isic_code)
             )
     conn.execute(
         """insert into series (dataset_id, key, name, measure, unit, frequency, geography, ownership,
-                               naics_version, naics_code, seasonal_adjustment, country_iso3)
-           select %s, key, name, measure, unit, frequency, geography, ownership, naics_version, naics_code, seasonal_adjustment, country_iso3
+                               naics_version, naics_code, seasonal_adjustment, country_iso3, isic_code)
+           select %s, key, name, measure, unit, frequency, geography, ownership, naics_version, naics_code, seasonal_adjustment, country_iso3, isic_code
            from _series_in
-           on conflict (dataset_id, key) do update set name = excluded.name, country_iso3 = excluded.country_iso3""",
+           on conflict (dataset_id, key) do update set name = excluded.name, country_iso3 = excluded.country_iso3, isic_code = excluded.isic_code""",
         (dataset_id,),
     )
     return dict(

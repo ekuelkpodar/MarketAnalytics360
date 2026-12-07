@@ -89,7 +89,7 @@ def test_wdi_error_payload_is_raised(conn):
             worldbank.ingest(conn, http, 2020, ["gdp_growth"])
 
 
-WEO_META = {"indicators": {c: {"label": c, "source": "World Economic Outlook (October 2026)", "last-modified": "2026-10-08 14:43:32"} for c in ["NGDP_RPCH", "PCPIPCH", "LUR", "BCA_NGDPD", "GGXWDG_NGDP"]}}
+WEO_META = {"indicators": {c: {"label": c, "source": "World Economic Outlook (October 2026)", "last-modified": "2026-10-08 14:43:32"} for c in ["NGDP_RPCH", "PCPIPCH", "LUR", "BCA_NGDPD", "GGXWDG_NGDP", "GGXCNL_NGDP"]}}
 
 
 def test_weo_marks_projection_years_as_forecasts(conn):

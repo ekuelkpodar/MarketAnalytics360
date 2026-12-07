@@ -4,7 +4,7 @@ from datetime import date
 
 from . import db, registry
 from .http import client
-from .sources import bea, bea_io, bis, bls_timeseries, cbp, commodities, fred, imf_weo, qcew, worldbank
+from .sources import bea, bea_io, bis, bls_timeseries, cbp, commodities, fred, imf_weo, industry_intl, qcew, sdmx_flows, wits, worldbank
 
 
 def _quarter(text: str) -> tuple[int, int]:
@@ -15,6 +15,20 @@ def _quarter(text: str) -> tuple[int, int]:
         return int(year), int(q)
     except ValueError:
         raise argparse.ArgumentTypeError("use the form 2024Q1") from None
+
+
+def run_flows(conn, http, only=None) -> dict:
+    """Every monthly and quarterly flow. One publisher being down must not stop the others."""
+    result = {}
+    for flow in only or sorted(sdmx_flows.FLOWS):
+        try:
+            result[flow] = sdmx_flows.ingest(conn, http, flow)
+        except Exception as exc:
+            conn.rollback()
+            result[flow] = {"error": f"{type(exc).__name__}: {exc}"[:300]}
+    if all("error" in r for r in result.values()):
+        raise RuntimeError(f"Every flow failed: {result}")
+    return result
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -45,6 +59,12 @@ def main(argv: list[str] | None = None) -> None:
     which.add_parser("policy-rates", help="BIS central bank policy rates, monthly (no key)")
     which.add_parser("fx", help="BIS exchange rates against the US dollar, monthly (no key)")
     which.add_parser("commodities", help="World Bank commodity prices, monthly (no key)")
+    cur = which.add_parser("current", help="monthly and quarterly country data from BIS and the OECD (no key)")
+    cur.add_argument("--only", nargs="+", choices=sorted(sdmx_flows.FLOWS))
+    which.add_parser("industry-intl", help="employment by industry (ILOSTAT) and value added by industry (Eurostat), by country (no key)")
+    tr = which.add_parser("trade", help="goods trade by partner and product group from World Bank WITS (no key)")
+    tr.add_argument("--years", nargs="+", type=int, help="years to try, newest wins per reporter (default: three and four years back)")
+    tr.add_argument("--reporters", nargs="+", help="ISO3 codes (default: every reporter)")
     which.add_parser("global", help="countries, then every keyless global dataset")
 
     args = parser.parse_args(argv)
@@ -103,6 +123,12 @@ def main(argv: list[str] | None = None) -> None:
                     result = bis.ingest(conn, http, "bis-fx")
                 elif args.dataset == "commodities":
                     result = commodities.ingest(conn, http)
+                elif args.dataset == "current":
+                    result = run_flows(conn, http, args.only)
+                elif args.dataset == "industry-intl":
+                    result = {"ilo": industry_intl.ingest_ilo(conn, http), "eurostat": industry_intl.ingest_eurostat(conn, http)}
+                elif args.dataset == "trade":
+                    result = wits.ingest(conn, http, args.years, [r.upper() for r in args.reporters] if args.reporters else None)
                 elif args.dataset == "global":
                     result = {
                         "countries": worldbank.ingest_countries(conn, http),
@@ -111,6 +137,7 @@ def main(argv: list[str] | None = None) -> None:
                         "policy_rates": bis.ingest(conn, http, "bis-policy-rates"),
                         "fx": bis.ingest(conn, http, "bis-fx"),
                         "commodities": commodities.ingest(conn, http),
+                        "current": run_flows(conn, http),
                     }
                 else:
                     result = fred.ingest(conn, http, args.series)

@@ -1,0 +1,120 @@
+"""Monthly and quarterly country series from two SDMX services that answer in CSV without a
+key: the Bank for International Settlements and the OECD.
+
+Each flow is one request for every area at once. Areas are matched to the country list (BIS
+uses two-letter codes, the OECD three-letter codes); areas that are not in the list, such as
+publisher-specific groups, are skipped. Both services carry only current values, so a revision
+appears as a new vintage dated the day we retrieve it.
+"""
+
+import csv
+import io
+from dataclasses import dataclass
+from datetime import date
+
+import httpx
+import psycopg
+
+from ..db import ingestion_run
+from ..http import request
+from ..store import Obs, SeriesDef, record_observations, save_raw, upsert_series
+
+BIS = "https://stats.bis.org/api/v2/data/dataflow/BIS"
+OECD = "https://sdmx.oecd.org/public/rest/data"
+EURO_AREA = {"XM": "EMU", "EA20": "EMU", "EA19": "EMU"}
+
+
+@dataclass(frozen=True)
+class Flow:
+    url: str  # without the start period
+    measure: str
+    label: str
+    unit: str
+    frequency: str  # monthly or quarterly
+    area_column: str = "REF_AREA"
+    start: str = "2000"
+
+    def request_url(self) -> str:
+        if self.url.startswith(BIS):
+            return f"{self.url}?format=csv&startPeriod={self.start}"
+        return f"{self.url}?startPeriod={self.start}&format=csvfile"
+
+
+FLOWS: dict[str, Flow] = {
+    "bis-cpi": Flow(f"{BIS}/WS_LONG_CPI/1.0/M..771", "cpi_inflation", "Consumer prices, change on a year earlier", "% per year", "monthly"),
+    "bis-reer": Flow(f"{BIS}/WS_EER/1.0/M.R.B.", "real_effective_exchange_rate", "Real effective exchange rate, broad basket", "index, 2020 = 100", "monthly"),
+    "bis-property": Flow(f"{BIS}/WS_SPP/1.0/Q..R.628", "real_house_prices", "Residential property prices, adjusted for inflation", "index, 2010 = 100", "quarterly"),
+    "bis-credit": Flow(f"{BIS}/WS_TC/2.0/Q..P.A.M.770.A", "private_credit_gdp", "Credit to the private non-financial sector", "% of GDP", "quarterly", area_column="BORROWERS_CTY"),
+    "oecd-qna": Flow(f"{OECD}/OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA_EXPENDITURE_GROWTH_OECD,/Q...S1..B1GQ......G1.", "gdp_growth_quarterly", "Real GDP, change on the previous quarter", "% per quarter", "quarterly", start="2000-Q1"),
+    "oecd-cli": Flow(f"{OECD}/OECD.SDD.STES,DSD_STES@DF_CLI,/.M.LI...AA...H", "leading_indicator", "Composite leading indicator", "index, long-term trend = 100", "monthly", start="2000-01"),
+    "oecd-unemployment": Flow(f"{OECD}/OECD.SDD.TPS,DSD_LFS@DF_IALFS_UNE_M,/..._Z.Y._T.Y_GE15..M", "unemployment_monthly", "Unemployment rate, seasonally adjusted", "% of labor force", "monthly", start="2000-01"),
+    "oecd-industrial-production": Flow(f"{OECD}/OECD.SDD.STES,DSD_STES@DF_INDSERV,/.M.PRVM.IX.BTE.Y...", "industrial_production", "Industrial production, seasonally adjusted", "index, 2015 = 100", "monthly", start="2000-01"),
+}
+
+
+def period_start(text: str, frequency: str) -> date | None:
+    try:
+        if frequency == "quarterly":
+            year, quarter = text.split("-Q")
+            return date(int(year), (int(quarter) - 1) * 3 + 1, 1)
+        year, month = text.split("-")
+        return date(int(year), int(month), 1)
+    except (ValueError, TypeError):
+        return None
+
+
+def parse(body: bytes, flow: Flow, areas: dict[str, tuple[str, str]]) -> tuple[list[SeriesDef], list[Obs]]:
+    """Rows with no value, in another frequency, or for an area not in the country list are skipped."""
+    reader = csv.DictReader(io.StringIO(body.decode("utf-8-sig")))
+    needed = {"OBS_VALUE", "TIME_PERIOD", "FREQ", flow.area_column}
+    if not reader.fieldnames or not needed <= set(reader.fieldnames):
+        raise RuntimeError("Unexpected response; the format may have changed")
+    want = "M" if flow.frequency == "monthly" else "Q"
+    defs: dict[str, SeriesDef] = {}
+    seen: dict[tuple[str, date], str] = {}
+    for r in reader:
+        value = (r["OBS_VALUE"] or "").strip()
+        area = r[flow.area_column]
+        when = period_start(r["TIME_PERIOD"], flow.frequency)
+        if r["FREQ"] != want or area not in areas or value in ("", "NaN") or when is None:
+            continue
+        iso3, name = areas[area]
+        defs.setdefault(iso3, SeriesDef(key=iso3, name=f"{flow.label}: {name}", measure=flow.measure, unit=flow.unit,
+                                        frequency=flow.frequency, geography=name, country_iso3=iso3))
+        if (iso3, when) in seen and seen[(iso3, when)] != value:
+            raise RuntimeError(f"Two different values for {iso3} {r['TIME_PERIOD']}; the query no longer selects one series per area")
+        seen[(iso3, when)] = value
+    return list(defs.values()), [Obs(iso3, when, value) for (iso3, when), value in seen.items()]
+
+
+def area_lookup(conn: psycopg.Connection) -> dict[str, tuple[str, str]]:
+    rows = conn.execute("select iso2, iso3, name from countries").fetchall()
+    by_iso3 = {r[1]: (r[1], r[2]) for r in rows}
+    out = dict(by_iso3)
+    out.update({r[0]: (r[1], r[2]) for r in rows if r[0]})
+    for code, iso3 in EURO_AREA.items():
+        if iso3 in by_iso3:
+            out[code] = by_iso3[iso3]
+    return out
+
+
+def ingest(conn: psycopg.Connection, http: httpx.Client, dataset_id: str, today: date | None = None) -> dict:
+    today = today or date.today()
+    flow = FLOWS[dataset_id]
+    areas = area_lookup(conn)
+    if not areas:
+        raise SystemExit("Countries are not loaded. Run `m360 ingest countries` first.")
+    with ingestion_run(conn, dataset_id, {"start": flow.start}) as (run_id, stats):
+        url = flow.request_url()
+        resp = request(http, "GET", url)
+        resp.raise_for_status()
+        defs, observations = parse(resp.content, flow, areas)
+        if not observations:
+            raise RuntimeError(f"{dataset_id} parsed to zero observations; the format may have changed")
+        raw_id = save_raw(conn, dataset_id, run_id, url, resp.content, resp.headers.get("content-type"))
+        ids = upsert_series(conn, dataset_id, defs)
+        stats["raw_records"] += 1
+        stats["observations_seen"] += len(observations)
+        stats["observations_new"] += record_observations(conn, ids, observations, raw_id, today)
+        conn.commit()
+    return {"series": len(defs), **stats}

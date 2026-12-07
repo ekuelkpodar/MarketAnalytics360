@@ -59,7 +59,7 @@ jobs:
           if [ -n "$REQUESTED" ]; then
             jobs="$REQUESTED"
           elif [ "$SCHEDULE" = "43 7 * * 1" ]; then
-            jobs="qcew"
+            jobs="qcew industry-intl trade"
             [ -n "$CENSUS_API_KEY" ] && jobs="$jobs cbp"
             [ -n "$BEA_API_KEY" ] && jobs="$jobs bea"
             [ -n "$BLS_API_KEY" ] && jobs="$jobs bls"
@@ -70,7 +70,7 @@ jobs:
           failed=""
           for job in $jobs; do
             case "$job" in
-              global|countries|wdi|weo|policy-rates|fx|commodities|io|qcew|cbp|bea|bls|fred) ;;
+              global|countries|wdi|weo|policy-rates|fx|commodities|current|industry-intl|trade|io|qcew|cbp|bea|bls|fred) ;;
               *) echo "Unknown job: $job"; failed="$failed $job"; continue ;;
             esac
             echo "::group::m360 ingest $job"

@@ -134,6 +134,66 @@
       "attribution": "United Nations Statistics Division, ISIC Rev. 4",
       "notes": "Stored in data/taxonomy/isic_rev4.csv. The link from NAICS 2022 (naics_2022_to_isic_4.csv) is the U.S. Census Bureau's concordance.",
       "status": "active"
+    },
+    {
+      "id": "oecd",
+      "name": "OECD Data Explorer",
+      "publisher": "Organisation for Economic Co-operation and Development",
+      "url": "https://data-explorer.oecd.org/",
+      "accessMethod": "SDMX REST API (CSV)",
+      "requiresKey": false,
+      "cost": "Free",
+      "coverage": "Quarterly national accounts, monthly labor and production statistics and leading indicators for OECD members and partner economies",
+      "license": "OECD terms and conditions; most data under CC BY 4.0",
+      "redistribution": "review",
+      "attribution": "OECD",
+      "notes": "Review the terms of the individual dataset before redistributing.",
+      "status": "active"
+    },
+    {
+      "id": "eurostat",
+      "name": "Eurostat",
+      "publisher": "European Commission, Eurostat",
+      "url": "https://ec.europa.eu/eurostat",
+      "accessMethod": "Statistics API (JSON-stat)",
+      "requiresKey": false,
+      "cost": "Free",
+      "coverage": "National accounts by industry for EU members and some neighbors",
+      "license": "Free reuse with attribution (Commission Decision 2011/833/EU)",
+      "redistribution": "allowed",
+      "attribution": "Eurostat",
+      "notes": "Industries follow NACE Rev. 2, which matches ISIC Rev. 4 at the section and division level.",
+      "status": "active"
+    },
+    {
+      "id": "ilo",
+      "name": "ILOSTAT",
+      "publisher": "International Labour Organization",
+      "url": "https://ilostat.ilo.org/",
+      "accessMethod": "Data API (CSV)",
+      "requiresKey": false,
+      "cost": "Free",
+      "coverage": "Employment by economic activity for most countries",
+      "license": "Free to use with attribution",
+      "redistribution": "review",
+      "attribution": "ILOSTAT",
+      "notes": "Figures come from national labor force surveys of differing quality and frequency.",
+      "status": "active"
+    },
+    {
+      "id": "wits",
+      "name": "World Integrated Trade Solution",
+      "publisher": "World Bank, with UNCTAD, UN Statistics Division, WTO and ITC",
+      "url": "https://wits.worldbank.org/",
+      "accessMethod": "TradeStats API (SDMX-JSON)",
+      "requiresKey": false,
+      "cost": "Free",
+      "coverage": "Annual goods trade by partner and by product group, from UN Comtrade",
+      "license": "World Bank terms; underlying data from UN Comtrade",
+      "redistribution": "review",
+      "attribution": "World Bank WITS, based on UN Comtrade",
+      "notes": "Goods only; services trade is not included. Exports reported by one country rarely equal the imports its partner reports.",
+      "status": "active"
     }
   ],
   "datasets": [
@@ -289,6 +349,105 @@
       "refreshCadence": "Benchmark tables about every five years",
       "staleAfterDays": 1900,
       "methodologyUrl": "https://www.bea.gov/data/industries/input-output-accounts-data"
+    },
+    {
+      "id": "bis-cpi",
+      "sourceId": "bis",
+      "name": "Consumer prices",
+      "description": "Monthly consumer price inflation, year on year, for about 60 economies.",
+      "refreshCadence": "Monthly",
+      "staleAfterDays": 45,
+      "methodologyUrl": "https://data.bis.org/topics/CPI"
+    },
+    {
+      "id": "bis-reer",
+      "sourceId": "bis",
+      "name": "Effective exchange rates",
+      "description": "Monthly real effective exchange rates against a broad basket of 64 economies.",
+      "refreshCadence": "Monthly",
+      "staleAfterDays": 45,
+      "methodologyUrl": "https://data.bis.org/topics/EER"
+    },
+    {
+      "id": "bis-property",
+      "sourceId": "bis",
+      "name": "Residential property prices",
+      "description": "Quarterly house prices adjusted for consumer price inflation.",
+      "refreshCadence": "Quarterly",
+      "staleAfterDays": 120,
+      "methodologyUrl": "https://data.bis.org/topics/RPP"
+    },
+    {
+      "id": "bis-credit",
+      "sourceId": "bis",
+      "name": "Credit to the non-financial sector",
+      "description": "Quarterly credit to households and non-financial companies as a share of GDP.",
+      "refreshCadence": "Quarterly",
+      "staleAfterDays": 120,
+      "methodologyUrl": "https://data.bis.org/topics/TOTAL_CREDIT"
+    },
+    {
+      "id": "oecd-qna",
+      "sourceId": "oecd",
+      "name": "Quarterly national accounts",
+      "description": "Quarter-on-quarter growth of real GDP.",
+      "refreshCadence": "Quarterly, with frequent revisions",
+      "staleAfterDays": 60,
+      "methodologyUrl": "https://www.oecd.org/en/data/datasets/oecd-DE.html"
+    },
+    {
+      "id": "oecd-cli",
+      "sourceId": "oecd",
+      "name": "Composite leading indicators",
+      "description": "Monthly indicators designed to signal turning points in economic activity.",
+      "refreshCadence": "Monthly",
+      "staleAfterDays": 60,
+      "methodologyUrl": "https://www.oecd.org/en/data/insights/statistical-releases.html"
+    },
+    {
+      "id": "oecd-unemployment",
+      "sourceId": "oecd",
+      "name": "Monthly unemployment rates",
+      "description": "Seasonally adjusted unemployment rates from labor force surveys.",
+      "refreshCadence": "Monthly",
+      "staleAfterDays": 60,
+      "methodologyUrl": "https://www.oecd.org/en/data/indicators/unemployment-rate.html"
+    },
+    {
+      "id": "oecd-industrial-production",
+      "sourceId": "oecd",
+      "name": "Industrial production",
+      "description": "Monthly volume index of production in industry excluding construction.",
+      "refreshCadence": "Monthly",
+      "staleAfterDays": 60,
+      "methodologyUrl": "https://www.oecd.org/en/data/indicators/industrial-production.html"
+    },
+    {
+      "id": "eurostat-industry",
+      "sourceId": "eurostat",
+      "name": "Value added and employment by industry",
+      "description": "Annual gross value added and employment by NACE Rev. 2 industry (64 branches) for European countries.",
+      "refreshCadence": "Updated through the year as countries report",
+      "staleAfterDays": 120,
+      "methodologyUrl": "https://ec.europa.eu/eurostat/cache/metadata/en/nama10_esms.htm"
+    },
+    {
+      "id": "ilo-employment-industry",
+      "sourceId": "ilo",
+      "name": "Employment by economic activity",
+      "description": "Annual employment by ISIC Rev. 4 section, from national labor force surveys.",
+      "refreshCadence": "Updated as countries report",
+      "staleAfterDays": 200,
+      "methodologyUrl": "https://ilostat.ilo.org/methods/concepts-and-definitions/description-employment-by-economic-activity/"
+    },
+    {
+      "id": "wits-trade",
+      "sourceId": "wits",
+      "name": "Goods trade by partner and product group",
+      "description": "Annual exports and imports of goods for each reporting country, by partner and by broad product group, in US dollars.",
+      "refreshCadence": "Annual, as countries report to UN Comtrade",
+      "staleAfterDays": 400,
+      "methodologyUrl": "https://wits.worldbank.org/wits/wits/witshelp/Content/Data_Retrieval/P/Intro/C2.Types_of_Tables.htm"
     }
   ]
 }
