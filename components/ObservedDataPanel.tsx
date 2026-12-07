@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import classNames from "classnames";
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { AnnualBlock, DatasetInfo, IndustryObserved, NaicsBlock, NaicsFit, ObservedSeries } from "../lib/observedTypes";
-import { displayUnit, formatPeriod, formatValue, MEASURE_LABELS, noiseText, yearOverYear } from "../lib/observedFormat";
+import { AnnualBlock, DatasetInfo, IndustryObserved, NaicsBlock, NaicsFit, ObservedSeries, ValueAddedBlock } from "../lib/observedTypes";
+import { displayUnit, isDollarAmount, formatPeriod, formatValue, MEASURE_LABELS, noiseText, yearOverYear } from "../lib/observedFormat";
 import { EmptyState, InfoStateBadge } from "./common/InfoState";
 
 const FIT_TEXT: Record<NaicsFit, { label: string; detail: string; className: string }> = {
@@ -119,7 +119,81 @@ function Body({ data, activeCode, onSelect }: { data: IndustryObserved; activeCo
       )}
 
       {data.annualDataset && active.annual && <AnnualSection block={active} annual={active.annual} dataset={data.annualDataset} naicsVersion={data.naicsVersion} />}
+      {data.valueAddedDataset && active.valueAdded && (
+        <ValueAddedSection block={active} valueAdded={active.valueAdded} dataset={data.valueAddedDataset} naicsVersion={data.naicsVersion} />
+      )}
     </div>
+  );
+}
+
+/** BEA value added for the selected category, or for the BEA industry that contains it. */
+function ValueAddedSection({ block, valueAdded, dataset, naicsVersion }: { block: NaicsBlock; valueAdded: ValueAddedBlock; dataset: DatasetInfo; naicsVersion: number }) {
+  const [showTable, setShowTable] = useState(false);
+  const { industry, series } = valueAdded;
+  const naics = `NAICS ${naicsVersion} ${block.code}`;
+  return (
+    <section className="space-y-3 border-t border-slate-200 pt-3" data-testid="value-added-section" aria-label="BEA value added">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <div className="text-sm font-semibold text-slate-800">Value added</div>
+          <div className="text-xs text-slate-600">BEA GDP by industry: the industry&apos;s contribution to U.S. gross domestic product, annual</div>
+        </div>
+        {series && (
+          <button onClick={() => setShowTable((v) => !v)} className="rounded border border-slate-200 px-2 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50">
+            {showTable ? "Show chart" : "Show as table"}
+          </button>
+        )}
+      </div>
+
+      {!dataset.lastSuccess ? (
+        <EmptyState title="BEA value added has not been loaded">
+          No BEA data is on file yet. Run the <code>bea</code> ingestion job (see README) to show it here.
+        </EmptyState>
+      ) : (
+        <>
+          {dataset.isStale && (
+            <div role="alert" className="rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-xs text-amber-900" data-testid="value-added-stale-warning">
+              <span className="font-semibold">This data may be out of date.</span> It was last refreshed on {dataset.lastSuccess.slice(0, 10)}, more than{" "}
+              {dataset.staleAfterDays} days ago.
+            </div>
+          )}
+          {!industry ? (
+            <EmptyState title={`No BEA industry matches NAICS ${block.code}`}>
+              BEA publishes value added under its own industry codes, and none of them equals or contains this category. Values for industries that only overlap it
+              are not shown.
+            </EmptyState>
+          ) : !series ? (
+            <EmptyState title={`No BEA values on file for ${industry.title}`}>
+              This category corresponds to BEA industry {industry.code}, but no value added for it is on file. Nothing is estimated in its place.
+            </EmptyState>
+          ) : (
+            <>
+              {industry.relation === "equivalent" ? (
+                <p className="text-xs text-slate-600" data-testid="value-added-match">
+                  BEA industry {industry.code}, {industry.title}, covers the same industries as {naics}.
+                </p>
+              ) : (
+                <div className="rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-xs text-amber-900" data-testid="value-added-broader">
+                  <span className="font-semibold">Broader industry.</span> BEA does not publish value added for {naics} on its own. The figures below are for BEA
+                  industry {industry.code}, {industry.title}, which contains this category and others. They are not the value added of this category.
+                </div>
+              )}
+              <div className="grid gap-3 md:grid-cols-3">
+                {showTable ? <SeriesTable series={series} testPrefix="va-" /> : <SeriesChart series={series} testPrefix="va-" />}
+              </div>
+            </>
+          )}
+          <div className="border-t border-slate-100 pt-2 text-xs text-slate-500" data-testid="value-added-source">
+            Source: {dataset.attribution},{" "}
+            <a className="underline" href={dataset.methodologyUrl ?? dataset.sourceUrl} target="_blank" rel="noreferrer">
+              {dataset.name}
+            </a>
+            . Last refreshed {dataset.lastSuccess.slice(0, 10)}. {dataset.refreshCadence}. Current dollars, not adjusted for inflation, so year-over-year change
+            includes price change. BEA counts government-run schools, hospitals, utilities and transit under government, not in the industry shown here.
+          </div>
+        </>
+      )}
+    </section>
   );
 }
 
@@ -266,13 +340,13 @@ function SeriesChart({ series, testPrefix }: { series: ObservedSeries; testPrefi
             <CartesianGrid stroke="#e2e8f0" vertical={false} />
             <XAxis dataKey="label" tickLine={false} axisLine={false} tick={{ fontSize: 10, fill: "#64748b" }} minTickGap={40} />
             <YAxis
-              width={series.measure === "annual_payroll" ? 56 : 44}
+              width={isDollarAmount(series.measure) ? 56 : 44}
               tickLine={false}
               axisLine={false}
               tick={{ fontSize: 10, fill: "#64748b" }}
               domain={["auto", "auto"]}
               tickFormatter={(v: number) =>
-                series.measure === "annual_payroll" ? formatValue(series.measure, v) : Intl.NumberFormat("en-US", { notation: "compact" }).format(v)
+                isDollarAmount(series.measure) ? formatValue(series.measure, v) : Intl.NumberFormat("en-US", { notation: "compact" }).format(v)
               }
             />
             <Tooltip formatter={(v: number) => [formatValue(series.measure, Number(v)), MEASURE_LABELS[series.measure]]} />

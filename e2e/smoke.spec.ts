@@ -22,8 +22,8 @@ test("main console: demo session, missing data shown as missing, no key in the b
   await page.getByPlaceholder(/search|filter/i).first().fill("Aerospace");
   await page.getByRole("button", { name: /Aerospace/ }).first().click();
   await expect(page.getByTestId("coverage-note")).toContainText("0 of 4 detail sections");
-  // With a database there is one more: the Census section has nothing for this category either.
-  await expect(page.locator("#live-console [data-empty-state]")).toHaveCount(HAS_DB ? 7 : 6);
+  // With a database there are two more: the Census and BEA sections have nothing for this category either.
+  await expect(page.locator("#live-console [data-empty-state]")).toHaveCount(HAS_DB ? 8 : 6);
   await expect(page.getByText("Mass market consumers")).toHaveCount(0);
 
   // AI is server-configured; with no key the button is disabled and there is nowhere to type one.
@@ -93,6 +93,17 @@ test("observed data: real series with source and mapping, or an honest empty sta
   await annual.getByRole("button", { name: "Show as table" }).click();
   await expect(annual.getByRole("cell", { name: "150,000" })).toBeVisible();
 
+  // BEA value added, also a synthetic test extract (pipeline/tests/fixtures/bea_synthetic.json).
+  // BEA has no industry for NAICS 3361 alone, so the containing industry is shown and labeled.
+  const va = panel.getByTestId("value-added-section");
+  await expect(va.getByTestId("value-added-broader")).toContainText("Broader industry");
+  await expect(va.getByTestId("value-added-broader")).toContainText("3361MV, Motor vehicles, bodies and trailers, and parts");
+  await expect(va.getByTestId("value-added-match")).toHaveCount(0);
+  await expect(va.getByTestId("va-latest-value_added")).toHaveText("$168B");
+  await expect(va).toContainText("+5.0% vs. a year earlier");
+  await expect(va.getByTestId("value-added-source")).toContainText("U.S. Bureau of Economic Analysis");
+  await expect(va.getByTestId("value-added-stale-warning")).toHaveCount(0);
+
   // A mapped code the fixtures hold nothing for shows empty states, not zeros.
   await panel.getByRole("tab", { name: /NAICS 3362/ }).click();
   await expect(panel).toContainText("No published values for NAICS 3362");
@@ -112,6 +123,19 @@ test("observed data: real series with source and mapping, or an honest empty sta
   await expect(annual).toContainText("Not shown for NAICS 4582");
   await expect(annual).toContainText("4482 Shoe Stores");
   await expect(annual.locator('[data-testid^="annual-latest-"]')).toHaveCount(0);
+
+  // Oil and gas extraction is one industry in both NAICS and BEA's codes: shown without the warning.
+  await page.getByPlaceholder("Search industries...").fill("Oil and Gas Exploration");
+  await page.getByRole("button", { name: /^Oil and Gas Exploration/ }).first().click();
+  await expect(va.getByTestId("value-added-match")).toContainText("BEA industry 211, Oil and gas extraction, covers the same industries as NAICS 2022 211");
+  await expect(va.getByTestId("value-added-broader")).toHaveCount(0);
+  await expect(va.getByTestId("va-latest-value_added")).toHaveText("$270B");
+  await expect(va).toContainText("-10.0% vs. a year earlier");
+
+  // Aerospace has a matching BEA industry, but the fixture holds no values for it.
+  await page.getByPlaceholder("Search industries...").fill("Aerospace and Defense");
+  await page.getByRole("button", { name: /^Aerospace and Defense/ }).first().click();
+  await expect(va).toContainText("No BEA values on file for Aerospace product and parts manufacturing");
 
   // A profile with no NAICS equivalent says so.
   await page.getByPlaceholder("Search industries...").fill("E-commerce");

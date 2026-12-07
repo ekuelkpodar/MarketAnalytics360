@@ -13,7 +13,7 @@ export interface ObservedPoint {
 }
 
 export interface ObservedSeries {
-  measure: "employment" | "establishments" | "avg_weekly_wage" | "employment_mid_march" | "annual_payroll";
+  measure: "employment" | "establishments" | "avg_weekly_wage" | "employment_mid_march" | "annual_payroll" | "value_added";
   unit: string;
   frequency: "monthly" | "quarterly" | "annual";
   seasonalAdjustment: string;
@@ -39,6 +39,23 @@ export interface AnnualBlock {
   series: ObservedSeries[];
 }
 
+/** The BEA industry used for a NAICS category, and how it relates to that category. */
+export interface BeaIndustry {
+  code: string;
+  title: string;
+  level: "sector" | "summary" | "underlying_summary" | "detail";
+  /** "equivalent": same industries. "broader": the BEA industry contains the category and more. */
+  relation: "equivalent" | "broader";
+}
+
+/** BEA value added for one NAICS 2022 category. */
+export interface ValueAddedBlock {
+  /** Null when no BEA industry equals or contains the category. */
+  industry: BeaIndustry | null;
+  /** Null when BEA values for that industry are not on file. */
+  series: ObservedSeries | null;
+}
+
 export interface NaicsBlock {
   code: string;
   title: string;
@@ -48,6 +65,8 @@ export interface NaicsBlock {
   series: ObservedSeries[];
   /** Null when County Business Patterns is not in the source registry. */
   annual: AnnualBlock | null;
+  /** Null when BEA GDP by industry is not in the source registry. */
+  valueAdded: ValueAddedBlock | null;
 }
 
 export interface DatasetInfo {
@@ -82,5 +101,7 @@ export interface IndustryObserved {
   dataset: DatasetInfo | null;
   /** Census County Business Patterns. Null when it is not in the source registry. */
   annualDataset: DatasetInfo | null;
+  /** BEA GDP by industry. Null when it is not in the source registry. */
+  valueAddedDataset: DatasetInfo | null;
   naics: NaicsBlock[];
 }

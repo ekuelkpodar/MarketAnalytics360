@@ -1,6 +1,6 @@
 """Seed an EMPTY database with the small real QCEW extract used by the tests, plus a SYNTHETIC
-County Business Patterns extract (invented numbers in the Census layout; no real extract could
-be captured without an API key).
+County Business Patterns extract and a SYNTHETIC BEA value added extract (invented numbers in
+the publishers' layouts; no real extracts could be captured without API keys).
 
 For CI and local end-to-end tests only. It refuses to touch a database that already holds
 observations, so it cannot overwrite real data.
@@ -15,7 +15,7 @@ import os
 import httpx
 
 from m360 import db, registry
-from m360.sources import cbp, qcew
+from m360.sources import bea, cbp, qcew
 
 FIXTURES = Path(__file__).resolve().parents[1] / "tests" / "fixtures"
 FIXTURE = FIXTURES / "qcew_us_2025q1.csv"
@@ -31,6 +31,11 @@ def cbp_response(request: httpx.Request) -> httpx.Response:
     return httpx.Response(200, json=years[year])
 
 
+def bea_response(request: httpx.Request) -> httpx.Response:
+    fixture = json.loads((FIXTURES / "bea_synthetic.json").read_text())
+    return httpx.Response(200, json=fixture["tables" if request.url.params["method"] == "GetParameterValues" else "data"])
+
+
 def main() -> None:
     with db.connect() as conn:
         db.migrate(conn)
@@ -40,6 +45,7 @@ def main() -> None:
         registry.load_naics(conn)
         registry.load_naics(conn, 2017)
         registry.load_concordance(conn)
+        registry.load_bea_crosswalk(conn)
         registry.load_industry_mapping(conn)
         conn.commit()
         transport = httpx.MockTransport(lambda request: httpx.Response(200, content=FIXTURE.read_bytes()))
@@ -48,6 +54,9 @@ def main() -> None:
         os.environ.setdefault("CENSUS_API_KEY", "not-a-real-key")  # never sent anywhere: the transport below is local
         with httpx.Client(transport=httpx.MockTransport(cbp_response)) as http:
             print(cbp.ingest(conn, http, 2022, today=date.today()))
+        os.environ.setdefault("BEA_API_KEY", "not-a-real-key")  # likewise never sent anywhere
+        with httpx.Client(transport=httpx.MockTransport(bea_response)) as http:
+            print(bea.ingest(conn, http, today=date.today()))
 
 
 if __name__ == "__main__":

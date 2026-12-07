@@ -12,6 +12,7 @@ const empty = (status: IndustryObserved["status"]): IndustryObserved => ({
   mappingNote: null,
   dataset: null,
   annualDataset: null,
+  valueAddedDataset: null,
   naics: []
 });
 

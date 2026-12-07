@@ -61,6 +61,13 @@ describe("observed formatting", () => {
     expect(noiseText("?")).toBeNull();
   });
 
+  it("shows BEA value added in dollars", () => {
+    // BEA publishes value added in billions of dollars.
+    expect(formatValue("value_added", 168)).toBe("$168B");
+    expect(formatValue("value_added", 27720.7)).toBe("$27.72T");
+    expect(displayUnit({ measure: "value_added", unit: "Billions of dollars" })).toBe("current USD, abbreviated");
+  });
+
   it("computes year-over-year change only when the prior year is on file", () => {
     const p = (period: string, value: number) => ({ period, value, revisions: 0 });
     expect(yearOverYear([p("2025-06-01", 200), p("2026-06-01", 210)])).toBeCloseTo(5);
@@ -71,9 +78,10 @@ describe("observed formatting", () => {
 });
 
 // A stand-in database that answers by which table the query reads.
-function fakeDb(parts: { mapping?: any[]; note?: any[]; dataset?: any[]; series?: any[]; links?: any[]; annual?: any[] }): Queryable {
+function fakeDb(parts: { mapping?: any[]; note?: any[]; dataset?: any[]; series?: any[]; links?: any[]; annual?: any[]; bea?: any[] }): Queryable {
   return {
     query: async (text: string, params?: unknown[]) => {
+      if (text.includes("from bea_naics")) return { rows: parts.bea ?? [] };
       if (text.includes("from series_naics_2022")) return { rows: parts.annual ?? [] };
       if (text.includes("from naics_concordance")) return { rows: parts.links ?? [] };
       if (text.includes("from industry_naics")) return { rows: parts.mapping ?? [] };
@@ -183,6 +191,60 @@ describe("getIndustryObserved", () => {
     expect(vehicles.annual?.links).toEqual([{ version: 2017, code: "3361", title: "Motor Vehicle Manufacturing", relation: "equivalent" }]);
     // A reorganised category keeps its link, so the UI can explain it, but gets no values.
     expect(shoes.annual).toEqual({ links: [{ version: 2017, code: "4482", title: "Shoe Stores", relation: "partial" }], series: [] });
+  });
+
+  describe("BEA value added", () => {
+    const beaDataset = { ...cbpDataset, id: "bea-gdp-by-industry", name: "GDP by industry: value added", attribution: "U.S. Bureau of Economic Analysis" };
+    const link = (naics: string, code: string, level: string, relation: string, values?: number[]) => ({
+      naics_code: naics,
+      bea_code: code,
+      bea_title: `BEA ${code}`,
+      bea_level: level,
+      relation,
+      ...(values
+        ? {
+            measure: "value_added",
+            unit: "Billions of dollars",
+            frequency: "annual",
+            seasonal_adjustment: "not seasonally adjusted",
+            latest_vintage: "2026-12-01",
+            points: values.map((v, i) => ({ period: `202${2 + i}-01-01`, value: String(v), revisions: "0" }))
+          }
+        : { measure: null, unit: null, frequency: null, seasonal_adjustment: null, latest_vintage: null, points: null })
+    });
+    const run = (bea: any[], codes = ["3361"]) =>
+      getIndustryObserved(fakeDb({ mapping: codes.map((c) => ({ naics_code: c, fit: "partial", title: c })), dataset: [beaDataset], bea }), "x");
+
+    it("is left out when BEA is not in the registry", async () => {
+      const out = await getIndustryObserved(fakeDb({ mapping: [{ naics_code: "3361", fit: "partial", title: "x" }] }), "x");
+      expect(out.valueAddedDataset).toBeNull();
+      expect(out.naics[0].valueAdded).toBeNull();
+    });
+
+    it("uses the equivalent industry when it has values", async () => {
+      const out = await run([link("3361", "33DG", "sector", "broader", [900]), link("3361", "3361", "underlying_summary", "equivalent", [50, 52])]);
+      expect(out.status).toBe("ok");
+      expect(out.naics[0].valueAdded?.industry).toEqual({ code: "3361", title: "BEA 3361", level: "underlying_summary", relation: "equivalent" });
+      expect(out.naics[0].valueAdded?.series?.points.map((p) => p.value)).toEqual([50, 52]);
+      expect(out.naics[0].valueAdded?.series?.measure).toBe("value_added");
+    });
+
+    it("falls back to the narrowest broader industry that has values", async () => {
+      const out = await run([
+        link("3361", "33DG", "sector", "broader", [900]),
+        link("3361", "3361MV", "summary", "broader", [160, 168]),
+        link("3361", "3361", "underlying_summary", "equivalent") // equivalent, but BEA publishes no values at this level
+      ]);
+      expect(out.naics[0].valueAdded?.industry).toMatchObject({ code: "3361MV", relation: "broader" });
+      expect(out.naics[0].valueAdded?.series?.points.at(-1)?.value).toBe(168);
+    });
+
+    it("names the matching industry when no values are on file, and reports no match otherwise", async () => {
+      const out = await run([link("3361", "33DG", "sector", "broader"), link("3361", "3361MV", "summary", "broader")], ["3361", "48-49"]);
+      expect(out.status).toBe("no_data");
+      expect(out.naics[0].valueAdded).toEqual({ industry: { code: "3361MV", title: "BEA 3361MV", level: "summary", relation: "broader" }, series: null });
+      expect(out.naics[1].valueAdded).toEqual({ industry: null, series: null });
+    });
   });
 
   it("falls back to the largest ownership when there is no private series", async () => {

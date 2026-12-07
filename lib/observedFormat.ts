@@ -5,11 +5,17 @@ export const MEASURE_LABELS: Record<ObservedSeries["measure"], string> = {
   establishments: "Establishments",
   avg_weekly_wage: "Average weekly wage",
   employment_mid_march: "Employment (mid-March)",
-  annual_payroll: "Annual payroll"
+  annual_payroll: "Annual payroll",
+  value_added: "Value added"
 };
 
-/** Census publishes payroll in thousands of dollars; it is shown in dollars, abbreviated. */
+/** Dollar amounts the publisher states in thousands or billions, mapped to the factor that turns them into dollars. */
+const DOLLAR_SCALE: Partial<Record<ObservedSeries["measure"], number>> = { annual_payroll: 1e3, value_added: 1e9 };
+export const isDollarAmount = (measure: ObservedSeries["measure"]) => measure in DOLLAR_SCALE;
+
+/** Census publishes payroll in thousands of dollars and BEA value added in billions; both are shown in dollars, abbreviated. */
 export function displayUnit(series: Pick<ObservedSeries, "measure" | "unit">): string {
+  if (series.measure === "value_added") return "current USD, abbreviated";
   return series.measure === "annual_payroll" ? "USD, abbreviated" : series.unit;
 }
 
@@ -21,8 +27,8 @@ export function noiseText(flag: string | null | undefined): string | null {
 
 export function formatValue(measure: ObservedSeries["measure"], value: number): string {
   if (measure === "avg_weekly_wage") return `$${value.toLocaleString("en-US")}`;
-  if (measure === "annual_payroll")
-    return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", notation: "compact", maximumSignificantDigits: 4 }).format(value * 1000);
+  const scale = DOLLAR_SCALE[measure];
+  if (scale) return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", notation: "compact", maximumSignificantDigits: 4 }).format(value * scale);
   return value.toLocaleString("en-US");
 }
 

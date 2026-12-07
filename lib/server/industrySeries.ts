@@ -1,4 +1,4 @@
-import { AnnualBlock, ConcordanceLink, DatasetInfo, IndustryObserved, NaicsBlock, ObservedSeries } from "../observedTypes";
+import { AnnualBlock, BeaIndustry, ConcordanceLink, DatasetInfo, IndustryObserved, NaicsBlock, ObservedSeries, ValueAddedBlock } from "../observedTypes";
 import { Queryable } from "./db";
 
 const DATASET_ID = "bls-qcew";
@@ -6,6 +6,8 @@ const NAICS_VERSION = 2022;
 const MEASURES = ["employment", "establishments", "avg_weekly_wage"] as const;
 const ANNUAL_DATASET_ID = "census-cbp";
 const ANNUAL_MEASURES = ["establishments", "employment_mid_march", "annual_payroll"] as const;
+const VALUE_ADDED_DATASET_ID = "bea-gdp-by-industry";
+const BEA_DEPTH: Record<string, number> = { sector: 0, summary: 1, underlying_summary: 2, detail: 3 };
 const MEASURE_ORDER = new Map<string, number>([...MEASURES, ...ANNUAL_MEASURES].map((m, i) => [m, i]));
 
 const iso = (d: Date | string) => (d instanceof Date ? d.toISOString().slice(0, 10) : String(d).slice(0, 10));
@@ -58,7 +60,7 @@ async function datasetInfo(db: Queryable, datasetId: string): Promise<DatasetInf
  * from the stored source records; nothing is estimated or filled in.
  */
 export async function getIndustryObserved(db: Queryable, industryId: string): Promise<IndustryObserved> {
-  const [mapping, note, dataset, annualDataset] = await Promise.all([
+  const [mapping, note, dataset, annualDataset, valueAddedDataset] = await Promise.all([
     db.query(
       `select m.naics_code, m.fit, n.title
        from industry_naics m join naics_codes n on n.version = m.naics_version and n.code = m.naics_code
@@ -67,9 +69,10 @@ export async function getIndustryObserved(db: Queryable, industryId: string): Pr
     ),
     db.query(`select note from industry_mapping_notes where industry_id = $1`, [industryId]),
     datasetInfo(db, DATASET_ID),
-    datasetInfo(db, ANNUAL_DATASET_ID)
+    datasetInfo(db, ANNUAL_DATASET_ID),
+    datasetInfo(db, VALUE_ADDED_DATASET_ID)
   ]);
-  const base = { naicsVersion: NAICS_VERSION, mappingNote: note.rows[0]?.note ?? null, dataset, annualDataset };
+  const base = { naicsVersion: NAICS_VERSION, mappingNote: note.rows[0]?.note ?? null, dataset, annualDataset, valueAddedDataset };
   if (mapping.rows.length === 0) return { ...base, status: "unmapped", naics: [] };
 
   const codes = mapping.rows.map((r) => r.naics_code);
@@ -96,6 +99,7 @@ export async function getIndustryObserved(db: Queryable, industryId: string): Pr
   );
 
   const annual = annualDataset ? await annualBlocks(db, codes) : null;
+  const valueAdded = valueAddedDataset ? await valueAddedBlocks(db, codes) : null;
 
   const naics: NaicsBlock[] = mapping.rows.map((m) => {
     const forCode = rows.filter((r) => r.naics_code === m.naics_code);
@@ -109,11 +113,12 @@ export async function getIndustryObserved(db: Queryable, industryId: string): Pr
       fit: m.fit,
       ownership: series.length ? ownership : null,
       series,
-      annual: annual ? (annual.get(m.naics_code) ?? { links: [], series: [] }) : null
+      annual: annual ? (annual.get(m.naics_code) ?? { links: [], series: [] }) : null,
+      valueAdded: valueAdded ? (valueAdded.get(m.naics_code) ?? { industry: null, series: null }) : null
     };
   });
 
-  return { ...base, status: naics.some((n) => n.series.length || n.annual?.series.length) ? "ok" : "no_data", naics };
+  return { ...base, status: naics.some((n) => n.series.length || n.annual?.series.length || n.valueAdded?.series) ? "ok" : "no_data", naics };
 }
 
 /**
@@ -158,6 +163,56 @@ async function annualBlocks(db: Queryable, codes: string[]): Promise<Map<string,
   }
   for (const r of series.rows) out.get(r.naics_code)?.series.push(toSeries(r));
   out.forEach((b) => b.series.sort(byMeasure));
+  return out;
+}
+
+/**
+ * BEA value added for each NAICS 2022 code. BEA uses its own industry codes, so each code is
+ * matched to a BEA industry through BEA's industry table: one that covers the same industries
+ * if there is one, otherwise the narrowest one that contains the code. A BEA industry that
+ * only overlaps the code, or is only part of it, is never used.
+ */
+async function valueAddedBlocks(db: Queryable, codes: string[]): Promise<Map<string, ValueAddedBlock>> {
+  const { rows } = await db.query(
+    `with links as (
+       select l.naics_code, b.code, b.title, b.level, l.relation
+       from bea_naics l join bea_industries b on b.code = l.bea_code
+       where l.naics_version = $1 and l.naics_code = any($2) and l.relation in ('equivalent', 'broader')
+     ), picked as (
+       select s.id, split_part(s.key, ':', 3) as bea_code, s.measure, s.unit, s.frequency, s.seasonal_adjustment
+       from series s
+       where s.dataset_id = $3 and s.measure = 'value_added' and split_part(s.key, ':', 3) in (select code from links)
+     ), latest as (
+       select distinct on (o.series_id, o.period_start)
+              o.series_id, o.period_start, o.value, o.vintage,
+              count(*) over (partition by o.series_id, o.period_start) - 1 as revisions
+       from observations o where o.series_id in (select id from picked)
+       order by o.series_id, o.period_start, o.vintage desc
+     ), agg as (
+       select p.bea_code, p.measure, p.unit, p.frequency, p.seasonal_adjustment, max(l.vintage) as latest_vintage,
+              json_agg(json_build_object('period', l.period_start, 'value', l.value, 'revisions', l.revisions) order by l.period_start) as points
+       from picked p join latest l on l.series_id = p.id
+       group by p.bea_code, p.measure, p.unit, p.frequency, p.seasonal_adjustment
+     )
+     select k.naics_code, k.code as bea_code, k.title as bea_title, k.level as bea_level, k.relation,
+            a.measure, a.unit, a.frequency, a.seasonal_adjustment, a.latest_vintage, a.points
+     from links k left join agg a on a.bea_code = k.code`,
+    [NAICS_VERSION, codes, VALUE_ADDED_DATASET_ID]
+  );
+  // Best first: an industry with values on file, then an equivalent one, then the narrowest.
+  const rank = (r: (typeof rows)[number]) => [r.points ? 0 : 1, r.relation === "equivalent" ? 0 : 1, -(BEA_DEPTH[r.bea_level] ?? 0)];
+  const better = (a: (typeof rows)[number], b: (typeof rows)[number]) => {
+    const [ra, rb] = [rank(a), rank(b)];
+    const i = ra.findIndex((v, n) => v !== rb[n]);
+    return i >= 0 && ra[i] < rb[i];
+  };
+  const out = new Map<string, ValueAddedBlock>();
+  for (const code of codes) {
+    const best = rows.filter((r) => r.naics_code === code).reduce<(typeof rows)[number] | null>((b, r) => (b === null || better(r, b) ? r : b), null);
+    if (!best) continue;
+    const industry: BeaIndustry = { code: best.bea_code, title: best.bea_title, level: best.bea_level, relation: best.relation };
+    out.set(code, { industry, series: best.points ? toSeries(best) : null });
+  }
   return out;
 }
 
