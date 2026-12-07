@@ -54,6 +54,17 @@ test("OS page: sample data is labeled and exports download real files", async ({
   expect(await page.locator('[data-info-state="sample"]').count()).toBeGreaterThanOrEqual(8);
   await expect(page.getByRole("button", { name: "Run agents" })).toBeDisabled();
 
+  // The macro strip is real data or an honest empty state, never a sample.
+  const macro = page.getByTestId("macro-strip");
+  if (HAS_DB) {
+    await expect(macro).toContainText("United States: GDP growth");
+    await expect(macro.locator('[data-info-state="forecast"]').first()).toBeVisible();
+    await expect(macro).toContainText("International Monetary Fund");
+    await expect(macro.locator('[data-info-state="sample"]')).toHaveCount(0);
+  } else {
+    await expect(macro.locator("[data-empty-state]")).toContainText("Data backend not connected");
+  }
+
   const [md] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Export Markdown" }).click()]);
   expect(md.suggestedFilename()).toMatch(/^market360-.+\.md$/);
   expect(fs.readFileSync(await md.path(), "utf8")).toContain("## Value chain");

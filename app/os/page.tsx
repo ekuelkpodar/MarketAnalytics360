@@ -43,6 +43,7 @@ import { buildSnapshot, downloadText, exportFilename, snapshotToMarkdown } from 
 import { EmptyState, InfoStateBadge } from "../../components/common/InfoState";
 import classNames from "classnames";
 import CommandPalette from "../../components/CommandPalette";
+import MacroStrip from "../../components/world/MacroStrip";
 import { Scenario as ScenarioType, Trend, ValueChainMap } from "../../lib/advancedTypes";
 import { Fragment } from "react";
 
@@ -203,8 +204,9 @@ export default function AdvancedOS() {
         <div className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-900" data-testid="sample-banner">
           <span className="font-semibold">Most of this page is illustrative sample data.</span> Sections marked{" "}
           {sample} use made-up values that show the intended layout. They are not measurements, forecasts or AI output.
-          Real series arrive with the data backend (see docs/ROADMAP.md, Phase 1).
+          The &quot;Global macro&quot; section below is real: it shows published figures from the data backend, each with its source.
         </div>
+        <MacroStrip />
         <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-sm">
           <label className="text-sm font-semibold text-slate-900" htmlFor="focus-industry">
             Focus industry

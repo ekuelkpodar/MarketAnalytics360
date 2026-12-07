@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import classNames from "classnames";
 import { IndustryDataBundle, Region, Scenario, TimeHorizon } from "../lib/domainTypes";
-import { AiStatus, clearLegacyBrowserKey, getAiStatus, runAi } from "../lib/aiClient";
+import { AiStatus, clearLegacyBrowserKey, getAiStatus, runAiWithSources } from "../lib/aiClient";
+import { Evidence } from "../lib/evidence";
 import { buildIndustryContext, GROUNDING_RULES } from "../lib/prompts";
 import { downloadText, exportFilename } from "../lib/exporters";
 import { InfoStateBadge } from "./common/InfoState";
@@ -29,6 +30,7 @@ export default function AiReportPanel({ bundle, region, timeHorizon, scenario, u
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [sources, setSources] = useState<{ evidence: Evidence[]; unknown: string[] }>({ evidence: [], unknown: [] });
 
   useEffect(() => {
     clearLegacyBrowserKey();
@@ -48,11 +50,13 @@ export default function AiReportPanel({ bundle, region, timeHorizon, scenario, u
     setLoading(true);
     setError(null);
     try {
-      const content = await runAi({
+      const answer = await runAiWithSources({
         systemPrompt: `You are a senior market analyst. Produce concise, decision-useful insights.\n\n${GROUNDING_RULES}`,
-        userPrompt: `${prompt}\n\nIndustry context:\n${context}`
+        userPrompt: `${prompt}\n\nIndustry context:\n${context}`,
+        industryId: bundle.industry.id
       });
-      setResult(content);
+      setResult(answer.content);
+      setSources({ evidence: answer.evidence, unknown: answer.unknownCitations });
     } catch (err) {
       setError(err instanceof Error ? err.message : "Unknown error");
     } finally {
@@ -63,8 +67,11 @@ export default function AiReportPanel({ bundle, region, timeHorizon, scenario, u
   const downloadReport = () => {
     const header = `# ${bundle.industry.name}: AI report\n\n_Region: ${region} · Horizon: ${timeHorizon} · Scenario: ${scenario} · Model: ${
       aiStatus?.model ?? "unknown"
-    } · ${new Date().toISOString()}_\n\n> AI-generated from a curated, uncited profile. Not verified against sources.\n\n`;
-    downloadText(exportFilename(`${bundle.industry.id}-ai-report`, "md"), header + result + "\n", "text/markdown");
+    } · ${new Date().toISOString()}_\n\n> AI-generated from a curated, uncited profile${sources.evidence.length ? " and the official data listed below" : ""}. Not verified against sources.\n\n`;
+    const footer = sources.evidence.length
+      ? `\n\n## Official data given to the model\n\n${sources.evidence.map((e) => `- [${e.id}] (${e.kind}) ${e.text} Source: ${e.source}.`).join("\n")}\n`
+      : "";
+    downloadText(exportFilename(`${bundle.industry.id}-ai-report`, "md"), header + result + footer + "\n", "text/markdown");
   };
 
   const needsSignIn = aiStatus?.signInRequired === true && !aiStatus.signedIn;
@@ -153,8 +160,30 @@ export default function AiReportPanel({ bundle, region, timeHorizon, scenario, u
           </div>
         </div>
         <div className="mt-2 min-h-[120px] whitespace-pre-wrap text-sm text-slate-800">
-          {result || "Run an analysis to see the model output. The model only sees the profile shown above; it has no live market data."}
+          {result || "Run an analysis to see the model output. The model sees the profile shown above, plus any official data on file for this industry and the wider economy, which the server adds and lists here afterwards."}
         </div>
+        {result && sources.unknown.length > 0 && (
+          <div className="mt-2 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-900" data-testid="ai-unknown-citations">
+            The answer cites {sources.unknown.join(", ")}, which {sources.unknown.length === 1 ? "is" : "are"} not in the data it was given. Treat the figures next to {sources.unknown.length === 1 ? "it" : "them"} as unsupported.
+          </div>
+        )}
+        {result && (
+          <div className="mt-3 border-t border-slate-100 pt-2 text-xs text-slate-600" data-testid="ai-sources">
+            <div className="font-semibold text-slate-800">Official data given to the model</div>
+            {sources.evidence.length === 0 ? (
+              <p className="mt-1">None. No official data is on file for this industry, so the answer rests on the profile alone and any figure in it is unsupported.</p>
+            ) : (
+              <ol className="mt-1 max-h-56 space-y-1 overflow-y-auto">
+                {sources.evidence.map((e) => (
+                  <li key={e.id}>
+                    <span className="font-semibold text-slate-800">[{e.id}]</span> <span className="rounded-full border border-slate-200 px-1.5 text-[10px]">{e.kind}</span> {e.text}{" "}
+                    <span className="text-slate-400">Source: {e.source}.</span>
+                  </li>
+                ))}
+              </ol>
+            )}
+          </div>
+        )}
       </div>
     </div>
   );

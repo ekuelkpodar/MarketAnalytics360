@@ -98,7 +98,8 @@ export async function runMultiAgent(
         const raw = await run({
           systemPrompt: buildAgentSystemPrompt(agent),
           userPrompt,
-          temperature: agent.temperature
+          temperature: agent.temperature,
+          industryId: bundle.industry.id
         });
         const output = parseAgentOutput(raw);
         return output ? { ...base, output } : { ...base, raw };

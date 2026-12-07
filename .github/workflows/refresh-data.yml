@@ -1,0 +1,81 @@
+name: Refresh data
+
+# Loads the newest published data into the database. Runs only when the repository has an
+# INGEST_DATABASE_URL secret; without it every job is skipped, so a fork never fails.
+# Keyed jobs run only when their key is set as a secret.
+
+on:
+  schedule:
+    - cron: "17 6 * * *"   # daily: country data, policy rates, exchange rates, commodity prices
+    - cron: "43 7 * * 1"   # weekly: U.S. industry data
+  workflow_dispatch:
+    inputs:
+      jobs:
+        description: "Space-separated m360 ingest jobs to run (for example: global qcew io)"
+        required: true
+        default: "global"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: refresh-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      DATABASE_URL: ${{ secrets.INGEST_DATABASE_URL }}
+      CENSUS_API_KEY: ${{ secrets.CENSUS_API_KEY }}
+      BEA_API_KEY: ${{ secrets.BEA_API_KEY }}
+      BLS_API_KEY: ${{ secrets.BLS_API_KEY }}
+      FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+      REQUESTED: ${{ github.event.inputs.jobs }}
+      SCHEDULE: ${{ github.event.schedule }}
+    steps:
+      - name: Stop when no database is configured
+        id: gate
+        run: |
+          if [ -z "$DATABASE_URL" ]; then
+            echo "INGEST_DATABASE_URL is not set; nothing to do."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.run == 'true'
+      - uses: astral-sh/setup-uv@v5
+        if: steps.gate.outputs.run == 'true'
+      - name: Apply migrations and reference data
+        if: steps.gate.outputs.run == 'true'
+        working-directory: pipeline
+        run: uv run m360 setup
+      - name: Run ingestion jobs
+        if: steps.gate.outputs.run == 'true'
+        working-directory: pipeline
+        run: |
+          if [ -n "$REQUESTED" ]; then
+            jobs="$REQUESTED"
+          elif [ "$SCHEDULE" = "43 7 * * 1" ]; then
+            jobs="qcew"
+            [ -n "$CENSUS_API_KEY" ] && jobs="$jobs cbp"
+            [ -n "$BEA_API_KEY" ] && jobs="$jobs bea"
+            [ -n "$BLS_API_KEY" ] && jobs="$jobs bls"
+            [ -n "$FRED_API_KEY" ] && jobs="$jobs fred"
+          else
+            jobs="global"
+          fi
+          failed=""
+          for job in $jobs; do
+            case "$job" in
+              global|countries|wdi|weo|policy-rates|fx|commodities|io|qcew|cbp|bea|bls|fred) ;;
+              *) echo "Unknown job: $job"; failed="$failed $job"; continue ;;
+            esac
+            echo "::group::m360 ingest $job"
+            uv run m360 ingest "$job" || failed="$failed $job"
+            echo "::endgroup::"
+          done
+          uv run m360 status
+          if [ -n "$failed" ]; then echo "Failed:$failed"; exit 1; fi

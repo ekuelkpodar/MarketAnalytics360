@@ -70,7 +70,7 @@ describe("/api/ai", () => {
     vi.stubGlobal("fetch", fetchMock);
     // A client-supplied model or key is ignored.
     const res = await post({ systemPrompt: "s", userPrompt: "u", model: "other/model", apiKey: "client" });
-    expect(await res.json()).toEqual({ content: "hello", model: "vendor/model" });
+    expect(await res.json()).toEqual({ content: "hello", model: "vendor/model", evidence: [], unknownCitations: [] });
     const [url, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
     expect(url).toBe("https://openrouter.ai/api/v1/chat/completions");
     expect((init.headers as Record<string, string>).Authorization).toBe("Bearer secret-key");
