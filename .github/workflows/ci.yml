@@ -33,6 +33,7 @@ jobs:
       - uses: astral-sh/setup-uv@v5
       - run: npm ci
       - run: npm run lint
+      - run: npx next typegen
       - run: npm run typecheck
       - run: npm test
       - name: Pipeline tests

@@ -1,0 +1,351 @@
+dataset_id,key,name,measure,unit,frequency,geography,country_iso3
+bis-fx,AU:AUD,Exchange rate per US dollar: Australia (AUD),usd_exchange_rate,AUD per USD,monthly,Australia,AUS
+bis-fx,BR:BRL,Exchange rate per US dollar: Brazil (BRL),usd_exchange_rate,BRL per USD,monthly,Brazil,BRA
+bis-fx,CN:CNY,Exchange rate per US dollar: China (CNY),usd_exchange_rate,CNY per USD,monthly,China,CHN
+bis-fx,DE:EUR,Exchange rate per US dollar: Germany (EUR),usd_exchange_rate,EUR per USD,monthly,Germany,DEU
+bis-fx,GB:GBP,Exchange rate per US dollar: United Kingdom (GBP),usd_exchange_rate,GBP per USD,monthly,United Kingdom,GBR
+bis-fx,ID:IDR,Exchange rate per US dollar: Indonesia (IDR),usd_exchange_rate,IDR per USD,monthly,Indonesia,IDN
+bis-fx,IN:INR,Exchange rate per US dollar: India (INR),usd_exchange_rate,INR per USD,monthly,India,IND
+bis-fx,JP:JPY,Exchange rate per US dollar: Japan (JPY),usd_exchange_rate,JPY per USD,monthly,Japan,JPN
+bis-fx,MX:MXN,Exchange rate per US dollar: Mexico (MXN),usd_exchange_rate,MXN per USD,monthly,Mexico,MEX
+bis-fx,NG:NGN,Exchange rate per US dollar: Nigeria (NGN),usd_exchange_rate,NGN per USD,monthly,Nigeria,NGA
+bis-fx,TR:TRY,Exchange rate per US dollar: Turkiye (TRY),usd_exchange_rate,TRY per USD,monthly,Turkiye,TUR
+bis-fx,US:USD,Exchange rate per US dollar: United States (USD),usd_exchange_rate,USD per USD,monthly,United States,USA
+bis-fx,XM:EUR,Exchange rate per US dollar: Euro area (EUR),usd_exchange_rate,EUR per USD,monthly,Euro area,EMU
+bis-fx,ZA:ZAR,Exchange rate per US dollar: South Africa (ZAR),usd_exchange_rate,ZAR per USD,monthly,South Africa,ZAF
+bis-policy-rates,AU,Central bank policy rate: Australia,policy_rate,% per year,monthly,Australia,AUS
+bis-policy-rates,BR,Central bank policy rate: Brazil,policy_rate,% per year,monthly,Brazil,BRA
+bis-policy-rates,CN,Central bank policy rate: China,policy_rate,% per year,monthly,China,CHN
+bis-policy-rates,GB,Central bank policy rate: United Kingdom,policy_rate,% per year,monthly,United Kingdom,GBR
+bis-policy-rates,ID,Central bank policy rate: Indonesia,policy_rate,% per year,monthly,Indonesia,IDN
+bis-policy-rates,IN,Central bank policy rate: India,policy_rate,% per year,monthly,India,IND
+bis-policy-rates,JP,Central bank policy rate: Japan,policy_rate,% per year,monthly,Japan,JPN
+bis-policy-rates,MX,Central bank policy rate: Mexico,policy_rate,% per year,monthly,Mexico,MEX
+bis-policy-rates,TR,Central bank policy rate: Turkiye,policy_rate,% per year,monthly,Turkiye,TUR
+bis-policy-rates,US,Central bank policy rate: United States,policy_rate,% per year,monthly,United States,USA
+bis-policy-rates,XM,Central bank policy rate: Euro area,policy_rate,% per year,monthly,Euro area,EMU
+bis-policy-rates,ZA,Central bank policy rate: South Africa,policy_rate,% per year,monthly,South Africa,ZAF
+imf-weo,BCA_NGDPD:AUS,"Current account balance, IMF estimate and projection: Australia",weo_current_account_gdp,% of GDP,annual,Australia,AUS
+imf-weo,BCA_NGDPD:BRA,"Current account balance, IMF estimate and projection: Brazil",weo_current_account_gdp,% of GDP,annual,Brazil,BRA
+imf-weo,BCA_NGDPD:CHN,"Current account balance, IMF estimate and projection: China",weo_current_account_gdp,% of GDP,annual,China,CHN
+imf-weo,BCA_NGDPD:DEU,"Current account balance, IMF estimate and projection: Germany",weo_current_account_gdp,% of GDP,annual,Germany,DEU
+imf-weo,BCA_NGDPD:GBR,"Current account balance, IMF estimate and projection: United Kingdom",weo_current_account_gdp,% of GDP,annual,United Kingdom,GBR
+imf-weo,BCA_NGDPD:IDN,"Current account balance, IMF estimate and projection: Indonesia",weo_current_account_gdp,% of GDP,annual,Indonesia,IDN
+imf-weo,BCA_NGDPD:IND,"Current account balance, IMF estimate and projection: India",weo_current_account_gdp,% of GDP,annual,India,IND
+imf-weo,BCA_NGDPD:JPN,"Current account balance, IMF estimate and projection: Japan",weo_current_account_gdp,% of GDP,annual,Japan,JPN
+imf-weo,BCA_NGDPD:MEX,"Current account balance, IMF estimate and projection: Mexico",weo_current_account_gdp,% of GDP,annual,Mexico,MEX
+imf-weo,BCA_NGDPD:NGA,"Current account balance, IMF estimate and projection: Nigeria",weo_current_account_gdp,% of GDP,annual,Nigeria,NGA
+imf-weo,BCA_NGDPD:TUR,"Current account balance, IMF estimate and projection: Turkiye",weo_current_account_gdp,% of GDP,annual,Turkiye,TUR
+imf-weo,BCA_NGDPD:USA,"Current account balance, IMF estimate and projection: United States",weo_current_account_gdp,% of GDP,annual,United States,USA
+imf-weo,BCA_NGDPD:WLD,"Current account balance, IMF estimate and projection: World",weo_current_account_gdp,% of GDP,annual,World,WLD
+imf-weo,BCA_NGDPD:ZAF,"Current account balance, IMF estimate and projection: South Africa",weo_current_account_gdp,% of GDP,annual,South Africa,ZAF
+imf-weo,GGXWDG_NGDP:AUS,"General government gross debt, IMF estimate and projection: Australia",weo_gov_debt_gdp,% of GDP,annual,Australia,AUS
+imf-weo,GGXWDG_NGDP:BRA,"General government gross debt, IMF estimate and projection: Brazil",weo_gov_debt_gdp,% of GDP,annual,Brazil,BRA
+imf-weo,GGXWDG_NGDP:CHN,"General government gross debt, IMF estimate and projection: China",weo_gov_debt_gdp,% of GDP,annual,China,CHN
+imf-weo,GGXWDG_NGDP:DEU,"General government gross debt, IMF estimate and projection: Germany",weo_gov_debt_gdp,% of GDP,annual,Germany,DEU
+imf-weo,GGXWDG_NGDP:GBR,"General government gross debt, IMF estimate and projection: United Kingdom",weo_gov_debt_gdp,% of GDP,annual,United Kingdom,GBR
+imf-weo,GGXWDG_NGDP:IDN,"General government gross debt, IMF estimate and projection: Indonesia",weo_gov_debt_gdp,% of GDP,annual,Indonesia,IDN
+imf-weo,GGXWDG_NGDP:IND,"General government gross debt, IMF estimate and projection: India",weo_gov_debt_gdp,% of GDP,annual,India,IND
+imf-weo,GGXWDG_NGDP:JPN,"General government gross debt, IMF estimate and projection: Japan",weo_gov_debt_gdp,% of GDP,annual,Japan,JPN
+imf-weo,GGXWDG_NGDP:MEX,"General government gross debt, IMF estimate and projection: Mexico",weo_gov_debt_gdp,% of GDP,annual,Mexico,MEX
+imf-weo,GGXWDG_NGDP:NGA,"General government gross debt, IMF estimate and projection: Nigeria",weo_gov_debt_gdp,% of GDP,annual,Nigeria,NGA
+imf-weo,GGXWDG_NGDP:TUR,"General government gross debt, IMF estimate and projection: Turkiye",weo_gov_debt_gdp,% of GDP,annual,Turkiye,TUR
+imf-weo,GGXWDG_NGDP:USA,"General government gross debt, IMF estimate and projection: United States",weo_gov_debt_gdp,% of GDP,annual,United States,USA
+imf-weo,GGXWDG_NGDP:WLD,"General government gross debt, IMF estimate and projection: World",weo_gov_debt_gdp,% of GDP,annual,World,WLD
+imf-weo,GGXWDG_NGDP:ZAF,"General government gross debt, IMF estimate and projection: South Africa",weo_gov_debt_gdp,% of GDP,annual,South Africa,ZAF
+imf-weo,LUR:AUS,"Unemployment rate, IMF estimate and projection: Australia",weo_unemployment,% of labor force,annual,Australia,AUS
+imf-weo,LUR:BRA,"Unemployment rate, IMF estimate and projection: Brazil",weo_unemployment,% of labor force,annual,Brazil,BRA
+imf-weo,LUR:CHN,"Unemployment rate, IMF estimate and projection: China",weo_unemployment,% of labor force,annual,China,CHN
+imf-weo,LUR:DEU,"Unemployment rate, IMF estimate and projection: Germany",weo_unemployment,% of labor force,annual,Germany,DEU
+imf-weo,LUR:GBR,"Unemployment rate, IMF estimate and projection: United Kingdom",weo_unemployment,% of labor force,annual,United Kingdom,GBR
+imf-weo,LUR:IDN,"Unemployment rate, IMF estimate and projection: Indonesia",weo_unemployment,% of labor force,annual,Indonesia,IDN
+imf-weo,LUR:IND,"Unemployment rate, IMF estimate and projection: India",weo_unemployment,% of labor force,annual,India,IND
+imf-weo,LUR:JPN,"Unemployment rate, IMF estimate and projection: Japan",weo_unemployment,% of labor force,annual,Japan,JPN
+imf-weo,LUR:MEX,"Unemployment rate, IMF estimate and projection: Mexico",weo_unemployment,% of labor force,annual,Mexico,MEX
+imf-weo,LUR:NGA,"Unemployment rate, IMF estimate and projection: Nigeria",weo_unemployment,% of labor force,annual,Nigeria,NGA
+imf-weo,LUR:TUR,"Unemployment rate, IMF estimate and projection: Turkiye",weo_unemployment,% of labor force,annual,Turkiye,TUR
+imf-weo,LUR:USA,"Unemployment rate, IMF estimate and projection: United States",weo_unemployment,% of labor force,annual,United States,USA
+imf-weo,LUR:ZAF,"Unemployment rate, IMF estimate and projection: South Africa",weo_unemployment,% of labor force,annual,South Africa,ZAF
+imf-weo,NGDP_RPCH:AUS,"Real GDP growth, IMF estimate and projection: Australia",weo_gdp_growth,% per year,annual,Australia,AUS
+imf-weo,NGDP_RPCH:BRA,"Real GDP growth, IMF estimate and projection: Brazil",weo_gdp_growth,% per year,annual,Brazil,BRA
+imf-weo,NGDP_RPCH:CHN,"Real GDP growth, IMF estimate and projection: China",weo_gdp_growth,% per year,annual,China,CHN
+imf-weo,NGDP_RPCH:DEU,"Real GDP growth, IMF estimate and projection: Germany",weo_gdp_growth,% per year,annual,Germany,DEU
+imf-weo,NGDP_RPCH:GBR,"Real GDP growth, IMF estimate and projection: United Kingdom",weo_gdp_growth,% per year,annual,United Kingdom,GBR
+imf-weo,NGDP_RPCH:IDN,"Real GDP growth, IMF estimate and projection: Indonesia",weo_gdp_growth,% per year,annual,Indonesia,IDN
+imf-weo,NGDP_RPCH:IND,"Real GDP growth, IMF estimate and projection: India",weo_gdp_growth,% per year,annual,India,IND
+imf-weo,NGDP_RPCH:JPN,"Real GDP growth, IMF estimate and projection: Japan",weo_gdp_growth,% per year,annual,Japan,JPN
+imf-weo,NGDP_RPCH:MEX,"Real GDP growth, IMF estimate and projection: Mexico",weo_gdp_growth,% per year,annual,Mexico,MEX
+imf-weo,NGDP_RPCH:NGA,"Real GDP growth, IMF estimate and projection: Nigeria",weo_gdp_growth,% per year,annual,Nigeria,NGA
+imf-weo,NGDP_RPCH:TUR,"Real GDP growth, IMF estimate and projection: Turkiye",weo_gdp_growth,% per year,annual,Turkiye,TUR
+imf-weo,NGDP_RPCH:USA,"Real GDP growth, IMF estimate and projection: United States",weo_gdp_growth,% per year,annual,United States,USA
+imf-weo,NGDP_RPCH:WLD,"Real GDP growth, IMF estimate and projection: World",weo_gdp_growth,% per year,annual,World,WLD
+imf-weo,NGDP_RPCH:ZAF,"Real GDP growth, IMF estimate and projection: South Africa",weo_gdp_growth,% per year,annual,South Africa,ZAF
+imf-weo,PCPIPCH:AUS,"Inflation, IMF estimate and projection: Australia",weo_inflation,% per year,annual,Australia,AUS
+imf-weo,PCPIPCH:BRA,"Inflation, IMF estimate and projection: Brazil",weo_inflation,% per year,annual,Brazil,BRA
+imf-weo,PCPIPCH:CHN,"Inflation, IMF estimate and projection: China",weo_inflation,% per year,annual,China,CHN
+imf-weo,PCPIPCH:DEU,"Inflation, IMF estimate and projection: Germany",weo_inflation,% per year,annual,Germany,DEU
+imf-weo,PCPIPCH:GBR,"Inflation, IMF estimate and projection: United Kingdom",weo_inflation,% per year,annual,United Kingdom,GBR
+imf-weo,PCPIPCH:IDN,"Inflation, IMF estimate and projection: Indonesia",weo_inflation,% per year,annual,Indonesia,IDN
+imf-weo,PCPIPCH:IND,"Inflation, IMF estimate and projection: India",weo_inflation,% per year,annual,India,IND
+imf-weo,PCPIPCH:JPN,"Inflation, IMF estimate and projection: Japan",weo_inflation,% per year,annual,Japan,JPN
+imf-weo,PCPIPCH:MEX,"Inflation, IMF estimate and projection: Mexico",weo_inflation,% per year,annual,Mexico,MEX
+imf-weo,PCPIPCH:NGA,"Inflation, IMF estimate and projection: Nigeria",weo_inflation,% per year,annual,Nigeria,NGA
+imf-weo,PCPIPCH:TUR,"Inflation, IMF estimate and projection: Turkiye",weo_inflation,% per year,annual,Turkiye,TUR
+imf-weo,PCPIPCH:USA,"Inflation, IMF estimate and projection: United States",weo_inflation,% per year,annual,United States,USA
+imf-weo,PCPIPCH:WLD,"Inflation, IMF estimate and projection: World",weo_inflation,% per year,annual,World,WLD
+imf-weo,PCPIPCH:ZAF,"Inflation, IMF estimate and projection: South Africa",weo_inflation,% per year,annual,South Africa,ZAF
+wb-commodities,aluminum,"Aluminum, world price",commodity_price,USD per mt,monthly,World,WLD
+wb-commodities,copper,"Copper, world price",commodity_price,USD per mt,monthly,World,WLD
+wb-commodities,crude_oil_brent,"Crude oil, Brent, world price",commodity_price,USD per bbl,monthly,World,WLD
+wb-commodities,gold,"Gold, world price",commodity_price,USD per troy oz,monthly,World,WLD
+wb-commodities,natural_gas_europe,"Natural gas, Europe, world price",commodity_price,USD per mmbtu,monthly,World,WLD
+wb-commodities,wheat_us_hrw,"Wheat, US HRW, world price",commodity_price,USD per mt,monthly,World,WLD
+wb-wdi,BN.CAB.XOKA.GD.ZS:AUS,Current account balance: Australia,current_account_gdp,% of GDP,annual,Australia,AUS
+wb-wdi,BN.CAB.XOKA.GD.ZS:BRA,Current account balance: Brazil,current_account_gdp,% of GDP,annual,Brazil,BRA
+wb-wdi,BN.CAB.XOKA.GD.ZS:CHN,Current account balance: China,current_account_gdp,% of GDP,annual,China,CHN
+wb-wdi,BN.CAB.XOKA.GD.ZS:DEU,Current account balance: Germany,current_account_gdp,% of GDP,annual,Germany,DEU
+wb-wdi,BN.CAB.XOKA.GD.ZS:GBR,Current account balance: United Kingdom,current_account_gdp,% of GDP,annual,United Kingdom,GBR
+wb-wdi,BN.CAB.XOKA.GD.ZS:IDN,Current account balance: Indonesia,current_account_gdp,% of GDP,annual,Indonesia,IDN
+wb-wdi,BN.CAB.XOKA.GD.ZS:IND,Current account balance: India,current_account_gdp,% of GDP,annual,India,IND
+wb-wdi,BN.CAB.XOKA.GD.ZS:JPN,Current account balance: Japan,current_account_gdp,% of GDP,annual,Japan,JPN
+wb-wdi,BN.CAB.XOKA.GD.ZS:MEX,Current account balance: Mexico,current_account_gdp,% of GDP,annual,Mexico,MEX
+wb-wdi,BN.CAB.XOKA.GD.ZS:NGA,Current account balance: Nigeria,current_account_gdp,% of GDP,annual,Nigeria,NGA
+wb-wdi,BN.CAB.XOKA.GD.ZS:TUR,Current account balance: Turkiye,current_account_gdp,% of GDP,annual,Turkiye,TUR
+wb-wdi,BN.CAB.XOKA.GD.ZS:USA,Current account balance: United States,current_account_gdp,% of GDP,annual,United States,USA
+wb-wdi,BN.CAB.XOKA.GD.ZS:ZAF,Current account balance: South Africa,current_account_gdp,% of GDP,annual,South Africa,ZAF
+wb-wdi,BX.KLT.DINV.WD.GD.ZS:AUS,"Foreign direct investment, net inflows: Australia",fdi_gdp,% of GDP,annual,Australia,AUS
+wb-wdi,BX.KLT.DINV.WD.GD.ZS:BRA,"Foreign direct investment, net inflows: Brazil",fdi_gdp,% of GDP,annual,Brazil,BRA
+wb-wdi,BX.KLT.DINV.WD.GD.ZS:CHN,"Foreign direct investment, net inflows: China",fdi_gdp,% of GDP,annual,China,CHN
+wb-wdi,BX.KLT.DINV.WD.GD.ZS:DEU,"Foreign direct investment, net inflows: Germany",fdi_gdp,% of GDP,annual,Germany,DEU
+wb-wdi,BX.KLT.DINV.WD.GD.ZS:EMU,"Foreign direct investment, net inflows: Euro area",fdi_gdp,% of GDP,annual,Euro area,EMU
+wb-wdi,BX.KLT.DINV.WD.GD.ZS:GBR,"Foreign direct investment, net inflows: United Kingdom",fdi_gdp,% of GDP,annual,United Kingdom,GBR
+wb-wdi,BX.KLT.DINV.WD.GD.ZS:IDN,"Foreign direct investment, net inflows: Indonesia",fdi_gdp,% of GDP,annual,Indonesia,IDN
+wb-wdi,BX.KLT.DINV.WD.GD.ZS:IND,"Foreign direct investment, net inflows: India",fdi_gdp,% of GDP,annual,India,IND
+wb-wdi,BX.KLT.DINV.WD.GD.ZS:JPN,"Foreign direct investment, net inflows: Japan",fdi_gdp,% of GDP,annual,Japan,JPN
+wb-wdi,BX.KLT.DINV.WD.GD.ZS:LMY,"Foreign direct investment, net inflows: Low & middle income",fdi_gdp,% of GDP,annual,Low & middle income,LMY
+wb-wdi,BX.KLT.DINV.WD.GD.ZS:MEX,"Foreign direct investment, net inflows: Mexico",fdi_gdp,% of GDP,annual,Mexico,MEX
+wb-wdi,BX.KLT.DINV.WD.GD.ZS:NGA,"Foreign direct investment, net inflows: Nigeria",fdi_gdp,% of GDP,annual,Nigeria,NGA
+wb-wdi,BX.KLT.DINV.WD.GD.ZS:TUR,"Foreign direct investment, net inflows: Turkiye",fdi_gdp,% of GDP,annual,Turkiye,TUR
+wb-wdi,BX.KLT.DINV.WD.GD.ZS:USA,"Foreign direct investment, net inflows: United States",fdi_gdp,% of GDP,annual,United States,USA
+wb-wdi,BX.KLT.DINV.WD.GD.ZS:WLD,"Foreign direct investment, net inflows: World",fdi_gdp,% of GDP,annual,World,WLD
+wb-wdi,BX.KLT.DINV.WD.GD.ZS:ZAF,"Foreign direct investment, net inflows: South Africa",fdi_gdp,% of GDP,annual,South Africa,ZAF
+wb-wdi,FP.CPI.TOTL.ZG:AUS,Consumer price inflation: Australia,inflation,% per year,annual,Australia,AUS
+wb-wdi,FP.CPI.TOTL.ZG:BRA,Consumer price inflation: Brazil,inflation,% per year,annual,Brazil,BRA
+wb-wdi,FP.CPI.TOTL.ZG:CHN,Consumer price inflation: China,inflation,% per year,annual,China,CHN
+wb-wdi,FP.CPI.TOTL.ZG:DEU,Consumer price inflation: Germany,inflation,% per year,annual,Germany,DEU
+wb-wdi,FP.CPI.TOTL.ZG:EMU,Consumer price inflation: Euro area,inflation,% per year,annual,Euro area,EMU
+wb-wdi,FP.CPI.TOTL.ZG:GBR,Consumer price inflation: United Kingdom,inflation,% per year,annual,United Kingdom,GBR
+wb-wdi,FP.CPI.TOTL.ZG:IDN,Consumer price inflation: Indonesia,inflation,% per year,annual,Indonesia,IDN
+wb-wdi,FP.CPI.TOTL.ZG:IND,Consumer price inflation: India,inflation,% per year,annual,India,IND
+wb-wdi,FP.CPI.TOTL.ZG:JPN,Consumer price inflation: Japan,inflation,% per year,annual,Japan,JPN
+wb-wdi,FP.CPI.TOTL.ZG:LMY,Consumer price inflation: Low & middle income,inflation,% per year,annual,Low & middle income,LMY
+wb-wdi,FP.CPI.TOTL.ZG:MEX,Consumer price inflation: Mexico,inflation,% per year,annual,Mexico,MEX
+wb-wdi,FP.CPI.TOTL.ZG:NGA,Consumer price inflation: Nigeria,inflation,% per year,annual,Nigeria,NGA
+wb-wdi,FP.CPI.TOTL.ZG:TUR,Consumer price inflation: Turkiye,inflation,% per year,annual,Turkiye,TUR
+wb-wdi,FP.CPI.TOTL.ZG:USA,Consumer price inflation: United States,inflation,% per year,annual,United States,USA
+wb-wdi,FP.CPI.TOTL.ZG:WLD,Consumer price inflation: World,inflation,% per year,annual,World,WLD
+wb-wdi,FP.CPI.TOTL.ZG:ZAF,Consumer price inflation: South Africa,inflation,% per year,annual,South Africa,ZAF
+wb-wdi,NE.EXP.GNFS.ZS:AUS,Exports of goods and services: Australia,exports_gdp,% of GDP,annual,Australia,AUS
+wb-wdi,NE.EXP.GNFS.ZS:BRA,Exports of goods and services: Brazil,exports_gdp,% of GDP,annual,Brazil,BRA
+wb-wdi,NE.EXP.GNFS.ZS:CHN,Exports of goods and services: China,exports_gdp,% of GDP,annual,China,CHN
+wb-wdi,NE.EXP.GNFS.ZS:DEU,Exports of goods and services: Germany,exports_gdp,% of GDP,annual,Germany,DEU
+wb-wdi,NE.EXP.GNFS.ZS:EMU,Exports of goods and services: Euro area,exports_gdp,% of GDP,annual,Euro area,EMU
+wb-wdi,NE.EXP.GNFS.ZS:GBR,Exports of goods and services: United Kingdom,exports_gdp,% of GDP,annual,United Kingdom,GBR
+wb-wdi,NE.EXP.GNFS.ZS:IDN,Exports of goods and services: Indonesia,exports_gdp,% of GDP,annual,Indonesia,IDN
+wb-wdi,NE.EXP.GNFS.ZS:IND,Exports of goods and services: India,exports_gdp,% of GDP,annual,India,IND
+wb-wdi,NE.EXP.GNFS.ZS:JPN,Exports of goods and services: Japan,exports_gdp,% of GDP,annual,Japan,JPN
+wb-wdi,NE.EXP.GNFS.ZS:LMY,Exports of goods and services: Low & middle income,exports_gdp,% of GDP,annual,Low & middle income,LMY
+wb-wdi,NE.EXP.GNFS.ZS:MEX,Exports of goods and services: Mexico,exports_gdp,% of GDP,annual,Mexico,MEX
+wb-wdi,NE.EXP.GNFS.ZS:TUR,Exports of goods and services: Turkiye,exports_gdp,% of GDP,annual,Turkiye,TUR
+wb-wdi,NE.EXP.GNFS.ZS:USA,Exports of goods and services: United States,exports_gdp,% of GDP,annual,United States,USA
+wb-wdi,NE.EXP.GNFS.ZS:WLD,Exports of goods and services: World,exports_gdp,% of GDP,annual,World,WLD
+wb-wdi,NE.EXP.GNFS.ZS:ZAF,Exports of goods and services: South Africa,exports_gdp,% of GDP,annual,South Africa,ZAF
+wb-wdi,NE.GDI.TOTL.ZS:AUS,Investment (gross capital formation): Australia,investment_gdp,% of GDP,annual,Australia,AUS
+wb-wdi,NE.GDI.TOTL.ZS:BRA,Investment (gross capital formation): Brazil,investment_gdp,% of GDP,annual,Brazil,BRA
+wb-wdi,NE.GDI.TOTL.ZS:CHN,Investment (gross capital formation): China,investment_gdp,% of GDP,annual,China,CHN
+wb-wdi,NE.GDI.TOTL.ZS:DEU,Investment (gross capital formation): Germany,investment_gdp,% of GDP,annual,Germany,DEU
+wb-wdi,NE.GDI.TOTL.ZS:EMU,Investment (gross capital formation): Euro area,investment_gdp,% of GDP,annual,Euro area,EMU
+wb-wdi,NE.GDI.TOTL.ZS:GBR,Investment (gross capital formation): United Kingdom,investment_gdp,% of GDP,annual,United Kingdom,GBR
+wb-wdi,NE.GDI.TOTL.ZS:IDN,Investment (gross capital formation): Indonesia,investment_gdp,% of GDP,annual,Indonesia,IDN
+wb-wdi,NE.GDI.TOTL.ZS:IND,Investment (gross capital formation): India,investment_gdp,% of GDP,annual,India,IND
+wb-wdi,NE.GDI.TOTL.ZS:JPN,Investment (gross capital formation): Japan,investment_gdp,% of GDP,annual,Japan,JPN
+wb-wdi,NE.GDI.TOTL.ZS:LMY,Investment (gross capital formation): Low & middle income,investment_gdp,% of GDP,annual,Low & middle income,LMY
+wb-wdi,NE.GDI.TOTL.ZS:MEX,Investment (gross capital formation): Mexico,investment_gdp,% of GDP,annual,Mexico,MEX
+wb-wdi,NE.GDI.TOTL.ZS:TUR,Investment (gross capital formation): Turkiye,investment_gdp,% of GDP,annual,Turkiye,TUR
+wb-wdi,NE.GDI.TOTL.ZS:USA,Investment (gross capital formation): United States,investment_gdp,% of GDP,annual,United States,USA
+wb-wdi,NE.GDI.TOTL.ZS:WLD,Investment (gross capital formation): World,investment_gdp,% of GDP,annual,World,WLD
+wb-wdi,NE.GDI.TOTL.ZS:ZAF,Investment (gross capital formation): South Africa,investment_gdp,% of GDP,annual,South Africa,ZAF
+wb-wdi,NE.IMP.GNFS.ZS:AUS,Imports of goods and services: Australia,imports_gdp,% of GDP,annual,Australia,AUS
+wb-wdi,NE.IMP.GNFS.ZS:BRA,Imports of goods and services: Brazil,imports_gdp,% of GDP,annual,Brazil,BRA
+wb-wdi,NE.IMP.GNFS.ZS:CHN,Imports of goods and services: China,imports_gdp,% of GDP,annual,China,CHN
+wb-wdi,NE.IMP.GNFS.ZS:DEU,Imports of goods and services: Germany,imports_gdp,% of GDP,annual,Germany,DEU
+wb-wdi,NE.IMP.GNFS.ZS:EMU,Imports of goods and services: Euro area,imports_gdp,% of GDP,annual,Euro area,EMU
+wb-wdi,NE.IMP.GNFS.ZS:GBR,Imports of goods and services: United Kingdom,imports_gdp,% of GDP,annual,United Kingdom,GBR
+wb-wdi,NE.IMP.GNFS.ZS:IDN,Imports of goods and services: Indonesia,imports_gdp,% of GDP,annual,Indonesia,IDN
+wb-wdi,NE.IMP.GNFS.ZS:IND,Imports of goods and services: India,imports_gdp,% of GDP,annual,India,IND
+wb-wdi,NE.IMP.GNFS.ZS:JPN,Imports of goods and services: Japan,imports_gdp,% of GDP,annual,Japan,JPN
+wb-wdi,NE.IMP.GNFS.ZS:LMY,Imports of goods and services: Low & middle income,imports_gdp,% of GDP,annual,Low & middle income,LMY
+wb-wdi,NE.IMP.GNFS.ZS:MEX,Imports of goods and services: Mexico,imports_gdp,% of GDP,annual,Mexico,MEX
+wb-wdi,NE.IMP.GNFS.ZS:TUR,Imports of goods and services: Turkiye,imports_gdp,% of GDP,annual,Turkiye,TUR
+wb-wdi,NE.IMP.GNFS.ZS:USA,Imports of goods and services: United States,imports_gdp,% of GDP,annual,United States,USA
+wb-wdi,NE.IMP.GNFS.ZS:WLD,Imports of goods and services: World,imports_gdp,% of GDP,annual,World,WLD
+wb-wdi,NE.IMP.GNFS.ZS:ZAF,Imports of goods and services: South Africa,imports_gdp,% of GDP,annual,South Africa,ZAF
+wb-wdi,NE.TRD.GNFS.ZS:AUS,Trade (exports plus imports): Australia,trade_gdp,% of GDP,annual,Australia,AUS
+wb-wdi,NE.TRD.GNFS.ZS:BRA,Trade (exports plus imports): Brazil,trade_gdp,% of GDP,annual,Brazil,BRA
+wb-wdi,NE.TRD.GNFS.ZS:CHN,Trade (exports plus imports): China,trade_gdp,% of GDP,annual,China,CHN
+wb-wdi,NE.TRD.GNFS.ZS:DEU,Trade (exports plus imports): Germany,trade_gdp,% of GDP,annual,Germany,DEU
+wb-wdi,NE.TRD.GNFS.ZS:EMU,Trade (exports plus imports): Euro area,trade_gdp,% of GDP,annual,Euro area,EMU
+wb-wdi,NE.TRD.GNFS.ZS:GBR,Trade (exports plus imports): United Kingdom,trade_gdp,% of GDP,annual,United Kingdom,GBR
+wb-wdi,NE.TRD.GNFS.ZS:IDN,Trade (exports plus imports): Indonesia,trade_gdp,% of GDP,annual,Indonesia,IDN
+wb-wdi,NE.TRD.GNFS.ZS:IND,Trade (exports plus imports): India,trade_gdp,% of GDP,annual,India,IND
+wb-wdi,NE.TRD.GNFS.ZS:JPN,Trade (exports plus imports): Japan,trade_gdp,% of GDP,annual,Japan,JPN
+wb-wdi,NE.TRD.GNFS.ZS:LMY,Trade (exports plus imports): Low & middle income,trade_gdp,% of GDP,annual,Low & middle income,LMY
+wb-wdi,NE.TRD.GNFS.ZS:MEX,Trade (exports plus imports): Mexico,trade_gdp,% of GDP,annual,Mexico,MEX
+wb-wdi,NE.TRD.GNFS.ZS:TUR,Trade (exports plus imports): Turkiye,trade_gdp,% of GDP,annual,Turkiye,TUR
+wb-wdi,NE.TRD.GNFS.ZS:USA,Trade (exports plus imports): United States,trade_gdp,% of GDP,annual,United States,USA
+wb-wdi,NE.TRD.GNFS.ZS:WLD,Trade (exports plus imports): World,trade_gdp,% of GDP,annual,World,WLD
+wb-wdi,NE.TRD.GNFS.ZS:ZAF,Trade (exports plus imports): South Africa,trade_gdp,% of GDP,annual,South Africa,ZAF
+wb-wdi,NV.AGR.TOTL.ZS:AUS,"Agriculture, forestry and fishing, value added: Australia",agriculture_va_gdp,% of GDP,annual,Australia,AUS
+wb-wdi,NV.AGR.TOTL.ZS:BRA,"Agriculture, forestry and fishing, value added: Brazil",agriculture_va_gdp,% of GDP,annual,Brazil,BRA
+wb-wdi,NV.AGR.TOTL.ZS:CHN,"Agriculture, forestry and fishing, value added: China",agriculture_va_gdp,% of GDP,annual,China,CHN
+wb-wdi,NV.AGR.TOTL.ZS:DEU,"Agriculture, forestry and fishing, value added: Germany",agriculture_va_gdp,% of GDP,annual,Germany,DEU
+wb-wdi,NV.AGR.TOTL.ZS:EMU,"Agriculture, forestry and fishing, value added: Euro area",agriculture_va_gdp,% of GDP,annual,Euro area,EMU
+wb-wdi,NV.AGR.TOTL.ZS:GBR,"Agriculture, forestry and fishing, value added: United Kingdom",agriculture_va_gdp,% of GDP,annual,United Kingdom,GBR
+wb-wdi,NV.AGR.TOTL.ZS:IDN,"Agriculture, forestry and fishing, value added: Indonesia",agriculture_va_gdp,% of GDP,annual,Indonesia,IDN
+wb-wdi,NV.AGR.TOTL.ZS:IND,"Agriculture, forestry and fishing, value added: India",agriculture_va_gdp,% of GDP,annual,India,IND
+wb-wdi,NV.AGR.TOTL.ZS:JPN,"Agriculture, forestry and fishing, value added: Japan",agriculture_va_gdp,% of GDP,annual,Japan,JPN
+wb-wdi,NV.AGR.TOTL.ZS:LMY,"Agriculture, forestry and fishing, value added: Low & middle income",agriculture_va_gdp,% of GDP,annual,Low & middle income,LMY
+wb-wdi,NV.AGR.TOTL.ZS:MEX,"Agriculture, forestry and fishing, value added: Mexico",agriculture_va_gdp,% of GDP,annual,Mexico,MEX
+wb-wdi,NV.AGR.TOTL.ZS:NGA,"Agriculture, forestry and fishing, value added: Nigeria",agriculture_va_gdp,% of GDP,annual,Nigeria,NGA
+wb-wdi,NV.AGR.TOTL.ZS:TUR,"Agriculture, forestry and fishing, value added: Turkiye",agriculture_va_gdp,% of GDP,annual,Turkiye,TUR
+wb-wdi,NV.AGR.TOTL.ZS:USA,"Agriculture, forestry and fishing, value added: United States",agriculture_va_gdp,% of GDP,annual,United States,USA
+wb-wdi,NV.AGR.TOTL.ZS:WLD,"Agriculture, forestry and fishing, value added: World",agriculture_va_gdp,% of GDP,annual,World,WLD
+wb-wdi,NV.AGR.TOTL.ZS:ZAF,"Agriculture, forestry and fishing, value added: South Africa",agriculture_va_gdp,% of GDP,annual,South Africa,ZAF
+wb-wdi,NV.IND.MANF.ZS:AUS,"Manufacturing, value added: Australia",manufacturing_va_gdp,% of GDP,annual,Australia,AUS
+wb-wdi,NV.IND.MANF.ZS:BRA,"Manufacturing, value added: Brazil",manufacturing_va_gdp,% of GDP,annual,Brazil,BRA
+wb-wdi,NV.IND.MANF.ZS:CHN,"Manufacturing, value added: China",manufacturing_va_gdp,% of GDP,annual,China,CHN
+wb-wdi,NV.IND.MANF.ZS:DEU,"Manufacturing, value added: Germany",manufacturing_va_gdp,% of GDP,annual,Germany,DEU
+wb-wdi,NV.IND.MANF.ZS:EMU,"Manufacturing, value added: Euro area",manufacturing_va_gdp,% of GDP,annual,Euro area,EMU
+wb-wdi,NV.IND.MANF.ZS:GBR,"Manufacturing, value added: United Kingdom",manufacturing_va_gdp,% of GDP,annual,United Kingdom,GBR
+wb-wdi,NV.IND.MANF.ZS:IDN,"Manufacturing, value added: Indonesia",manufacturing_va_gdp,% of GDP,annual,Indonesia,IDN
+wb-wdi,NV.IND.MANF.ZS:IND,"Manufacturing, value added: India",manufacturing_va_gdp,% of GDP,annual,India,IND
+wb-wdi,NV.IND.MANF.ZS:JPN,"Manufacturing, value added: Japan",manufacturing_va_gdp,% of GDP,annual,Japan,JPN
+wb-wdi,NV.IND.MANF.ZS:LMY,"Manufacturing, value added: Low & middle income",manufacturing_va_gdp,% of GDP,annual,Low & middle income,LMY
+wb-wdi,NV.IND.MANF.ZS:MEX,"Manufacturing, value added: Mexico",manufacturing_va_gdp,% of GDP,annual,Mexico,MEX
+wb-wdi,NV.IND.MANF.ZS:NGA,"Manufacturing, value added: Nigeria",manufacturing_va_gdp,% of GDP,annual,Nigeria,NGA
+wb-wdi,NV.IND.MANF.ZS:TUR,"Manufacturing, value added: Turkiye",manufacturing_va_gdp,% of GDP,annual,Turkiye,TUR
+wb-wdi,NV.IND.MANF.ZS:USA,"Manufacturing, value added: United States",manufacturing_va_gdp,% of GDP,annual,United States,USA
+wb-wdi,NV.IND.MANF.ZS:WLD,"Manufacturing, value added: World",manufacturing_va_gdp,% of GDP,annual,World,WLD
+wb-wdi,NV.IND.MANF.ZS:ZAF,"Manufacturing, value added: South Africa",manufacturing_va_gdp,% of GDP,annual,South Africa,ZAF
+wb-wdi,NV.IND.TOTL.ZS:AUS,"Industry including construction, value added: Australia",industry_va_gdp,% of GDP,annual,Australia,AUS
+wb-wdi,NV.IND.TOTL.ZS:BRA,"Industry including construction, value added: Brazil",industry_va_gdp,% of GDP,annual,Brazil,BRA
+wb-wdi,NV.IND.TOTL.ZS:CHN,"Industry including construction, value added: China",industry_va_gdp,% of GDP,annual,China,CHN
+wb-wdi,NV.IND.TOTL.ZS:DEU,"Industry including construction, value added: Germany",industry_va_gdp,% of GDP,annual,Germany,DEU
+wb-wdi,NV.IND.TOTL.ZS:EMU,"Industry including construction, value added: Euro area",industry_va_gdp,% of GDP,annual,Euro area,EMU
+wb-wdi,NV.IND.TOTL.ZS:GBR,"Industry including construction, value added: United Kingdom",industry_va_gdp,% of GDP,annual,United Kingdom,GBR
+wb-wdi,NV.IND.TOTL.ZS:IDN,"Industry including construction, value added: Indonesia",industry_va_gdp,% of GDP,annual,Indonesia,IDN
+wb-wdi,NV.IND.TOTL.ZS:IND,"Industry including construction, value added: India",industry_va_gdp,% of GDP,annual,India,IND
+wb-wdi,NV.IND.TOTL.ZS:JPN,"Industry including construction, value added: Japan",industry_va_gdp,% of GDP,annual,Japan,JPN
+wb-wdi,NV.IND.TOTL.ZS:LMY,"Industry including construction, value added: Low & middle income",industry_va_gdp,% of GDP,annual,Low & middle income,LMY
+wb-wdi,NV.IND.TOTL.ZS:MEX,"Industry including construction, value added: Mexico",industry_va_gdp,% of GDP,annual,Mexico,MEX
+wb-wdi,NV.IND.TOTL.ZS:NGA,"Industry including construction, value added: Nigeria",industry_va_gdp,% of GDP,annual,Nigeria,NGA
+wb-wdi,NV.IND.TOTL.ZS:TUR,"Industry including construction, value added: Turkiye",industry_va_gdp,% of GDP,annual,Turkiye,TUR
+wb-wdi,NV.IND.TOTL.ZS:USA,"Industry including construction, value added: United States",industry_va_gdp,% of GDP,annual,United States,USA
+wb-wdi,NV.IND.TOTL.ZS:WLD,"Industry including construction, value added: World",industry_va_gdp,% of GDP,annual,World,WLD
+wb-wdi,NV.IND.TOTL.ZS:ZAF,"Industry including construction, value added: South Africa",industry_va_gdp,% of GDP,annual,South Africa,ZAF
+wb-wdi,NV.SRV.TOTL.ZS:AUS,"Services, value added: Australia",services_va_gdp,% of GDP,annual,Australia,AUS
+wb-wdi,NV.SRV.TOTL.ZS:BRA,"Services, value added: Brazil",services_va_gdp,% of GDP,annual,Brazil,BRA
+wb-wdi,NV.SRV.TOTL.ZS:CHN,"Services, value added: China",services_va_gdp,% of GDP,annual,China,CHN
+wb-wdi,NV.SRV.TOTL.ZS:DEU,"Services, value added: Germany",services_va_gdp,% of GDP,annual,Germany,DEU
+wb-wdi,NV.SRV.TOTL.ZS:EMU,"Services, value added: Euro area",services_va_gdp,% of GDP,annual,Euro area,EMU
+wb-wdi,NV.SRV.TOTL.ZS:GBR,"Services, value added: United Kingdom",services_va_gdp,% of GDP,annual,United Kingdom,GBR
+wb-wdi,NV.SRV.TOTL.ZS:IDN,"Services, value added: Indonesia",services_va_gdp,% of GDP,annual,Indonesia,IDN
+wb-wdi,NV.SRV.TOTL.ZS:IND,"Services, value added: India",services_va_gdp,% of GDP,annual,India,IND
+wb-wdi,NV.SRV.TOTL.ZS:JPN,"Services, value added: Japan",services_va_gdp,% of GDP,annual,Japan,JPN
+wb-wdi,NV.SRV.TOTL.ZS:LMY,"Services, value added: Low & middle income",services_va_gdp,% of GDP,annual,Low & middle income,LMY
+wb-wdi,NV.SRV.TOTL.ZS:MEX,"Services, value added: Mexico",services_va_gdp,% of GDP,annual,Mexico,MEX
+wb-wdi,NV.SRV.TOTL.ZS:NGA,"Services, value added: Nigeria",services_va_gdp,% of GDP,annual,Nigeria,NGA
+wb-wdi,NV.SRV.TOTL.ZS:TUR,"Services, value added: Turkiye",services_va_gdp,% of GDP,annual,Turkiye,TUR
+wb-wdi,NV.SRV.TOTL.ZS:USA,"Services, value added: United States",services_va_gdp,% of GDP,annual,United States,USA
+wb-wdi,NV.SRV.TOTL.ZS:WLD,"Services, value added: World",services_va_gdp,% of GDP,annual,World,WLD
+wb-wdi,NV.SRV.TOTL.ZS:ZAF,"Services, value added: South Africa",services_va_gdp,% of GDP,annual,South Africa,ZAF
+wb-wdi,NY.GDP.MKTP.CD:AUS,"GDP, current US dollars: Australia",gdp_usd,current USD,annual,Australia,AUS
+wb-wdi,NY.GDP.MKTP.CD:BRA,"GDP, current US dollars: Brazil",gdp_usd,current USD,annual,Brazil,BRA
+wb-wdi,NY.GDP.MKTP.CD:CHN,"GDP, current US dollars: China",gdp_usd,current USD,annual,China,CHN
+wb-wdi,NY.GDP.MKTP.CD:DEU,"GDP, current US dollars: Germany",gdp_usd,current USD,annual,Germany,DEU
+wb-wdi,NY.GDP.MKTP.CD:EMU,"GDP, current US dollars: Euro area",gdp_usd,current USD,annual,Euro area,EMU
+wb-wdi,NY.GDP.MKTP.CD:GBR,"GDP, current US dollars: United Kingdom",gdp_usd,current USD,annual,United Kingdom,GBR
+wb-wdi,NY.GDP.MKTP.CD:IDN,"GDP, current US dollars: Indonesia",gdp_usd,current USD,annual,Indonesia,IDN
+wb-wdi,NY.GDP.MKTP.CD:IND,"GDP, current US dollars: India",gdp_usd,current USD,annual,India,IND
+wb-wdi,NY.GDP.MKTP.CD:JPN,"GDP, current US dollars: Japan",gdp_usd,current USD,annual,Japan,JPN
+wb-wdi,NY.GDP.MKTP.CD:LMY,"GDP, current US dollars: Low & middle income",gdp_usd,current USD,annual,Low & middle income,LMY
+wb-wdi,NY.GDP.MKTP.CD:MEX,"GDP, current US dollars: Mexico",gdp_usd,current USD,annual,Mexico,MEX
+wb-wdi,NY.GDP.MKTP.CD:NGA,"GDP, current US dollars: Nigeria",gdp_usd,current USD,annual,Nigeria,NGA
+wb-wdi,NY.GDP.MKTP.CD:TUR,"GDP, current US dollars: Turkiye",gdp_usd,current USD,annual,Turkiye,TUR
+wb-wdi,NY.GDP.MKTP.CD:USA,"GDP, current US dollars: United States",gdp_usd,current USD,annual,United States,USA
+wb-wdi,NY.GDP.MKTP.CD:WLD,"GDP, current US dollars: World",gdp_usd,current USD,annual,World,WLD
+wb-wdi,NY.GDP.MKTP.CD:ZAF,"GDP, current US dollars: South Africa",gdp_usd,current USD,annual,South Africa,ZAF
+wb-wdi,NY.GDP.MKTP.KD.ZG:AUS,Real GDP growth: Australia,gdp_growth,% per year,annual,Australia,AUS
+wb-wdi,NY.GDP.MKTP.KD.ZG:BRA,Real GDP growth: Brazil,gdp_growth,% per year,annual,Brazil,BRA
+wb-wdi,NY.GDP.MKTP.KD.ZG:CHN,Real GDP growth: China,gdp_growth,% per year,annual,China,CHN
+wb-wdi,NY.GDP.MKTP.KD.ZG:DEU,Real GDP growth: Germany,gdp_growth,% per year,annual,Germany,DEU
+wb-wdi,NY.GDP.MKTP.KD.ZG:EMU,Real GDP growth: Euro area,gdp_growth,% per year,annual,Euro area,EMU
+wb-wdi,NY.GDP.MKTP.KD.ZG:GBR,Real GDP growth: United Kingdom,gdp_growth,% per year,annual,United Kingdom,GBR
+wb-wdi,NY.GDP.MKTP.KD.ZG:IDN,Real GDP growth: Indonesia,gdp_growth,% per year,annual,Indonesia,IDN
+wb-wdi,NY.GDP.MKTP.KD.ZG:IND,Real GDP growth: India,gdp_growth,% per year,annual,India,IND
+wb-wdi,NY.GDP.MKTP.KD.ZG:JPN,Real GDP growth: Japan,gdp_growth,% per year,annual,Japan,JPN
+wb-wdi,NY.GDP.MKTP.KD.ZG:LMY,Real GDP growth: Low & middle income,gdp_growth,% per year,annual,Low & middle income,LMY
+wb-wdi,NY.GDP.MKTP.KD.ZG:MEX,Real GDP growth: Mexico,gdp_growth,% per year,annual,Mexico,MEX
+wb-wdi,NY.GDP.MKTP.KD.ZG:NGA,Real GDP growth: Nigeria,gdp_growth,% per year,annual,Nigeria,NGA
+wb-wdi,NY.GDP.MKTP.KD.ZG:TUR,Real GDP growth: Turkiye,gdp_growth,% per year,annual,Turkiye,TUR
+wb-wdi,NY.GDP.MKTP.KD.ZG:USA,Real GDP growth: United States,gdp_growth,% per year,annual,United States,USA
+wb-wdi,NY.GDP.MKTP.KD.ZG:WLD,Real GDP growth: World,gdp_growth,% per year,annual,World,WLD
+wb-wdi,NY.GDP.MKTP.KD.ZG:ZAF,Real GDP growth: South Africa,gdp_growth,% per year,annual,South Africa,ZAF
+wb-wdi,NY.GDP.PCAP.CD:AUS,"GDP per person, current US dollars: Australia",gdp_per_capita,current USD,annual,Australia,AUS
+wb-wdi,NY.GDP.PCAP.CD:BRA,"GDP per person, current US dollars: Brazil",gdp_per_capita,current USD,annual,Brazil,BRA
+wb-wdi,NY.GDP.PCAP.CD:CHN,"GDP per person, current US dollars: China",gdp_per_capita,current USD,annual,China,CHN
+wb-wdi,NY.GDP.PCAP.CD:DEU,"GDP per person, current US dollars: Germany",gdp_per_capita,current USD,annual,Germany,DEU
+wb-wdi,NY.GDP.PCAP.CD:EMU,"GDP per person, current US dollars: Euro area",gdp_per_capita,current USD,annual,Euro area,EMU
+wb-wdi,NY.GDP.PCAP.CD:GBR,"GDP per person, current US dollars: United Kingdom",gdp_per_capita,current USD,annual,United Kingdom,GBR
+wb-wdi,NY.GDP.PCAP.CD:IDN,"GDP per person, current US dollars: Indonesia",gdp_per_capita,current USD,annual,Indonesia,IDN
+wb-wdi,NY.GDP.PCAP.CD:IND,"GDP per person, current US dollars: India",gdp_per_capita,current USD,annual,India,IND
+wb-wdi,NY.GDP.PCAP.CD:JPN,"GDP per person, current US dollars: Japan",gdp_per_capita,current USD,annual,Japan,JPN
+wb-wdi,NY.GDP.PCAP.CD:LMY,"GDP per person, current US dollars: Low & middle income",gdp_per_capita,current USD,annual,Low & middle income,LMY
+wb-wdi,NY.GDP.PCAP.CD:MEX,"GDP per person, current US dollars: Mexico",gdp_per_capita,current USD,annual,Mexico,MEX
+wb-wdi,NY.GDP.PCAP.CD:NGA,"GDP per person, current US dollars: Nigeria",gdp_per_capita,current USD,annual,Nigeria,NGA
+wb-wdi,NY.GDP.PCAP.CD:TUR,"GDP per person, current US dollars: Turkiye",gdp_per_capita,current USD,annual,Turkiye,TUR
+wb-wdi,NY.GDP.PCAP.CD:USA,"GDP per person, current US dollars: United States",gdp_per_capita,current USD,annual,United States,USA
+wb-wdi,NY.GDP.PCAP.CD:WLD,"GDP per person, current US dollars: World",gdp_per_capita,current USD,annual,World,WLD
+wb-wdi,NY.GDP.PCAP.CD:ZAF,"GDP per person, current US dollars: South Africa",gdp_per_capita,current USD,annual,South Africa,ZAF
+wb-wdi,SL.UEM.TOTL.ZS:AUS,Unemployment rate: Australia,unemployment,% of labor force,annual,Australia,AUS
+wb-wdi,SL.UEM.TOTL.ZS:BRA,Unemployment rate: Brazil,unemployment,% of labor force,annual,Brazil,BRA
+wb-wdi,SL.UEM.TOTL.ZS:CHN,Unemployment rate: China,unemployment,% of labor force,annual,China,CHN
+wb-wdi,SL.UEM.TOTL.ZS:DEU,Unemployment rate: Germany,unemployment,% of labor force,annual,Germany,DEU
+wb-wdi,SL.UEM.TOTL.ZS:EMU,Unemployment rate: Euro area,unemployment,% of labor force,annual,Euro area,EMU
+wb-wdi,SL.UEM.TOTL.ZS:GBR,Unemployment rate: United Kingdom,unemployment,% of labor force,annual,United Kingdom,GBR
+wb-wdi,SL.UEM.TOTL.ZS:IDN,Unemployment rate: Indonesia,unemployment,% of labor force,annual,Indonesia,IDN
+wb-wdi,SL.UEM.TOTL.ZS:IND,Unemployment rate: India,unemployment,% of labor force,annual,India,IND
+wb-wdi,SL.UEM.TOTL.ZS:JPN,Unemployment rate: Japan,unemployment,% of labor force,annual,Japan,JPN
+wb-wdi,SL.UEM.TOTL.ZS:LMY,Unemployment rate: Low & middle income,unemployment,% of labor force,annual,Low & middle income,LMY
+wb-wdi,SL.UEM.TOTL.ZS:MEX,Unemployment rate: Mexico,unemployment,% of labor force,annual,Mexico,MEX
+wb-wdi,SL.UEM.TOTL.ZS:NGA,Unemployment rate: Nigeria,unemployment,% of labor force,annual,Nigeria,NGA
+wb-wdi,SL.UEM.TOTL.ZS:TUR,Unemployment rate: Turkiye,unemployment,% of labor force,annual,Turkiye,TUR
+wb-wdi,SL.UEM.TOTL.ZS:USA,Unemployment rate: United States,unemployment,% of labor force,annual,United States,USA
+wb-wdi,SL.UEM.TOTL.ZS:WLD,Unemployment rate: World,unemployment,% of labor force,annual,World,WLD
+wb-wdi,SL.UEM.TOTL.ZS:ZAF,Unemployment rate: South Africa,unemployment,% of labor force,annual,South Africa,ZAF
+wb-wdi,SP.POP.TOTL:AUS,Population: Australia,population,people,annual,Australia,AUS
+wb-wdi,SP.POP.TOTL:BRA,Population: Brazil,population,people,annual,Brazil,BRA
+wb-wdi,SP.POP.TOTL:CHN,Population: China,population,people,annual,China,CHN
+wb-wdi,SP.POP.TOTL:DEU,Population: Germany,population,people,annual,Germany,DEU
+wb-wdi,SP.POP.TOTL:EMU,Population: Euro area,population,people,annual,Euro area,EMU
+wb-wdi,SP.POP.TOTL:GBR,Population: United Kingdom,population,people,annual,United Kingdom,GBR
+wb-wdi,SP.POP.TOTL:IDN,Population: Indonesia,population,people,annual,Indonesia,IDN
+wb-wdi,SP.POP.TOTL:IND,Population: India,population,people,annual,India,IND
+wb-wdi,SP.POP.TOTL:JPN,Population: Japan,population,people,annual,Japan,JPN
+wb-wdi,SP.POP.TOTL:LMY,Population: Low & middle income,population,people,annual,Low & middle income,LMY
+wb-wdi,SP.POP.TOTL:MEX,Population: Mexico,population,people,annual,Mexico,MEX
+wb-wdi,SP.POP.TOTL:NGA,Population: Nigeria,population,people,annual,Nigeria,NGA
+wb-wdi,SP.POP.TOTL:TUR,Population: Turkiye,population,people,annual,Turkiye,TUR
+wb-wdi,SP.POP.TOTL:USA,Population: United States,population,people,annual,United States,USA
+wb-wdi,SP.POP.TOTL:WLD,Population: World,population,people,annual,World,WLD
+wb-wdi,SP.POP.TOTL:ZAF,Population: South Africa,population,people,annual,South Africa,ZAF

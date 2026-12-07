@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import Link from "next/link";
+import { useEffect, useMemo, useState } from "react";
 import IndustrySidebar from "../components/IndustrySidebar";
 import FilterBar from "../components/FilterBar";
 import OverviewPanel from "../components/OverviewPanel";
@@ -34,6 +35,13 @@ export default function Page() {
   const demo = authMode === "demo";
   const signInLabel = demo ? "Start demo session" : "Sign in";
   const [authOpen, setAuthOpen] = useState(false);
+
+  useEffect(() => {
+    // Other pages link here with ?industry=<id> to open a specific profile.
+    const wanted = new URLSearchParams(window.location.search).get("industry");
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (wanted && getIndustryData(wanted)) setSelectedIndustryId(wanted);
+  }, []);
 
   const bundle = useMemo(
     () => getIndustryData(selectedIndustryId) ?? getIndustryData(industries[0].id)!,
@@ -288,6 +296,10 @@ export default function Page() {
             <h2 className="text-3xl font-semibold text-slate-900">Explore the industry intelligence workspace.</h2>
             <p className="max-w-3xl text-slate-600">
               Toggle industries, adjust horizon and scenarios, and generate AI reports from the curated profile.
+            </p>
+            <p className="text-sm text-slate-600">
+              For countries, rates, currencies and commodity prices, open the{" "}
+              <Link href="/world" className="font-semibold text-emerald-700 underline underline-offset-2" data-testid="world-link">world view</Link>.
             </p>
           </div>
           <div className="mt-6 rounded-3xl border border-slate-200 bg-white shadow-2xl shadow-emerald-500/10">

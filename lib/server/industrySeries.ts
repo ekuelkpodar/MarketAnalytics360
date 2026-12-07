@@ -30,7 +30,7 @@ const toSeries = (r: SeriesRow): ObservedSeries => ({
 });
 const byMeasure = (a: { measure: string }, b: { measure: string }) => (MEASURE_ORDER.get(a.measure) ?? 99) - (MEASURE_ORDER.get(b.measure) ?? 99);
 
-async function datasetInfo(db: Queryable, datasetId: string): Promise<DatasetInfo | null> {
+export async function datasetInfo(db: Queryable, datasetId: string): Promise<DatasetInfo | null> {
   const { rows } = await db.query(
     `select d.id, d.name, d.refresh_cadence, d.methodology_url, d.stale_after_days,
             s.publisher, s.attribution, s.url, s.redistribution, f.last_success, f.is_stale

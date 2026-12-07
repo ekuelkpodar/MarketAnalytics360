@@ -142,3 +142,62 @@ test("observed data: real series with source and mapping, or an honest empty sta
   await page.getByRole("button", { name: /^E-commerce/ }).first().click();
   await expect(panel).toContainText("No official statistics category for this profile");
 });
+
+test("world view: country values, drill-down, comparison and labels", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.goto("/world");
+  await expect(page.getByRole("heading", { name: "World view" })).toBeVisible();
+
+  if (!HAS_DB) {
+    await expect(page.locator("[data-empty-state]")).toContainText("Data backend not connected");
+    await expect(page.getByTestId("world-tiles")).toHaveCount(0);
+    expect(errors).toEqual([]);
+    return;
+  }
+
+  // The seeded extract holds real published values for 13 economies and four groups.
+  const overview = page.getByTestId("world-overview");
+  await expect(overview.locator('[data-info-state="observed"]')).toBeVisible();
+  await expect(page.locator("[data-testid=world-tiles] button")).toHaveCount(13);
+  await expect(page.getByTestId("world-aggregates")).toContainText("World");
+  await expect(overview.getByTestId("world-source")).toContainText("World Bank");
+
+  // Drill into a country: derived cycle position with its method, projections labeled as forecasts.
+  await page.locator('[data-testid=world-tiles] button[data-iso3="DEU"]').click();
+  const country = page.getByTestId("country-panel");
+  await expect(country.getByRole("heading", { name: "Germany" })).toBeVisible();
+  await expect(page.getByTestId("cycle-position").locator('[data-info-state="derived"]')).toBeVisible();
+  await expect(page.getByTestId("cycle-position")).toContainText("ten-year average");
+  await expect(country.locator('[data-info-state="forecast"]').first()).toBeVisible();
+  await expect(page.getByTestId("outlook-chart")).toContainText("projections, not measurements");
+  await expect(page).toHaveURL(/country=DEU/);
+
+  // Down to industry profiles through ISIC, and from there to the console.
+  await page.getByTestId("country-structure").getByRole("button", { name: /Show \d+ industry profiles?/ }).nth(1).click();
+  await expect(page.getByTestId("country-structure").getByRole("link", { name: /Automotive/ }).first()).toHaveAttribute("href", /\/\?industry=.+#live-console/);
+
+  // Comparison: indexing is a calculation, so the label changes to derived.
+  const compare = page.getByTestId("compare-panel");
+  await expect(compare.getByTestId("compare-table")).toContainText("United States");
+  await expect(compare.locator('[data-info-state="observed"]')).toBeVisible();
+  await page.getByTestId("indexed-toggle").check();
+  await expect(compare.locator('[data-info-state="derived"]')).toBeVisible();
+
+  // An outlook indicator is labeled as a forecast everywhere it appears.
+  await page.getByTestId("indicator-select").selectOption("weo_gdp_growth");
+  await expect(overview.locator('[data-info-state="forecast"]')).toBeVisible();
+  await expect(page.getByTestId("world-aggregates")).toContainText("projection");
+
+  // As known on a date before anything was loaded: nothing is shown, and the page says why.
+  await page.getByTestId("as-of").fill("2020-01-01");
+  await expect(overview.locator("[data-empty-state]")).toContainText("had been loaded by 2020-01-01");
+
+  await expect(page.getByTestId("commodities-panel")).toContainText("Crude oil, Brent");
+  await expect(page.getByTestId("changes-panel").locator('[data-info-state="derived"]')).toBeVisible();
+
+  const csv = await page.request.get("/api/world?indicator=gdp_growth&format=csv");
+  expect(csv.headers()["content-type"]).toContain("text/csv");
+  expect(await csv.text()).toContain("DEU,Germany");
+  expect(errors).toEqual([]);
+});
