@@ -486,6 +486,15 @@
       "methodologyUrl": "https://data.bis.org/topics/DSR"
     },
     {
+      "id": "bis-cross-border-claims",
+      "sourceId": "bis",
+      "name": "Locational banking statistics",
+      "description": "Quarterly cross-border claims of banks in reporting countries on residents of each country.",
+      "refreshCadence": "Quarterly",
+      "staleAfterDays": 150,
+      "methodologyUrl": "https://data.bis.org/topics/LBS"
+    },
+    {
       "id": "bis-credit-households",
       "sourceId": "bis",
       "name": "Credit to households",

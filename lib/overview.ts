@@ -59,12 +59,28 @@ export interface CyclePoint {
   inflationGap: number;
 }
 
+/** One central bank: where its rate stands and what it has done over the past twelve months. */
+export interface PolicyRow {
+  iso3: string;
+  name: string;
+  rate: number;
+  period: string;
+  /** The most recent month in which the rate changed, and by how much. Null when it has not changed in the record on file. */
+  lastMove: { period: string; change: number } | null;
+  /** Months in the past twelve with a rise or a cut, and the net change over them. Null without a value twelve months back. */
+  rises: number;
+  cuts: number;
+  yearChange: number | null;
+  stance: "raising" | "cutting" | "on hold";
+}
+
 export interface WorldSummary {
   status: WorldStatus;
   headlines: Headline[];
   breadth: BreadthLine[];
   regions: RegionRow[];
   cycle: { year: number | null; points: CyclePoint[] };
+  policy: PolicyRow[];
   changes: ChangeItem[];
   datasets: DatasetInfo[];
 }
@@ -177,4 +193,40 @@ export function regionRows(input: {
       slowing: pairs.length ? (pairs.filter(Boolean).length / pairs.length) * 100 : null
     };
   });
+}
+
+/**
+ * What each central bank has done lately, from month-end policy rates. The stance is the
+ * direction of its most recent move if that move was within the past six months, otherwise
+ * "on hold". Banks whose latest figure is more than three months behind the newest are left out.
+ */
+export function policyTracker(series: CountrySeriesLite[]): PolicyRow[] {
+  const latest = series.map((s) => actual(s.points)).filter((p) => p.length > 0);
+  const newest = latest.map((p) => p[p.length - 1].period).sort().pop();
+  if (!newest) return [];
+  return series
+    .flatMap((s) => {
+      const points = actual(s.points);
+      const last = points[points.length - 1];
+      if (!last || last.period < shift(newest, 3)) return [];
+      const yearStart = shift(last.period, 12);
+      let lastMove: PolicyRow["lastMove"] = null;
+      let rises = 0;
+      let cuts = 0;
+      for (let i = 1; i < points.length; i++) {
+        const change = Number((points[i].value - points[i - 1].value).toFixed(4));
+        if (change === 0) continue;
+        lastMove = { period: points[i].period, change };
+        if (points[i].period > yearStart) change > 0 ? (rises += 1) : (cuts += 1);
+      }
+      const before = points.find((p) => p.period === yearStart);
+      const recent = lastMove && lastMove.period >= shift(last.period, 5) ? lastMove : null;
+      const row: PolicyRow = {
+        iso3: s.iso3, name: s.name, rate: last.value, period: last.period, lastMove, rises, cuts,
+        yearChange: before ? Number((last.value - before.value).toFixed(4)) : null,
+        stance: recent ? (recent.change > 0 ? "raising" : "cutting") : "on hold"
+      };
+      return [row];
+    })
+    .sort((a, b) => (b.lastMove?.period ?? "").localeCompare(a.lastMove?.period ?? "") || a.name.localeCompare(b.name));
 }

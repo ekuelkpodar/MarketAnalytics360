@@ -37,12 +37,36 @@ only through BEA industries that equal it, add up to it, or (with a warning) con
 
 ![Suppliers and customers of motor vehicle manufacturing](docs/screenshots/linkages.png)
 
+**Global dashboard (`/overview`).** The state of the world economy on one page, worked out from the data on file:
+
+- Headline numbers: the IMF's world growth and inflation for the year in progress, the middle policy rate,
+  inflation rate and ten-year yield across economies, and the oil price.
+- "How widespread is it?": the share of reporting economies where inflation is higher than a year earlier, the
+  policy rate has been cut or raised, output fell, unemployment is rising, or the leading indicator is below trend.
+- Each region's middle economy for growth, inflation, unemployment and the policy rate.
+- Every economy placed by growth and inflation against its own ten-year average, with a count for each quarter
+  of the chart and a table behind it.
+- Central banks: each one's rate, latest move and what it did over the past twelve months. This comes from
+  month-end rates, so the exact meeting date is not shown.
+
+Medians and shares are labeled as calculated here; the world totals are the IMF's projections.
+
+![Global dashboard](docs/screenshots/overview.png)
+
+![Every economy against its own past](docs/screenshots/overview-cycle.png)
+
+![Central banks](docs/screenshots/overview-central-banks.png)
+
 **World view (`/world`).** Country-level data for about 215 economies from seven publishers, none needing a key:
 
 - Annual: growth, prices, labor, external accounts, public finances, people, energy and emissions, innovation,
   tariffs and governance (World Bank); estimates and five-year projections (IMF).
 - Monthly and quarterly: consumer price inflation, quarterly GDP growth, unemployment, industrial production,
   leading indicators, policy rates, exchange rates, real house prices and private credit (BIS, OECD).
+- Markets and debt: ten-year yields, three-month rates, the gap between them and share prices (OECD); debt
+  service, credit to households, companies and government, and foreign banks' cross-border claims (BIS);
+  reserves, external debt, remittances, services trade and tourism receipts (World Bank).
+- A second set of projections for growth, inflation and unemployment (OECD Economic Outlook).
 - Goods trade by partner and product group for 169 reporting countries (World Bank WITS).
 - Employment by industry for most countries (ILOSTAT) and value added by industry for Europe (Eurostat).
 
@@ -88,6 +112,26 @@ that a pattern is not a cause.
 Compare up to five economies on one axis, as published or indexed to 100.
 
 ![Comparing economies](docs/screenshots/world-compare.png)
+
+Further down the country panel:
+
+- Pressure points: eight rule-of-thumb checks (thin reserves, short-term debt above reserves, large deficits,
+  high inflation, high public debt, heavy debt service, fast credit growth) applied to the latest figures. Every
+  check is listed with its line and the figure used. It is not a rating or a prediction, and the reserves
+  checks are not applied to high-income economies.
+- Two forecasters, same years: the IMF's and the OECD's projections side by side.
+- Similar past years: the three earlier years in the country's own record closest to the latest one, and what
+  followed.
+- Growth in the quarter in progress: an estimate from industrial production, shown only where the method beat
+  "same as last quarter" and "the long-run average" over past quarters. Its record is shown either way; where
+  it did not beat them, the page says so and gives no number.
+- Trade: the share of exports and imports taken by the largest partner and the largest three.
+
+![Pressure points for Türkiye](docs/screenshots/world-pressure.png)
+
+![Growth estimate for the United States](docs/screenshots/world-nowcast.png)
+
+![IMF and OECD projections](docs/screenshots/world-projections.png)
 
 "What changed" lists policy rate moves, large commodity price moves, monthly moves far outside a series' own
 history, and publisher revisions. All are calculated from stored values with no commentary added.

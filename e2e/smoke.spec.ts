@@ -315,6 +315,14 @@ test("global dashboard: headline numbers, breadth, regions and the cycle map, al
   await cycle.getByTestId("cycle-region").selectOption("North America");
   await expect(cycle.getByTestId("cycle-table").locator("tbody tr")).toHaveCount(1);
 
+  // Central banks: counts by direction, and the limits of month-end data are stated.
+  const policy = page.getByTestId("policy-tracker");
+  await expect(policy.getByTestId("policy-counts")).toContainText(/\d+ raising, \d+ cutting, \d+ on hold/);
+  await expect(policy).toContainText("exact meeting date is not on file");
+  await expect(policy.getByTestId("policy-table").locator("tbody tr")).toHaveCount(12);
+  await policy.getByTestId("policy-stance").selectOption("on hold");
+  await expect(policy.getByTestId("policy-table")).not.toContainText("▲ Raising");
+
   await expect(page.getByTestId("overview-sources")).toContainText("International Monetary Fund");
 
   // A headline opens its indicator in the world view.

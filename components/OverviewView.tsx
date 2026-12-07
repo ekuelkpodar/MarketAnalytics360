@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { CartesianGrid, Line, LineChart, ReferenceLine, ResponsiveContainer, Scatter, ScatterChart, Tooltip, XAxis, YAxis, ZAxis } from "recharts";
-import { BreadthLine, CyclePoint, QUADRANTS, WorldSummary } from "../lib/overview";
+import { BreadthLine, CyclePoint, PolicyRow, QUADRANTS, WorldSummary } from "../lib/overview";
 import { formatIndicator, formatWorldPeriod } from "../lib/world";
 import { EmptyState, InfoStateBadge } from "./common/InfoState";
 
@@ -145,6 +145,61 @@ function CycleMap({ points, year }: { points: CyclePoint[]; year: number }) {
   );
 }
 
+const STANCE: Record<PolicyRow["stance"], string> = { raising: "▲ Raising", cutting: "▼ Cutting", "on hold": "On hold" };
+const move = (v: number) => `${v > 0 ? "+" : "−"}${Math.abs(v).toFixed(2)}`;
+
+/** Every central bank on file: its rate, its latest move and what it did over the past twelve months. */
+function PolicyTracker({ rows }: { rows: PolicyRow[] }) {
+  const [stance, setStance] = useState<"" | PolicyRow["stance"]>("");
+  const count = (s: PolicyRow["stance"]) => rows.filter((r) => r.stance === s).length;
+  const shown = rows.filter((r) => !stance || r.stance === stance);
+  return (
+    <section className="card p-4" data-testid="policy-tracker">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <div className="flex flex-wrap items-center gap-2">
+            <h2 className="section-title">Central banks</h2>
+            <InfoStateBadge state="derived" />
+          </div>
+          <p className="mt-1 max-w-3xl text-xs text-slate-600">
+            <span data-testid="policy-counts">{count("raising")} raising, {count("cutting")} cutting, {count("on hold")} on hold.</span>{" "}
+            A bank counts as raising or cutting if its most recent move was within the past six months. Worked out here from month-end rates published by the BIS,
+            so two moves in one month show as one and the exact meeting date is not on file.
+          </p>
+        </div>
+        <label className="text-xs font-medium text-slate-600 print:hidden">
+          Show
+          <select data-testid="policy-stance" value={stance} onChange={(e) => setStance(e.target.value as "" | PolicyRow["stance"])} className="mt-1 block w-40 rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-sm text-slate-900">
+            <option value="">All central banks</option>
+            <option value="raising">Raising</option>
+            <option value="cutting">Cutting</option>
+            <option value="on hold">On hold</option>
+          </select>
+        </label>
+      </div>
+      <div className="mt-2 max-h-[420px] overflow-auto rounded-lg border border-slate-200">
+        <table className="w-full text-left text-xs" data-testid="policy-table">
+          <thead className="sticky top-0 bg-slate-50 text-slate-500">
+            <tr><th className="px-3 py-2">Economy</th><th className="px-3 py-2 text-right">Policy rate</th><th className="px-3 py-2">Direction</th><th className="px-3 py-2">Latest move</th><th className="px-3 py-2 text-right">Past 12 months, points</th><th className="px-3 py-2">Months with a move</th></tr>
+          </thead>
+          <tbody>
+            {shown.map((r) => (
+              <tr key={r.iso3} className="border-t border-slate-100">
+                <td className="px-3 py-1.5"><Link href={{ pathname: "/world", query: { country: r.iso3, indicator: "policy_rate" } }} className="font-medium text-slate-900 underline-offset-2 hover:underline">{r.name}</Link></td>
+                <td className="px-3 py-1.5 text-right tabular-nums">{r.rate.toFixed(2)}% <span className="text-slate-500">{formatWorldPeriod(r.period, "monthly")}</span></td>
+                <td className="px-3 py-1.5 text-slate-800">{STANCE[r.stance]}</td>
+                <td className="px-3 py-1.5 tabular-nums text-slate-700">{r.lastMove ? `${move(r.lastMove.change)} points, ${formatWorldPeriod(r.lastMove.period, "monthly")}` : <span className="text-slate-500">none on file</span>}</td>
+                <td className="px-3 py-1.5 text-right tabular-nums">{r.yearChange == null ? "" : r.yearChange === 0 ? "0.00" : move(r.yearChange)}</td>
+                <td className="px-3 py-1.5 text-slate-700">{r.rises + r.cuts === 0 ? "none" : [r.rises ? `${r.rises} up` : "", r.cuts ? `${r.cuts} down` : ""].filter(Boolean).join(", ")}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
+
 export default function OverviewView() {
   const [load, setLoad] = useState<Load>({ state: "loading" });
   useEffect(() => {
@@ -269,6 +324,8 @@ export default function OverviewView() {
           )}
 
           {data.cycle.year && data.cycle.points.length > 0 && <CycleMap points={data.cycle.points} year={data.cycle.year} />}
+
+          {data.policy.length > 0 && <PolicyTracker rows={data.policy} />}
 
           {data.changes.length > 0 && (
             <section className="card p-4" data-testid="overview-changes">

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { analogues, compareProjections, MIN_TESTED, nowcast, pressureChecks } from "../lib/insights";
-import { breadth, CountrySeriesLite, cyclePoints, medianLatest, MIN_BREADTH, QUADRANTS, regionRows } from "../lib/overview";
+import { breadth, CountrySeriesLite, cyclePoints, medianLatest, MIN_BREADTH, policyTracker, QUADRANTS, regionRows } from "../lib/overview";
 import { CountrySeries, indicatorById, WorldPoint } from "../lib/world";
 
 const pt = (period: string, value: number, forecast = false): WorldPoint => ({ period, value, revisions: 0, ...(forecast ? { forecast: true } : {}) });
@@ -60,6 +60,28 @@ describe("medians and regions", () => {
     expect(europe.inflation).toBeNull();
     expect(europe.policyRate).toBeNull();
     expect(rows.find((r) => r.region === "Asia")!.slowing).toBe(0);
+  });
+});
+
+describe("central-bank tracker", () => {
+  const months = (values: number[]): WorldPoint[] => values.map((v, i) => pt(`${2025 + Math.floor((i + 10) / 12)}-${String(((i + 10) % 12) + 1).padStart(2, "0")}-01`, v));
+
+  it("reports the latest move, the count of moves and the change over twelve months", () => {
+    // Nov 2025 to Nov 2026: two cuts, then a rise in October 2026.
+    const rows = policyTracker([lite("A", months([5, 5, 4.75, 4.75, 4.5, 4.5, 4.5, 4.5, 4.5, 4.5, 4.5, 4.75, 4.75]))]);
+    expect(rows).toEqual([{
+      iso3: "A", name: "A", rate: 4.75, period: "2026-11-01", lastMove: { period: "2026-10-01", change: 0.25 }, rises: 1, cuts: 2, yearChange: -0.25, stance: "raising"
+    }]);
+  });
+
+  it("calls a bank on hold when its last move is more than six months old, and drops banks that stopped reporting", () => {
+    const rows = policyTracker([
+      lite("HOLD", months([3, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5])),
+      lite("FLAT", months([1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1])),
+      lite("GONE", [pt("2024-01-01", 9), pt("2024-02-01", 8)])
+    ]);
+    expect(rows.map((r) => [r.iso3, r.stance, r.cuts])).toEqual([["HOLD", "on hold", 1], ["FLAT", "on hold", 0]]);
+    expect(rows[1].lastMove).toBeNull();
   });
 });
 

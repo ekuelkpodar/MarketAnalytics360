@@ -5,7 +5,7 @@ import { getWorldSummary } from "../../../../lib/server/overview";
 
 export const dynamic = "force-dynamic";
 
-const empty = (status: WorldSummary["status"]): WorldSummary => ({ status, headlines: [], breadth: [], regions: [], cycle: { year: null, points: [] }, changes: [], datasets: [] });
+const empty = (status: WorldSummary["status"]): WorldSummary => ({ status, headlines: [], breadth: [], regions: [], cycle: { year: null, points: [] }, policy: [], changes: [], datasets: [] });
 
 export async function GET() {
   const pool = getPool();

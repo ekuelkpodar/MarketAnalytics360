@@ -8,6 +8,7 @@ appears as a new vintage dated the day we retrieve it.
 """
 
 import csv
+from decimal import Decimal
 import io
 from dataclasses import dataclass
 from datetime import date
@@ -35,6 +36,8 @@ class Flow:
     start: str = "2000"
     # A publisher's outlook: years from the retrieval year onward are its projections.
     outlook: bool = False
+    # Multiply published values by this, for sources that publish in millions.
+    scale: int = 1
 
     def request_url(self) -> str:
         if self.url.startswith(BIS):
@@ -58,6 +61,9 @@ FLOWS: dict[str, Flow] = {
     "bis-credit-households": Flow(f"{BIS}/WS_TC/2.0/Q..H.A.M.770.A", "household_debt_gdp", "Credit to households", "% of GDP", "quarterly", area_column="BORROWERS_CTY"),
     "bis-credit-companies": Flow(f"{BIS}/WS_TC/2.0/Q..N.A.M.770.A", "corporate_debt_gdp", "Credit to non-financial companies", "% of GDP", "quarterly", area_column="BORROWERS_CTY"),
     "bis-credit-government": Flow(f"{BIS}/WS_TC/2.0/Q..G.A.N.770.A", "government_debt_gdp", "Credit to general government, nominal value", "% of GDP", "quarterly", area_column="BORROWERS_CTY"),
+    # Claims of banks in all reporting countries on residents of each country, all sectors and instruments, amounts outstanding.
+    "bis-cross-border-claims": Flow(f"{BIS}/WS_LBS_D_PUB/1.0/Q.S.C.A.TO1.A.5J.A.5A.A..N", "cross_border_bank_claims", "Foreign banks' cross-border claims", "current USD", "quarterly",
+                                    area_column="L_CP_COUNTRY", start="2005", scale=1_000_000),
     "oecd-eo-growth": Flow(f"{OECD}/OECD.ECO.MAD,DSD_EO@DF_EO,/.GDPV_ANNPCT.A", "oecd_gdp_growth", "Real GDP growth, OECD estimate and projection", "% per year", "annual", start="2015", outlook=True),
     "oecd-eo-inflation": Flow(f"{OECD}/OECD.ECO.MAD,DSD_EO@DF_EO,/.CPI_YTYPCT.A", "oecd_inflation", "Consumer price inflation, OECD estimate and projection", "% per year", "annual", start="2015", outlook=True),
     "oecd-eo-unemployment": Flow(f"{OECD}/OECD.ECO.MAD,DSD_EO@DF_EO,/.UNR.A", "oecd_unemployment", "Unemployment rate, OECD estimate and projection", "% of labor force", "annual", start="2015", outlook=True),
@@ -99,6 +105,8 @@ def parse(body: bytes, flow: Flow, areas: dict[str, tuple[str, str]], today: dat
         if (iso3, when) in seen and seen[(iso3, when)] != value:
             raise RuntimeError(f"Two different values for {iso3} {r['TIME_PERIOD']}; the query no longer selects one series per area")
         seen[(iso3, when)] = value
+    if flow.scale != 1:
+        seen = {k: str(Decimal(v) * flow.scale) for k, v in seen.items()}
     status = lambda when: "forecast" if first_projection is not None and when.year >= first_projection else None  # noqa: E731
     return list(defs.values()), [Obs(iso3, when, value, status(when)) for (iso3, when), value in seen.items()]
 

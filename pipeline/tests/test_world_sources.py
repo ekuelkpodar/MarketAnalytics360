@@ -73,6 +73,16 @@ def test_debt_flows_read_the_borrower_country_column(conn):
     assert conn.execute("select country_iso3, measure from series").fetchall() == [("USA", "debt_service_ratio")]
 
 
+def test_bank_claims_published_in_millions_are_stored_in_dollars(conn):
+    load_countries(conn)
+    body = "FREQ,L_CP_COUNTRY,TIME_PERIOD,OBS_VALUE\nQ,US,2026-Q2,162663.725\nQ,5J,2026-Q2,9\n"
+    with client(lambda request: httpx.Response(200, text=body)) as http:
+        sdmx_flows.ingest(conn, http, "bis-cross-border-claims", today=date(2026, 12, 1))
+    assert conn.execute("select s.country_iso3, s.unit, o.value from observations o join series s on s.id = o.series_id").fetchall() == [
+        ("USA", "current USD", Decimal("162663725000"))
+    ]
+
+
 def test_flow_refuses_two_values_for_one_period(conn):
     load_countries(conn)
     body = "FREQ,REF_AREA,TIME_PERIOD,OBS_VALUE\nM,US,2026-10,2.9\nM,US,2026-10,3.4\n"

@@ -1,5 +1,5 @@
 import { DatasetInfo } from "../observedTypes";
-import { breadth, BreadthLine, CountrySeriesLite, cyclePoints, Headline, medianLatest, regionRows, WorldSummary } from "../overview";
+import { breadth, BreadthLine, CountrySeriesLite, cyclePoints, Headline, medianLatest, policyTracker, regionRows, WorldSummary } from "../overview";
 import { indicatorById, percentChange } from "../world";
 import { Queryable } from "./db";
 import { datasetInfo } from "./industrySeries";
@@ -88,6 +88,6 @@ export async function getWorldSummary(db: Queryable): Promise<WorldSummary> {
 
   return {
     status: headlines.length || lines.length ? "ok" : "no_data",
-    headlines, breadth: lines, regions, cycle: { year, points: cycle }, changes: pulse.changes.slice(0, 10), datasets
+    headlines, breadth: lines, regions, cycle: { year, points: cycle }, policy: policyTracker(by.get("policy_rate")!.all), changes: pulse.changes.slice(0, 10), datasets
   };
 }

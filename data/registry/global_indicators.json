@@ -746,6 +746,18 @@
       "description": "The share of income that households and non-financial companies spend on interest and repayments, as estimated by the BIS."
     },
     {
+      "id": "cross_border_bank_claims",
+      "label": "Foreign banks' cross-border claims on the country",
+      "short": "Foreign bank claims",
+      "unit": "current USD",
+      "format": "usd",
+      "category": "Financial conditions",
+      "dataset": "bis-cross-border-claims",
+      "sourceCode": "WS_LBS_D_PUB",
+      "infoState": "observed",
+      "description": "What banks abroad are owed by the country's residents: loans, deposits and securities held across the border, as reported to the BIS. A fall can mean foreign lenders are pulling back."
+    },
+    {
       "id": "household_debt_gdp",
       "label": "Household debt",
       "short": "Household debt",
