@@ -280,6 +280,15 @@
       "refreshCadence": "Fixed; ISIC Rev. 5 is being introduced",
       "staleAfterDays": 3650,
       "methodologyUrl": "https://unstats.un.org/unsd/classifications/Econ/isic"
+    },
+    {
+      "id": "bea-io-use",
+      "sourceId": "bea",
+      "name": "Input-output accounts: detailed use table",
+      "description": "What each of about 400 industries buys from each commodity, and where each commodity goes, for the 2017 benchmark year, in millions of dollars.",
+      "refreshCadence": "Benchmark tables about every five years",
+      "staleAfterDays": 1900,
+      "methodologyUrl": "https://www.bea.gov/data/industries/input-output-accounts-data"
     }
   ]
 }

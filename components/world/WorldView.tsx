@@ -688,6 +688,7 @@ function PulseSection({ load, onSelect }: { load: Load<WorldPulse>; onSelect: (i
   const [filter, setFilter] = useState("");
   if (load.state === "loading") return <section className="card p-4 text-xs text-slate-500">Loading recent changes…</section>;
   if (load.state === "failed") return <section className="card p-4"><EmptyState title="Recent changes could not be loaded">Nothing is shown in its place.</EmptyState></section>;
+  if (load.data.status === "not_connected") return null; // the page already says so once
   const { changes, commodities, commodityDataset, datasets } = load.data;
   const list = commodities.filter((c) => c.name.toLowerCase().includes(filter.trim().toLowerCase()));
   const pct = (v: number | null) => (v == null ? "—" : `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(1)}%`);

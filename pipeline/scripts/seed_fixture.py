@@ -2,7 +2,8 @@
 County Business Patterns extract and a SYNTHETIC BEA value added extract (invented numbers in
 the publishers' layouts; no real extracts could be captured without API keys), plus a small
 REAL extract of the country-level data (World Bank, IMF, BIS) for 13 economies and four groups,
-as published on 2026-12-07.
+as published on 2026-12-07, plus a REAL extract of BEA's 2017 use table (every industry and
+commodity total, and the cells for motor vehicle and aerospace manufacturing).
 
 For CI and local end-to-end tests only. It refuses to touch a database that already holds
 observations, so it cannot overwrite real data.
@@ -73,6 +74,35 @@ def seed_global(conn) -> None:
             print(dataset, stats["observations_new"])
 
 
+def seed_input_output(conn) -> None:
+    def rows(name):
+        with (FIXTURES / name).open(newline="") as f:
+            return list(csv.DictReader(f))
+
+    n = lambda v: v or None  # noqa: E731
+    body = (FIXTURES / "io_use_2017_extract.csv").read_bytes()
+    with db.ingestion_run(conn, "bea-io-use", {"fixture": "io_use_2017_extract.csv"}) as (run_id, stats):
+        raw_id = store.save_raw(conn, "bea-io-use", run_id, "fixture://io_use_2017_extract.csv", body, "text/csv")
+        for r in rows("io_users_2017.csv"):
+            conn.execute(
+                "insert into io_users (year, code, title, kind, total_output, total_intermediate, value_added, compensation) values (2017,%s,%s,%s,%s,%s,%s,%s)",
+                (r["code"], r["title"], r["kind"], n(r["total_output"]), n(r["total_intermediate"]), n(r["value_added"]), n(r["compensation"])),
+            )
+        for r in rows("io_commodities_2017.csv"):
+            conn.execute(
+                "insert into io_commodities (year, code, title, total_intermediate_use, total_use) values (2017,%s,%s,%s,%s)",
+                (r["code"], r["title"], n(r["total_intermediate_use"]), n(r["total_use"])),
+            )
+        cells = rows("io_use_2017_extract.csv")
+        for r in cells:
+            conn.execute(
+                "insert into io_use (year, commodity_code, user_code, value, raw_record_id) values (2017,%s,%s,%s,%s)",
+                (r["commodity_code"], r["user_code"], r["value"], raw_id),
+            )
+        stats["observations_new"] = len(cells)
+        print("bea-io-use", len(cells))
+
+
 def main() -> None:
     with db.connect() as conn:
         db.migrate(conn)
@@ -87,6 +117,7 @@ def main() -> None:
         registry.load_isic(conn)
         conn.commit()
         seed_global(conn)
+        seed_input_output(conn)
         transport = httpx.MockTransport(lambda request: httpx.Response(200, content=FIXTURE.read_bytes()))
         with httpx.Client(transport=transport) as http:
             print(qcew.ingest(conn, http, (2025, 1), (2025, 1), today=date.today()))

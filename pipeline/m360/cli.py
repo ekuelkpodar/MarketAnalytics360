@@ -4,7 +4,7 @@ from datetime import date
 
 from . import db, registry
 from .http import client
-from .sources import bea, bis, bls_timeseries, cbp, commodities, fred, imf_weo, qcew, worldbank
+from .sources import bea, bea_io, bis, bls_timeseries, cbp, commodities, fred, imf_weo, qcew, worldbank
 
 
 def _quarter(text: str) -> tuple[int, int]:
@@ -36,6 +36,7 @@ def main(argv: list[str] | None = None) -> None:
     c.add_argument("--start-year", type=int, help="first year (default: five years back)")
     c.add_argument("--end-year", type=int, help="last year (default: latest published)")
     which.add_parser("bea", help="BEA value added by industry (needs BEA_API_KEY)")
+    which.add_parser("io", help="BEA input-output use table, 2017 benchmark (no key)")
     which.add_parser("countries", help="World Bank country and country-group list (no key)")
     w = which.add_parser("wdi", help="World Bank World Development Indicators by country (no key)")
     w.add_argument("--start-year", type=int, default=2000)
@@ -88,6 +89,8 @@ def main(argv: list[str] | None = None) -> None:
                     result = cbp.ingest(conn, http, args.start_year, args.end_year)
                 elif args.dataset == "bea":
                     result = bea.ingest(conn, http)
+                elif args.dataset == "io":
+                    result = bea_io.ingest(conn, http)
                 elif args.dataset == "countries":
                     result = worldbank.ingest_countries(conn, http)
                 elif args.dataset == "wdi":

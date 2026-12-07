@@ -16,14 +16,25 @@ test("main console: demo session, missing data shown as missing, no key in the b
 
   // Automotive has full detail on file.
   await expect(page.getByTestId("coverage-note")).toContainText("All profile sections are on file");
-  await expect(page.locator("#live-console [data-empty-state]")).toHaveCount(HAS_DB ? 0 : 1);
+  // Without a database the observed-data and linkages panels each say so.
+  await expect(page.locator("#live-console [data-empty-state]")).toHaveCount(HAS_DB ? 0 : 2);
+  if (HAS_DB) {
+    // Suppliers and customers come from BEA's benchmark table; the shares are calculated, so the panel is "derived".
+    const linkages = page.getByTestId("linkages-panel");
+    await expect(linkages.locator('[data-info-state="derived"]')).toBeVisible();
+    await expect(linkages.getByTestId("linkages-match")).toContainText("3 BEA industries");
+    await expect(linkages.getByTestId("linkages-totals")).toContainText("$279B");
+    await expect(linkages.getByTestId("linkages-suppliers")).toContainText("Motor vehicle metal stamping");
+    await expect(linkages.getByTestId("linkages-customers")).toContainText("final use");
+    await expect(linkages.getByTestId("linkages-source")).toContainText("Benchmark year 2017");
+  }
 
   // An industry without detail shows empty states, not generic numbers.
   await page.getByPlaceholder(/search|filter/i).first().fill("Aerospace");
   await page.getByRole("button", { name: /Aerospace/ }).first().click();
   await expect(page.getByTestId("coverage-note")).toContainText("0 of 4 detail sections");
   // With a database there are two more: the Census and BEA sections have nothing for this category either.
-  await expect(page.locator("#live-console [data-empty-state]")).toHaveCount(HAS_DB ? 8 : 6);
+  await expect(page.locator("#live-console [data-empty-state]")).toHaveCount(HAS_DB ? 8 : 7);
   await expect(page.getByText("Mass market consumers")).toHaveCount(0);
 
   // AI is server-configured; with no key the button is disabled and there is nowhere to type one.
