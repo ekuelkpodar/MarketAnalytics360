@@ -210,6 +210,25 @@ def load_bea_crosswalk(conn: psycopg.Connection) -> dict:
     return counts
 
 
+def load_isic(conn: psycopg.Connection) -> dict:
+    """Load ISIC Rev. 4 and the Census concordance from 6-digit NAICS 2022 to ISIC."""
+    with config.ISIC_FILE.open(newline="") as f:
+        codes = sorted(csv.DictReader(f), key=lambda r: int(r["level"]))  # parents first
+    for r in codes:
+        conn.execute(
+            """insert into isic_codes (code, title, level, parent_code) values (%s, %s, %s, %s)
+               on conflict (code) do update set title = excluded.title, level = excluded.level, parent_code = excluded.parent_code""",
+            (r["code"], r["title"], int(r["level"]), r["parent_code"] or None),
+        )
+    with config.NAICS_ISIC_FILE.open(newline="") as f:
+        links = list(csv.DictReader(f))
+    conn.execute("delete from naics_isic where naics_version = 2022")
+    with conn.cursor().copy("copy naics_isic (naics_version, naics_code, isic_code, part_of_naics, part_of_isic, note) from stdin") as copy:
+        for r in links:
+            copy.write_row((2022, r["naics_2022"], r["isic_4"], r["part_of_naics"] == "true", r["part_of_isic"] == "true", r["note"] or None))
+    return {"isic_codes": len(codes), "naics_links": len(links)}
+
+
 def validate_mapping(mapping: list[dict], industry_ids: set[str], naics: set[str]) -> list[str]:
     """Return a list of problems; empty means the mapping is consistent."""
     problems = []

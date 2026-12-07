@@ -4,7 +4,7 @@ from datetime import date
 
 from . import db, registry
 from .http import client
-from .sources import bea, bls_timeseries, cbp, fred, qcew
+from .sources import bea, bis, bls_timeseries, cbp, commodities, fred, imf_weo, qcew, worldbank
 
 
 def _quarter(text: str) -> tuple[int, int]:
@@ -36,6 +36,15 @@ def main(argv: list[str] | None = None) -> None:
     c.add_argument("--start-year", type=int, help="first year (default: five years back)")
     c.add_argument("--end-year", type=int, help="last year (default: latest published)")
     which.add_parser("bea", help="BEA value added by industry (needs BEA_API_KEY)")
+    which.add_parser("countries", help="World Bank country and country-group list (no key)")
+    w = which.add_parser("wdi", help="World Bank World Development Indicators by country (no key)")
+    w.add_argument("--start-year", type=int, default=2000)
+    w.add_argument("--only", nargs="+", help="indicator ids from data/registry/global_indicators.json")
+    which.add_parser("weo", help="IMF World Economic Outlook estimates and projections (no key)")
+    which.add_parser("policy-rates", help="BIS central bank policy rates, monthly (no key)")
+    which.add_parser("fx", help="BIS exchange rates against the US dollar, monthly (no key)")
+    which.add_parser("commodities", help="World Bank commodity prices, monthly (no key)")
+    which.add_parser("global", help="countries, then every keyless global dataset")
 
     args = parser.parse_args(argv)
     with db.connect() as conn:
@@ -52,6 +61,9 @@ def main(argv: list[str] | None = None) -> None:
             with db.ingestion_run(conn, "bea-naics-crosswalk", {"file": "data/taxonomy/bea_naics_2017.csv"}) as (_, stats):
                 result["bea_crosswalk"] = registry.load_bea_crosswalk(conn)
                 stats["raw_records"] = result["bea_crosswalk"]["links"]
+            with db.ingestion_run(conn, "isic-rev4", {"file": "data/taxonomy/isic_rev4.csv"}) as (_, stats):
+                result["isic"] = registry.load_isic(conn)
+                stats["raw_records"] = result["isic"]["isic_codes"]
             result["industry_mapping"] = registry.load_industry_mapping(conn)
             conn.commit()
         elif args.command == "status":
@@ -76,6 +88,27 @@ def main(argv: list[str] | None = None) -> None:
                     result = cbp.ingest(conn, http, args.start_year, args.end_year)
                 elif args.dataset == "bea":
                     result = bea.ingest(conn, http)
+                elif args.dataset == "countries":
+                    result = worldbank.ingest_countries(conn, http)
+                elif args.dataset == "wdi":
+                    result = worldbank.ingest(conn, http, args.start_year, args.only)
+                elif args.dataset == "weo":
+                    result = imf_weo.ingest(conn, http)
+                elif args.dataset == "policy-rates":
+                    result = bis.ingest(conn, http, "bis-policy-rates")
+                elif args.dataset == "fx":
+                    result = bis.ingest(conn, http, "bis-fx")
+                elif args.dataset == "commodities":
+                    result = commodities.ingest(conn, http)
+                elif args.dataset == "global":
+                    result = {
+                        "countries": worldbank.ingest_countries(conn, http),
+                        "wdi": worldbank.ingest(conn, http),
+                        "weo": imf_weo.ingest(conn, http),
+                        "policy_rates": bis.ingest(conn, http, "bis-policy-rates"),
+                        "fx": bis.ingest(conn, http, "bis-fx"),
+                        "commodities": commodities.ingest(conn, http),
+                    }
                 else:
                     result = fred.ingest(conn, http, args.series)
     print(json.dumps(result, indent=2, default=str))

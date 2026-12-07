@@ -74,6 +74,66 @@
       "attribution": "U.S. Census Bureau",
       "notes": "Requires CENSUS_API_KEY (free); data requests without a key are refused. The County Business Patterns job is implemented but has not been run against the live API. Census adds noise to published employment and payroll values and withholds cells that would disclose a single business.",
       "status": "planned"
+    },
+    {
+      "id": "world-bank",
+      "name": "World Bank Open Data",
+      "publisher": "World Bank",
+      "url": "https://data.worldbank.org/",
+      "accessMethod": "Indicators API (JSON); commodity price workbook",
+      "requiresKey": false,
+      "cost": "Free",
+      "coverage": "Country list and groups; World Development Indicators for about 215 economies; monthly commodity prices",
+      "license": "Creative Commons Attribution 4.0 (CC BY 4.0) for most indicators; some carry third-party terms",
+      "redistribution": "allowed",
+      "attribution": "World Bank",
+      "notes": "Many indicators are compiled from national sources and other agencies; the unemployment rate used here is a modelled ILO estimate. Check an indicator's own license note before redistributing it.",
+      "status": "active"
+    },
+    {
+      "id": "imf",
+      "name": "IMF World Economic Outlook",
+      "publisher": "International Monetary Fund",
+      "url": "https://www.imf.org/en/Publications/WEO",
+      "accessMethod": "DataMapper API (JSON)",
+      "requiresKey": false,
+      "cost": "Free",
+      "coverage": "Estimates and five-year projections of growth, inflation, unemployment, external balance and government debt by country",
+      "license": "IMF copyright and usage terms",
+      "redistribution": "review",
+      "attribution": "International Monetary Fund, World Economic Outlook",
+      "notes": "Published twice a year with interim updates. Review the IMF's terms before showing values to customers. Projections are the IMF's and are labeled as forecasts.",
+      "status": "active"
+    },
+    {
+      "id": "bis",
+      "name": "BIS statistics",
+      "publisher": "Bank for International Settlements",
+      "url": "https://data.bis.org/",
+      "accessMethod": "SDMX REST API (CSV)",
+      "requiresKey": false,
+      "cost": "Free",
+      "coverage": "Central bank policy rates and bilateral exchange rates against the US dollar",
+      "license": "BIS terms of use; free to use with attribution",
+      "redistribution": "review",
+      "attribution": "Bank for International Settlements",
+      "notes": "Review the BIS terms of use before redistributing.",
+      "status": "active"
+    },
+    {
+      "id": "unsd",
+      "name": "ISIC Rev. 4",
+      "publisher": "United Nations Statistics Division",
+      "url": "https://unstats.un.org/unsd/classifications/Econ/isic",
+      "accessMethod": "Structure file download",
+      "requiresKey": false,
+      "cost": "Free",
+      "coverage": "International Standard Industrial Classification of All Economic Activities, Revision 4",
+      "license": "United Nations copyright; free for non-commercial use with attribution",
+      "redistribution": "review",
+      "attribution": "United Nations Statistics Division, ISIC Rev. 4",
+      "notes": "Stored in data/taxonomy/isic_rev4.csv. The link from NAICS 2022 (naics_2022_to_isic_4.csv) is the U.S. Census Bureau's concordance.",
+      "status": "active"
     }
   ],
   "datasets": [
@@ -157,6 +217,69 @@
       "refreshCadence": "Revised with BEA's comprehensive updates, about every five years",
       "staleAfterDays": 1900,
       "methodologyUrl": "https://www.bea.gov/data/industries/input-output-accounts-data"
+    },
+    {
+      "id": "wb-countries",
+      "sourceId": "world-bank",
+      "name": "Countries and country groups",
+      "description": "Economies with region and income group, plus the World Bank's regional and income aggregates.",
+      "refreshCadence": "Income groups are revised each July",
+      "staleAfterDays": 400,
+      "methodologyUrl": "https://datahelpdesk.worldbank.org/knowledgebase/articles/906519"
+    },
+    {
+      "id": "wb-wdi",
+      "sourceId": "world-bank",
+      "name": "World Development Indicators",
+      "description": "Annual country indicators: growth, prices, labor, external accounts and the structure of output.",
+      "refreshCadence": "Updated several times a year; most indicators lag by one to two years",
+      "staleAfterDays": 120,
+      "methodologyUrl": "https://datatopics.worldbank.org/world-development-indicators/"
+    },
+    {
+      "id": "wb-commodities",
+      "sourceId": "world-bank",
+      "name": "Commodity prices (Pink Sheet)",
+      "description": "Monthly world prices of energy, metals, agricultural goods and fertilizers in nominal US dollars.",
+      "refreshCadence": "Monthly",
+      "staleAfterDays": 45,
+      "methodologyUrl": "https://www.worldbank.org/en/research/commodity-markets"
+    },
+    {
+      "id": "imf-weo",
+      "sourceId": "imf",
+      "name": "World Economic Outlook",
+      "description": "IMF estimates and projections by country. Years from the publication year onward are projections.",
+      "refreshCadence": "April and October, with interim updates",
+      "staleAfterDays": 200,
+      "methodologyUrl": "https://www.imf.org/en/Publications/WEO"
+    },
+    {
+      "id": "bis-policy-rates",
+      "sourceId": "bis",
+      "name": "Central bank policy rates",
+      "description": "End-of-month policy rates for about 40 central banks.",
+      "refreshCadence": "Weekly",
+      "staleAfterDays": 45,
+      "methodologyUrl": "https://data.bis.org/topics/CBPOL"
+    },
+    {
+      "id": "bis-fx",
+      "sourceId": "bis",
+      "name": "Exchange rates against the US dollar",
+      "description": "Monthly average exchange rates, local currency per US dollar.",
+      "refreshCadence": "Weekly",
+      "staleAfterDays": 45,
+      "methodologyUrl": "https://data.bis.org/topics/XRU"
+    },
+    {
+      "id": "isic-rev4",
+      "sourceId": "unsd",
+      "name": "ISIC Rev. 4 and its link to NAICS 2022",
+      "description": "766 ISIC codes and the Census concordance from each 6-digit NAICS 2022 industry.",
+      "refreshCadence": "Fixed; ISIC Rev. 5 is being introduced",
+      "staleAfterDays": 3650,
+      "methodologyUrl": "https://unstats.un.org/unsd/classifications/Econ/isic"
     }
   ]
 }
