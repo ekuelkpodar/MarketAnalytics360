@@ -121,6 +121,21 @@
       "status": "active"
     },
     {
+      "id": "ecb",
+      "name": "ECB Data Portal",
+      "publisher": "European Central Bank",
+      "url": "https://data.ecb.europa.eu/",
+      "accessMethod": "SDMX REST API (CSV)",
+      "requiresKey": false,
+      "cost": "Free",
+      "coverage": "Composite indicator of systemic stress for the euro area, its larger members, the United States, the United Kingdom and China",
+      "license": "ECB statistics may be reused free of charge with the source cited",
+      "redistribution": "review",
+      "attribution": "European Central Bank",
+      "notes": "Review the BIS terms of use before redistributing.",
+      "status": "active"
+    },
+    {
       "id": "unsd",
       "name": "ISIC Rev. 4",
       "publisher": "United Nations Statistics Division",
@@ -493,6 +508,24 @@
       "refreshCadence": "Quarterly",
       "staleAfterDays": 150,
       "methodologyUrl": "https://data.bis.org/topics/LBS"
+    },
+    {
+      "id": "bis-bank-links",
+      "sourceId": "bis",
+      "name": "Locational banking statistics by country pair",
+      "description": "Quarterly cross-border claims of banks in each reporting country on residents of each other country.",
+      "refreshCadence": "Quarterly",
+      "staleAfterDays": 150,
+      "methodologyUrl": "https://data.bis.org/topics/LBS"
+    },
+    {
+      "id": "ecb-ciss",
+      "sourceId": "ecb",
+      "name": "Composite indicator of systemic stress",
+      "description": "Daily index of stress in financial markets, from 0 (calm) to 1 (extreme); the last published day of each month is kept.",
+      "refreshCadence": "Daily",
+      "staleAfterDays": 10,
+      "methodologyUrl": "https://data.ecb.europa.eu/data/datasets/CISS"
     },
     {
       "id": "bis-credit-households",

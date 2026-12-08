@@ -30,6 +30,18 @@ export interface GlobalLinks {
   sources: LinkSource[];
 }
 
+/** Cross-border bank lending at the end of one quarter, from the countries whose banks report to the BIS. */
+export interface BankLinks {
+  period: string;
+  /** Banks abroad that are owed money by this country's residents, with each lender's share of the reported total. */
+  lenders: PartnerRow[];
+  /** What all reporting countries' banks together are owed by this country's residents. */
+  owedTotal: number | null;
+  /** Where this country's own banks have lent; empty when its banks do not report. */
+  borrowers: PartnerRow[];
+  lentTotal: number | null;
+}
+
 export interface CountryLinks {
   status: WorldStatus;
   country: { iso3: string; name: string } | null;
@@ -41,6 +53,7 @@ export interface CountryLinks {
   sellers: DependenceRow[];
   /** Economies ranked by the share of their imports bought from this country. */
   buyers: DependenceRow[];
+  banks: BankLinks | null;
   sources: LinkSource[];
 }
 
@@ -59,6 +72,13 @@ export function concentrationOf(partners: { iso3: string; value: number }[], tot
     topThree: shares.slice(0, 3).reduce((s, p) => s + p.share, 0),
     hhi: shares.reduce((s, p) => s + (p.share / 100) ** 2, 0)
   };
+}
+
+/** Rank counterparties by value and give each one's share of a total; without a total, of their own sum. */
+export function sharesOf(rows: { iso3: string; name: string; value: number }[], total: number | null, limit: number): PartnerRow[] {
+  const sum = rows.reduce((s, r) => s + r.value, 0);
+  const base = total && total >= sum * 0.999 ? total : sum;
+  return [...rows].sort((a, b) => b.value - a.value).slice(0, limit).map((r) => ({ ...r, share: base > 0 ? (r.value / base) * 100 : null }));
 }
 
 /** Each reporter's partner concentration for one flow, most concentrated first. */

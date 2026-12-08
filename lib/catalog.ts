@@ -33,7 +33,7 @@ export const API_ROUTES: { path: string; returns: string }[] = [
   { path: "/api/world/countries/<ISO3>?asOf=<date>", returns: "Everything on file for one economy: all indicators, current conditions, pressure checks, peer scorecard, forecasts compared, similar past years, trade and industry structure." },
   { path: "/api/world/compare?indicator=<id>&countries=USA,DEU", returns: "One indicator over time for up to five economies." },
   { path: "/api/world/summary", returns: "The global dashboard as data: headline numbers, breadth measures, regional medians and each economy against its own past." },
-  { path: "/api/links?country=<ISO3>", returns: "Goods trade links. Without a country: the largest flows and every reporter's partner concentration. With one: its partners and the economies that rely on it." },
+  { path: "/api/links?country=<ISO3>", returns: "Goods trade links. Without a country: the largest flows and every reporter's partner concentration. With one: its partners, the economies that rely on it, and bank lending to and from it." },
   { path: "/api/risk?format=csv", returns: "The pressure checks for every economy with enough figures on file. JSON, or CSV with format=csv." },
   { path: "/api/world/pulse", returns: "Recent policy-rate moves, commodity prices, unusual moves and revisions." },
   { path: "/api/scenarios?kind=fuel|market|input&pct=<n>", returns: "What-if arithmetic, labeled hypothetical, with the figures it is based on. The market scenario includes a second round." },

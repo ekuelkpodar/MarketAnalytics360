@@ -11,6 +11,7 @@ type Load<T> = { state: "loading" } | { state: "failed" } | { state: "done"; dat
 const COLOR: Record<TradeFlow, string> = { export: "#257de0", import: "#f47230" };
 
 const usd = (v: number) => (v >= 1e12 ? `$${(v / 1e12).toFixed(2)} trillion` : v >= 1e9 ? `$${(v / 1e9).toFixed(1)} billion` : `$${(v / 1e6).toFixed(0)} million`);
+const quarter = (period: string) => `${["March", "June", "September", "December"][Math.floor((Number(period.slice(5, 7)) - 1) / 3)]} ${period.slice(0, 4)}`;
 const pct = (v: number | null, digits = 0) => (v == null ? "not on file" : `${v.toFixed(digits)}%`);
 
 function useJson<T>(url: string | null): Load<T> | null {
@@ -35,7 +36,7 @@ function Sources({ list }: { list: LinkSource[] }) {
   return (
     <div className="mt-3 text-[11px] text-slate-500" data-testid="links-sources">
       Sources: {list.map((d, i) => <span key={d.name}>{i > 0 && "; "}<a className="underline" href={d.url} target="_blank" rel="noreferrer">{d.attribution}</a>, {d.name}{d.lastSuccess ? ` (refreshed ${d.lastSuccess.slice(0, 10)})` : ""}</span>)}.
-      Goods only, as declared by each reporting country; two countries&apos; figures for the same flow often differ.
+      Trade is goods only, as declared by each reporting country; two countries&apos; figures for the same flow often differ.
     </div>
   );
 }
@@ -263,6 +264,37 @@ export default function LinksView() {
               </div>
               <div className="mt-3 text-xs">
                 <Link href={{ pathname: "/scenarios" }} className="font-medium text-blue-700 underline underline-offset-2">Work out what a fall in {d.country.name}&apos;s imports would cost its suppliers</Link>
+              </div>
+            </section>
+          )}
+
+          {d?.country && d.banks && (
+            <section className="card p-4" data-testid="links-banks">
+              <div className="flex flex-wrap items-center gap-2">
+                <h2 className="section-title">Bank lending across the border, end of {quarter(d.banks.period)}</h2>
+                <InfoStateBadge state="observed" />
+              </div>
+              <p className="mt-1 max-w-3xl text-xs text-slate-600">
+                What banks in one country are owed by residents of another: loans, deposits and securities. Only about thirty countries&apos; banks report by partner, and some pairs are withheld as confidential,
+                so a lender missing from a list may still lend. Shares are calculated here.
+              </p>
+              <div className="mt-3 grid gap-5 lg:grid-cols-2">
+                <div data-testid="banks-lenders">
+                  <h3 className="text-sm font-semibold text-slate-800">Whose banks {d.country.name} owes</h3>
+                  <p className="mt-0.5 text-xs text-slate-600">
+                    {d.banks.owedTotal != null ? `Banks in all reporting countries are owed ${usd(d.banks.owedTotal)}. Shares are of that total.` : "No total is published; shares are of the lenders listed."}
+                  </p>
+                  {d.banks.lenders.length ? <div className="mt-2"><Partners title="Lender" rows={d.banks.lenders} total={null} onSelect={select} /></div> : <p className="mt-2 text-xs text-slate-500">No lender is published for this economy.</p>}
+                </div>
+                <div data-testid="banks-borrowers">
+                  <h3 className="text-sm font-semibold text-slate-800">Where {d.country.name}&apos;s banks have lent</h3>
+                  {d.banks.borrowers.length ? (
+                    <>
+                      <p className="mt-0.5 text-xs text-slate-600">{usd(d.banks.lentTotal!)} to the economies its banks report on. Shares are of that sum.</p>
+                      <div className="mt-2"><Partners title="Borrower" rows={d.banks.borrowers} total={null} onSelect={select} /></div>
+                    </>
+                  ) : <p className="mt-2 text-xs text-slate-500">{d.country.name}&apos;s banks do not report lending by partner to the BIS.</p>}
+                </div>
               </div>
             </section>
           )}

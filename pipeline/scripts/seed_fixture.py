@@ -124,6 +124,21 @@ def seed_input_output(conn) -> None:
         print("bea-io-use", len(cells))
 
 
+def seed_bank_claims(conn) -> None:
+    """A real extract of cross-border bank lending between the fixture economies, with the all-reporters total."""
+    body = (FIXTURES / "bank_claims.csv").read_bytes()
+    with db.ingestion_run(conn, "bis-bank-links", {"fixture": "bank_claims.csv"}) as (run_id, stats):
+        raw_id = store.save_raw(conn, "bis-bank-links", run_id, "fixture://bank_claims.csv", body, "text/csv")
+        rows = list(csv.DictReader(body.decode().splitlines()))
+        for r in rows:
+            conn.execute(
+                "insert into bank_claims (period_start, lender_iso3, borrower_iso3, value_usd, raw_record_id) values (%s,%s,%s,%s,%s)",
+                (r["period_start"], r["lender_iso3"], r["borrower_iso3"], r["value_usd"], raw_id),
+            )
+        stats["observations_new"] = len(rows)
+        print("bis-bank-links", len(rows))
+
+
 def main() -> None:
     with db.connect() as conn:
         db.migrate(conn)
@@ -139,6 +154,7 @@ def main() -> None:
         conn.commit()
         seed_global(conn)
         seed_trade(conn)
+        seed_bank_claims(conn)
         seed_input_output(conn)
         transport = httpx.MockTransport(lambda request: httpx.Response(200, content=FIXTURE.read_bytes()))
         with httpx.Client(transport=transport) as http:

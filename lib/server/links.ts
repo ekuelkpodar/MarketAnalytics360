@@ -1,4 +1,4 @@
-import { concentrationOf, concentrationRows, CountryLinks, DependenceRow, GlobalLinks, LinkSource, MatrixRow, PartnerRow, TradeFlow } from "../links";
+import { BankLinks, concentrationOf, concentrationRows, CountryLinks, DependenceRow, GlobalLinks, LinkSource, MatrixRow, PartnerRow, sharesOf, TradeFlow } from "../links";
 import { Queryable } from "./db";
 import { datasetInfo } from "./industrySeries";
 
@@ -66,12 +66,33 @@ export async function getGlobalLinks(db: Queryable): Promise<GlobalLinks> {
   };
 }
 
+/** Bank lending to and from one country in the newest quarter on file. Null when the table is empty or the country is in no pair. */
+async function bankLinks(db: Queryable, iso3: string, name: (code: string) => string): Promise<BankLinks | null> {
+  const { rows } = await db.query(
+    `select period_start::text as period, lender_iso3, borrower_iso3, value_usd from bank_claims
+     where period_start = (select max(period_start) from bank_claims) and (lender_iso3 = $1 or borrower_iso3 = $1)`,
+    [iso3]
+  );
+  if (!rows.length) return null;
+  const owed = rows.filter((r) => r.borrower_iso3 === iso3);
+  const lent = rows.filter((r) => r.lender_iso3 === iso3).map((r) => ({ iso3: r.borrower_iso3, name: name(r.borrower_iso3), value: Number(r.value_usd) }));
+  const total = owed.find((r) => r.lender_iso3 === "WLD");
+  const lentTotal = lent.reduce((s, r) => s + r.value, 0);
+  return {
+    period: rows[0].period,
+    lenders: sharesOf(owed.filter((r) => r.lender_iso3 !== "WLD").map((r) => ({ iso3: r.lender_iso3, name: name(r.lender_iso3), value: Number(r.value_usd) })), total ? Number(total.value_usd) : null, TOP_PARTNERS),
+    owedTotal: total ? Number(total.value_usd) : null,
+    borrowers: sharesOf(lent, null, TOP_PARTNERS),
+    lentTotal: lent.length ? lentTotal : null
+  };
+}
+
 export async function getCountryLinks(db: Queryable, iso3: string): Promise<CountryLinks> {
-  const [{ matrix, meta }, gdp, src] = await Promise.all([tradeMatrix(db), latestGdp(db), sources(db, ["wits-trade", "wb-wdi"])]);
+  const [{ matrix, meta }, gdp, src] = await Promise.all([tradeMatrix(db), latestGdp(db), sources(db, ["wits-trade", "wb-wdi", "bis-bank-links"])]);
   const country = meta.get(iso3);
   const name = (code: string) => meta.get(code)?.name ?? code;
   const empty = { total: null, partners: [], concentration: concentrationOf([], null) };
-  if (!country || country.aggregate) return { status: "no_data", country: null, year: null, exports: empty, imports: empty, sellers: [], buyers: [], sources: src };
+  if (!country || country.aggregate) return { status: "no_data", country: null, year: null, exports: empty, imports: empty, sellers: [], buyers: [], banks: null, sources: src };
 
   const own = matrix.filter((r) => r.reporter === iso3);
   const side = (flow: TradeFlow) => {
@@ -98,9 +119,10 @@ export async function getCountryLinks(db: Queryable, iso3: string): Promise<Coun
 
   const sellers = dependents("export");
   const buyers = dependents("import");
+  const banks = await bankLinks(db, iso3, name);
   return {
-    status: own.length || sellers.length || buyers.length ? "ok" : "no_data",
+    status: own.length || sellers.length || buyers.length || banks ? "ok" : "no_data",
     country: { iso3, name: country.name }, year: own[0]?.year ?? null,
-    exports: side("export"), imports: side("import"), sellers, buyers, sources: src
+    exports: side("export"), imports: side("import"), sellers, buyers, banks, sources: src
   };
 }

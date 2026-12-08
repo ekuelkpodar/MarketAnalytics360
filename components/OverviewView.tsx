@@ -227,6 +227,7 @@ export default function OverviewView() {
           </p>
         </div>
         <nav className="flex flex-wrap gap-2 text-sm print:hidden">
+          <Link href="/brief" className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-medium text-slate-700 hover:bg-slate-50">Written brief</Link>
           <Link href="/world" className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-medium text-slate-700 hover:bg-slate-50">World view</Link>
           <Link href="/links" className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-medium text-slate-700 hover:bg-slate-50">Connections</Link>
           <Link href="/risk" className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-medium text-slate-700 hover:bg-slate-50">Pressure points</Link>
@@ -243,7 +244,7 @@ export default function OverviewView() {
 
       {data?.status === "ok" && (
         <>
-          <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" data-testid="overview-headlines">
+          <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" data-testid="overview-headlines">
             {data.headlines.map((h) => {
               const diff = h.previous ? h.value - h.previous.value : null;
               const body = (

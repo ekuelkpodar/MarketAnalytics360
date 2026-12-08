@@ -298,6 +298,7 @@ test("global dashboard: headline numbers, breadth, regions and the cycle map, al
   await expect(headlines.locator('[data-info-state="forecast"]').first()).toBeVisible();
   await expect(headlines.locator('[data-info-state="derived"]').first()).toBeVisible();
   await expect(headlines).toContainText("Middle value across central banks");
+  await expect(headlines).toContainText("Market stress, United States");
 
   // Breadth: a share of reporting economies, with the count it is based on.
   const breadth = page.getByTestId("overview-breadth");
@@ -360,6 +361,11 @@ test("connections: trade flows on a map, who relies on whom, and partner concent
   await expect(page.getByTestId("flow-map").locator('path[data-arc="DEU-USA"]')).toBeAttached();
   await expect(page.getByTestId("links-dependence").locator('[data-info-state="derived"]')).toBeVisible();
   await expect(page.getByTestId("links-sellers").locator("tbody tr").first()).toBeVisible();
+  // Bank lending between countries, with its gaps stated.
+  const banks = page.getByTestId("links-banks");
+  await expect(banks.locator('[data-info-state="observed"]')).toBeVisible();
+  await expect(banks).toContainText("a lender missing from a list may still lend");
+  await expect(banks.getByTestId("banks-lenders").locator("tbody tr").first()).toBeVisible();
   await page.getByTestId("links-import").click();
   await expect(page.getByTestId("links-title")).toContainText("where its goods come from");
   await expect(page).toHaveURL(/country=DEU&flow=import/);
@@ -395,6 +401,29 @@ test("pressure points: every economy side by side, with the figures behind each 
   const csv = await request.get("/api/risk?format=csv");
   expect(csv.headers()["content-type"]).toContain("text/csv");
   expect((await csv.text()).split("\n")[0]).toContain("iso3,economy,region,income_group,lines_crossed");
+  expect(errors).toEqual([]);
+});
+
+test("written brief: sentences built from the figures by fixed rules", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.goto("/brief");
+  await expect(page.getByRole("heading", { name: "World economy brief" })).toBeVisible();
+  if (!HAS_DB) {
+    await expect(page.locator("[data-empty-state]")).toContainText("Data backend not connected");
+    await expect(page.getByTestId("brief-method")).toHaveCount(0);
+    expect(errors).toEqual([]);
+    return;
+  }
+  await expect(page.getByTestId("brief-method")).toContainText("No language model is involved");
+  await expect(page.getByTestId("brief-method").locator('[data-info-state="derived"]')).toBeVisible();
+  await expect(page.getByTestId("brief-headline")).toContainText(/The IMF projects world growth of \d+\.\d% in 20\d\d/);
+  await expect(page.getByTestId("brief-policy")).toContainText(/Of 12 central banks on file/);
+  await expect(page.getByTestId("brief-pressure")).toContainText("These are mechanical checks, not ratings.");
+  await expect(page.getByTestId("brief-sources")).toContainText("International Monetary Fund");
+  const download = page.waitForEvent("download");
+  await page.getByTestId("brief-download").click();
+  expect((await download).suggestedFilename()).toMatch(/^world-economy-brief-.*\.md$/);
   expect(errors).toEqual([]);
 });
 

@@ -1,7 +1,7 @@
 # MarketAnalytics360
 
 An industry and economy intelligence dashboard: 93 industry profiles, official U.S. statistics matched to each
-profile through NAICS, a one-page global dashboard, a world view of about 215 economies, what-if scenarios, and AI reports grounded in that data. Every figure on screen is labeled with what it is —
+profile through NAICS, a one-page global dashboard and written brief, a world view of about 215 economies, trade and bank-lending links between them, a country risk scan, what-if scenarios, and AI reports grounded in that data. Every figure on screen is labeled with what it is —
 observed, derived, estimated, forecast, hypothetical, sample or AI-generated — and where data is missing the app says so instead of
 filling the gap.
 
@@ -57,7 +57,37 @@ Medians and shares are labeled as calculated here; the world totals are the IMF'
 
 ![Central banks](docs/screenshots/overview-central-banks.png)
 
-**World view (`/world`).** Country-level data for about 215 economies from seven publishers, none needing a key:
+**Written brief (`/brief`).** The same picture in plain sentences: the big numbers, how widespread each
+development is, what central banks did, the regions, and the pressure checks. Every sentence is assembled by
+fixed rules from figures on file; no language model is involved, and a sentence is left out when its figure is
+missing. It prints, and downloads as text.
+
+![Written brief](docs/screenshots/brief.png)
+
+**Connections (`/links`).** How economies are tied together:
+
+- The 40 largest declared goods flows drawn on a map, and for any economy its largest buyers and suppliers.
+- Who relies on it: the economies that send the largest share of their exports to it, and those that buy the
+  largest share of their imports from it. These come from each country's own declaration, so they exist even
+  for an economy that does not report.
+- Whose partners are few: every reporting economy ranked by how concentrated its buyers or suppliers are.
+- Bank lending across the border: whose banks an economy owes, and where its own banks have lent (BIS). Only
+  about thirty countries' banks report by partner and some pairs are withheld, and the page says so.
+
+![The largest goods flows](docs/screenshots/links-world.png)
+
+![Who relies on China](docs/screenshots/links-dependence.png)
+
+![Bank lending to Türkiye](docs/screenshots/links-banks.png)
+
+**Pressure points (`/risk`).** The country panel's eight rule-of-thumb checks for every economy with enough
+figures on file, side by side, with the count a year earlier, filters by region and income group, and a CSV
+download. It is a way to find countries worth a closer look, not a rating. A figure more than three years old
+is shown but not judged.
+
+![Pressure points by country](docs/screenshots/risk.png)
+
+**World view (`/world`).** Country-level data for about 215 economies from eight publishers, none needing a key:
 
 - Annual: growth, prices, labor, external accounts, public finances, people, energy and emissions, innovation,
   tariffs and governance (World Bank); estimates and five-year projections (IMF).
@@ -65,7 +95,8 @@ Medians and shares are labeled as calculated here; the world totals are the IMF'
   leading indicators, policy rates, exchange rates, real house prices and private credit (BIS, OECD).
 - Markets and debt: ten-year yields, three-month rates, the gap between them and share prices (OECD); debt
   service, credit to households, companies and government, and foreign banks' cross-border claims (BIS);
-  reserves, external debt, remittances, services trade and tourism receipts (World Bank).
+  reserves, external debt, remittances, services trade and tourism receipts (World Bank); a financial market
+  stress index for the United States, the euro area, the United Kingdom, China and nine euro members (ECB).
 - A second set of projections for growth, inflation and unemployment (OECD Economic Outlook).
 - Goods trade by partner and product group for 169 reporting countries (World Bank WITS).
 - Employment by industry for most countries (ILOSTAT) and value added by industry for Europe (Eurostat).
@@ -147,6 +178,8 @@ assumption listed beside the result. None is a forecast.
 
 - If fuel prices change: the first-round effect on each economy's fuel trade balance, as a share of GDP.
 - If a market buys less: which economies depend most on selling goods to it, and what a fall would be worth.
+  A second table follows the loss one step further, as the economies that lost sales import less from everyone
+  else. That step rests on a cruder assumption and says so.
 - If an input gets dearer: which U.S. industries see costs rise most, directly and through their suppliers.
 
 ![Fuel price scenario](docs/screenshots/scenario-fuel.png)
@@ -224,9 +257,10 @@ Then start the web app with the same `DATABASE_URL` (add it to `.env.local`).
 | Job | Data | Key | Status |
 |---|---|---|---|
 | `m360 ingest qcew` | BLS employment, establishments and wages by NAICS | none | Run live; shown in the console |
-| `m360 ingest global` | Countries; World Bank indicators and commodity prices; IMF World Economic Outlook; BIS policy rates and exchange rates; the monthly, quarterly and outlook series from BIS and the OECD, including bond yields, share prices, debt, cross-border bank claims and OECD projections (`m360 ingest current` runs those alone) | none | Run live; shown in the world view |
+| `m360 ingest global` | Countries; World Bank indicators and commodity prices; IMF World Economic Outlook; BIS policy rates and exchange rates; the monthly, quarterly and outlook series from BIS and the OECD, including bond yields, share prices, debt, cross-border bank claims, OECD projections and the ECB stress index (`m360 ingest current` runs those alone) | none | Run live; shown in the world view |
 | `m360 ingest industry-intl` | ILOSTAT employment by industry; Eurostat value added and employment by industry | none | Run live; shown in the world view and the console |
-| `m360 ingest trade` | World Bank WITS goods trade by partner and product group | none | Run live; shown in the world view and the scenarios |
+| `m360 ingest trade` | World Bank WITS goods trade by partner and product group | none | Run live; shown in the world view, the connections page and the scenarios |
+| `m360 ingest bank-links` | BIS cross-border bank lending between pairs of countries | none | Run live; shown on the connections page |
 | `m360 ingest io` | BEA input-output use table, 2017 benchmark | none | Run live; shown in the console |
 | `m360 ingest cbp` | Census County Business Patterns | `CENSUS_API_KEY` | Tested with fixtures only; shown in the console once loaded |
 | `m360 ingest bea` | BEA value added by industry | `BEA_API_KEY` | Tested with fixtures only; shown in the console once loaded |
