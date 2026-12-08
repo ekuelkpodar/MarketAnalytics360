@@ -1,0 +1,760 @@
+dataset_id,key,name,measure,unit,frequency,geography,country_iso3,isic_code
+bis-fx,AU:AUD,Exchange rate per US dollar: Australia (AUD),usd_exchange_rate,AUD per USD,monthly,Australia,AUS,
+bis-fx,BR:BRL,Exchange rate per US dollar: Brazil (BRL),usd_exchange_rate,BRL per USD,monthly,Brazil,BRA,
+bis-fx,CN:CNY,Exchange rate per US dollar: China (CNY),usd_exchange_rate,CNY per USD,monthly,China,CHN,
+bis-fx,DE:EUR,Exchange rate per US dollar: Germany (EUR),usd_exchange_rate,EUR per USD,monthly,Germany,DEU,
+bis-fx,GB:GBP,Exchange rate per US dollar: United Kingdom (GBP),usd_exchange_rate,GBP per USD,monthly,United Kingdom,GBR,
+bis-fx,ID:IDR,Exchange rate per US dollar: Indonesia (IDR),usd_exchange_rate,IDR per USD,monthly,Indonesia,IDN,
+bis-fx,IN:INR,Exchange rate per US dollar: India (INR),usd_exchange_rate,INR per USD,monthly,India,IND,
+bis-fx,JP:JPY,Exchange rate per US dollar: Japan (JPY),usd_exchange_rate,JPY per USD,monthly,Japan,JPN,
+bis-fx,MX:MXN,Exchange rate per US dollar: Mexico (MXN),usd_exchange_rate,MXN per USD,monthly,Mexico,MEX,
+bis-fx,NG:NGN,Exchange rate per US dollar: Nigeria (NGN),usd_exchange_rate,NGN per USD,monthly,Nigeria,NGA,
+bis-fx,TR:TRY,Exchange rate per US dollar: Turkiye (TRY),usd_exchange_rate,TRY per USD,monthly,Turkiye,TUR,
+bis-fx,US:USD,Exchange rate per US dollar: United States (USD),usd_exchange_rate,USD per USD,monthly,United States,USA,
+bis-fx,XM:EUR,Exchange rate per US dollar: Euro area (EUR),usd_exchange_rate,EUR per USD,monthly,Euro area,EMU,
+bis-fx,ZA:ZAR,Exchange rate per US dollar: South Africa (ZAR),usd_exchange_rate,ZAR per USD,monthly,South Africa,ZAF,
+bis-policy-rates,AU,Central bank policy rate: Australia,policy_rate,% per year,monthly,Australia,AUS,
+bis-policy-rates,BR,Central bank policy rate: Brazil,policy_rate,% per year,monthly,Brazil,BRA,
+bis-policy-rates,CN,Central bank policy rate: China,policy_rate,% per year,monthly,China,CHN,
+bis-policy-rates,GB,Central bank policy rate: United Kingdom,policy_rate,% per year,monthly,United Kingdom,GBR,
+bis-policy-rates,ID,Central bank policy rate: Indonesia,policy_rate,% per year,monthly,Indonesia,IDN,
+bis-policy-rates,IN,Central bank policy rate: India,policy_rate,% per year,monthly,India,IND,
+bis-policy-rates,JP,Central bank policy rate: Japan,policy_rate,% per year,monthly,Japan,JPN,
+bis-policy-rates,MX,Central bank policy rate: Mexico,policy_rate,% per year,monthly,Mexico,MEX,
+bis-policy-rates,TR,Central bank policy rate: Turkiye,policy_rate,% per year,monthly,Turkiye,TUR,
+bis-policy-rates,US,Central bank policy rate: United States,policy_rate,% per year,monthly,United States,USA,
+bis-policy-rates,XM,Central bank policy rate: Euro area,policy_rate,% per year,monthly,Euro area,EMU,
+bis-policy-rates,ZA,Central bank policy rate: South Africa,policy_rate,% per year,monthly,South Africa,ZAF,
+imf-weo,BCA_NGDPD:AUS,"Current account balance, IMF estimate and projection: Australia",weo_current_account_gdp,% of GDP,annual,Australia,AUS,
+imf-weo,BCA_NGDPD:BRA,"Current account balance, IMF estimate and projection: Brazil",weo_current_account_gdp,% of GDP,annual,Brazil,BRA,
+imf-weo,BCA_NGDPD:CHN,"Current account balance, IMF estimate and projection: China",weo_current_account_gdp,% of GDP,annual,China,CHN,
+imf-weo,BCA_NGDPD:DEU,"Current account balance, IMF estimate and projection: Germany",weo_current_account_gdp,% of GDP,annual,Germany,DEU,
+imf-weo,BCA_NGDPD:GBR,"Current account balance, IMF estimate and projection: United Kingdom",weo_current_account_gdp,% of GDP,annual,United Kingdom,GBR,
+imf-weo,BCA_NGDPD:IDN,"Current account balance, IMF estimate and projection: Indonesia",weo_current_account_gdp,% of GDP,annual,Indonesia,IDN,
+imf-weo,BCA_NGDPD:IND,"Current account balance, IMF estimate and projection: India",weo_current_account_gdp,% of GDP,annual,India,IND,
+imf-weo,BCA_NGDPD:JPN,"Current account balance, IMF estimate and projection: Japan",weo_current_account_gdp,% of GDP,annual,Japan,JPN,
+imf-weo,BCA_NGDPD:MEX,"Current account balance, IMF estimate and projection: Mexico",weo_current_account_gdp,% of GDP,annual,Mexico,MEX,
+imf-weo,BCA_NGDPD:NGA,"Current account balance, IMF estimate and projection: Nigeria",weo_current_account_gdp,% of GDP,annual,Nigeria,NGA,
+imf-weo,BCA_NGDPD:TUR,"Current account balance, IMF estimate and projection: Turkiye",weo_current_account_gdp,% of GDP,annual,Turkiye,TUR,
+imf-weo,BCA_NGDPD:USA,"Current account balance, IMF estimate and projection: United States",weo_current_account_gdp,% of GDP,annual,United States,USA,
+imf-weo,BCA_NGDPD:WLD,"Current account balance, IMF estimate and projection: World",weo_current_account_gdp,% of GDP,annual,World,WLD,
+imf-weo,BCA_NGDPD:ZAF,"Current account balance, IMF estimate and projection: South Africa",weo_current_account_gdp,% of GDP,annual,South Africa,ZAF,
+imf-weo,GGXWDG_NGDP:AUS,"General government gross debt, IMF estimate and projection: Australia",weo_gov_debt_gdp,% of GDP,annual,Australia,AUS,
+imf-weo,GGXWDG_NGDP:BRA,"General government gross debt, IMF estimate and projection: Brazil",weo_gov_debt_gdp,% of GDP,annual,Brazil,BRA,
+imf-weo,GGXWDG_NGDP:CHN,"General government gross debt, IMF estimate and projection: China",weo_gov_debt_gdp,% of GDP,annual,China,CHN,
+imf-weo,GGXWDG_NGDP:DEU,"General government gross debt, IMF estimate and projection: Germany",weo_gov_debt_gdp,% of GDP,annual,Germany,DEU,
+imf-weo,GGXWDG_NGDP:GBR,"General government gross debt, IMF estimate and projection: United Kingdom",weo_gov_debt_gdp,% of GDP,annual,United Kingdom,GBR,
+imf-weo,GGXWDG_NGDP:IDN,"General government gross debt, IMF estimate and projection: Indonesia",weo_gov_debt_gdp,% of GDP,annual,Indonesia,IDN,
+imf-weo,GGXWDG_NGDP:IND,"General government gross debt, IMF estimate and projection: India",weo_gov_debt_gdp,% of GDP,annual,India,IND,
+imf-weo,GGXWDG_NGDP:JPN,"General government gross debt, IMF estimate and projection: Japan",weo_gov_debt_gdp,% of GDP,annual,Japan,JPN,
+imf-weo,GGXWDG_NGDP:MEX,"General government gross debt, IMF estimate and projection: Mexico",weo_gov_debt_gdp,% of GDP,annual,Mexico,MEX,
+imf-weo,GGXWDG_NGDP:NGA,"General government gross debt, IMF estimate and projection: Nigeria",weo_gov_debt_gdp,% of GDP,annual,Nigeria,NGA,
+imf-weo,GGXWDG_NGDP:TUR,"General government gross debt, IMF estimate and projection: Turkiye",weo_gov_debt_gdp,% of GDP,annual,Turkiye,TUR,
+imf-weo,GGXWDG_NGDP:USA,"General government gross debt, IMF estimate and projection: United States",weo_gov_debt_gdp,% of GDP,annual,United States,USA,
+imf-weo,GGXWDG_NGDP:WLD,"General government gross debt, IMF estimate and projection: World",weo_gov_debt_gdp,% of GDP,annual,World,WLD,
+imf-weo,GGXWDG_NGDP:ZAF,"General government gross debt, IMF estimate and projection: South Africa",weo_gov_debt_gdp,% of GDP,annual,South Africa,ZAF,
+imf-weo,LUR:AUS,"Unemployment rate, IMF estimate and projection: Australia",weo_unemployment,% of labor force,annual,Australia,AUS,
+imf-weo,LUR:BRA,"Unemployment rate, IMF estimate and projection: Brazil",weo_unemployment,% of labor force,annual,Brazil,BRA,
+imf-weo,LUR:CHN,"Unemployment rate, IMF estimate and projection: China",weo_unemployment,% of labor force,annual,China,CHN,
+imf-weo,LUR:DEU,"Unemployment rate, IMF estimate and projection: Germany",weo_unemployment,% of labor force,annual,Germany,DEU,
+imf-weo,LUR:GBR,"Unemployment rate, IMF estimate and projection: United Kingdom",weo_unemployment,% of labor force,annual,United Kingdom,GBR,
+imf-weo,LUR:IDN,"Unemployment rate, IMF estimate and projection: Indonesia",weo_unemployment,% of labor force,annual,Indonesia,IDN,
+imf-weo,LUR:IND,"Unemployment rate, IMF estimate and projection: India",weo_unemployment,% of labor force,annual,India,IND,
+imf-weo,LUR:JPN,"Unemployment rate, IMF estimate and projection: Japan",weo_unemployment,% of labor force,annual,Japan,JPN,
+imf-weo,LUR:MEX,"Unemployment rate, IMF estimate and projection: Mexico",weo_unemployment,% of labor force,annual,Mexico,MEX,
+imf-weo,LUR:NGA,"Unemployment rate, IMF estimate and projection: Nigeria",weo_unemployment,% of labor force,annual,Nigeria,NGA,
+imf-weo,LUR:TUR,"Unemployment rate, IMF estimate and projection: Turkiye",weo_unemployment,% of labor force,annual,Turkiye,TUR,
+imf-weo,LUR:USA,"Unemployment rate, IMF estimate and projection: United States",weo_unemployment,% of labor force,annual,United States,USA,
+imf-weo,LUR:ZAF,"Unemployment rate, IMF estimate and projection: South Africa",weo_unemployment,% of labor force,annual,South Africa,ZAF,
+imf-weo,NGDP_RPCH:AUS,"Real GDP growth, IMF estimate and projection: Australia",weo_gdp_growth,% per year,annual,Australia,AUS,
+imf-weo,NGDP_RPCH:BRA,"Real GDP growth, IMF estimate and projection: Brazil",weo_gdp_growth,% per year,annual,Brazil,BRA,
+imf-weo,NGDP_RPCH:CHN,"Real GDP growth, IMF estimate and projection: China",weo_gdp_growth,% per year,annual,China,CHN,
+imf-weo,NGDP_RPCH:DEU,"Real GDP growth, IMF estimate and projection: Germany",weo_gdp_growth,% per year,annual,Germany,DEU,
+imf-weo,NGDP_RPCH:GBR,"Real GDP growth, IMF estimate and projection: United Kingdom",weo_gdp_growth,% per year,annual,United Kingdom,GBR,
+imf-weo,NGDP_RPCH:IDN,"Real GDP growth, IMF estimate and projection: Indonesia",weo_gdp_growth,% per year,annual,Indonesia,IDN,
+imf-weo,NGDP_RPCH:IND,"Real GDP growth, IMF estimate and projection: India",weo_gdp_growth,% per year,annual,India,IND,
+imf-weo,NGDP_RPCH:JPN,"Real GDP growth, IMF estimate and projection: Japan",weo_gdp_growth,% per year,annual,Japan,JPN,
+imf-weo,NGDP_RPCH:MEX,"Real GDP growth, IMF estimate and projection: Mexico",weo_gdp_growth,% per year,annual,Mexico,MEX,
+imf-weo,NGDP_RPCH:NGA,"Real GDP growth, IMF estimate and projection: Nigeria",weo_gdp_growth,% per year,annual,Nigeria,NGA,
+imf-weo,NGDP_RPCH:TUR,"Real GDP growth, IMF estimate and projection: Turkiye",weo_gdp_growth,% per year,annual,Turkiye,TUR,
+imf-weo,NGDP_RPCH:USA,"Real GDP growth, IMF estimate and projection: United States",weo_gdp_growth,% per year,annual,United States,USA,
+imf-weo,NGDP_RPCH:WLD,"Real GDP growth, IMF estimate and projection: World",weo_gdp_growth,% per year,annual,World,WLD,
+imf-weo,NGDP_RPCH:ZAF,"Real GDP growth, IMF estimate and projection: South Africa",weo_gdp_growth,% per year,annual,South Africa,ZAF,
+imf-weo,PCPIPCH:AUS,"Inflation, IMF estimate and projection: Australia",weo_inflation,% per year,annual,Australia,AUS,
+imf-weo,PCPIPCH:BRA,"Inflation, IMF estimate and projection: Brazil",weo_inflation,% per year,annual,Brazil,BRA,
+imf-weo,PCPIPCH:CHN,"Inflation, IMF estimate and projection: China",weo_inflation,% per year,annual,China,CHN,
+imf-weo,PCPIPCH:DEU,"Inflation, IMF estimate and projection: Germany",weo_inflation,% per year,annual,Germany,DEU,
+imf-weo,PCPIPCH:GBR,"Inflation, IMF estimate and projection: United Kingdom",weo_inflation,% per year,annual,United Kingdom,GBR,
+imf-weo,PCPIPCH:IDN,"Inflation, IMF estimate and projection: Indonesia",weo_inflation,% per year,annual,Indonesia,IDN,
+imf-weo,PCPIPCH:IND,"Inflation, IMF estimate and projection: India",weo_inflation,% per year,annual,India,IND,
+imf-weo,PCPIPCH:JPN,"Inflation, IMF estimate and projection: Japan",weo_inflation,% per year,annual,Japan,JPN,
+imf-weo,PCPIPCH:MEX,"Inflation, IMF estimate and projection: Mexico",weo_inflation,% per year,annual,Mexico,MEX,
+imf-weo,PCPIPCH:NGA,"Inflation, IMF estimate and projection: Nigeria",weo_inflation,% per year,annual,Nigeria,NGA,
+imf-weo,PCPIPCH:TUR,"Inflation, IMF estimate and projection: Turkiye",weo_inflation,% per year,annual,Turkiye,TUR,
+imf-weo,PCPIPCH:USA,"Inflation, IMF estimate and projection: United States",weo_inflation,% per year,annual,United States,USA,
+imf-weo,PCPIPCH:WLD,"Inflation, IMF estimate and projection: World",weo_inflation,% per year,annual,World,WLD,
+imf-weo,PCPIPCH:ZAF,"Inflation, IMF estimate and projection: South Africa",weo_inflation,% per year,annual,South Africa,ZAF,
+wb-commodities,aluminum,"Aluminum, world price",commodity_price,USD per mt,monthly,World,WLD,
+wb-commodities,copper,"Copper, world price",commodity_price,USD per mt,monthly,World,WLD,
+wb-commodities,crude_oil_brent,"Crude oil, Brent, world price",commodity_price,USD per bbl,monthly,World,WLD,
+wb-commodities,gold,"Gold, world price",commodity_price,USD per troy oz,monthly,World,WLD,
+wb-commodities,natural_gas_europe,"Natural gas, Europe, world price",commodity_price,USD per mmbtu,monthly,World,WLD,
+wb-commodities,wheat_us_hrw,"Wheat, US HRW, world price",commodity_price,USD per mt,monthly,World,WLD,
+wb-wdi,BN.CAB.XOKA.GD.ZS:AUS,Current account balance: Australia,current_account_gdp,% of GDP,annual,Australia,AUS,
+wb-wdi,BN.CAB.XOKA.GD.ZS:BRA,Current account balance: Brazil,current_account_gdp,% of GDP,annual,Brazil,BRA,
+wb-wdi,BN.CAB.XOKA.GD.ZS:CHN,Current account balance: China,current_account_gdp,% of GDP,annual,China,CHN,
+wb-wdi,BN.CAB.XOKA.GD.ZS:DEU,Current account balance: Germany,current_account_gdp,% of GDP,annual,Germany,DEU,
+wb-wdi,BN.CAB.XOKA.GD.ZS:GBR,Current account balance: United Kingdom,current_account_gdp,% of GDP,annual,United Kingdom,GBR,
+wb-wdi,BN.CAB.XOKA.GD.ZS:IDN,Current account balance: Indonesia,current_account_gdp,% of GDP,annual,Indonesia,IDN,
+wb-wdi,BN.CAB.XOKA.GD.ZS:IND,Current account balance: India,current_account_gdp,% of GDP,annual,India,IND,
+wb-wdi,BN.CAB.XOKA.GD.ZS:JPN,Current account balance: Japan,current_account_gdp,% of GDP,annual,Japan,JPN,
+wb-wdi,BN.CAB.XOKA.GD.ZS:MEX,Current account balance: Mexico,current_account_gdp,% of GDP,annual,Mexico,MEX,
+wb-wdi,BN.CAB.XOKA.GD.ZS:NGA,Current account balance: Nigeria,current_account_gdp,% of GDP,annual,Nigeria,NGA,
+wb-wdi,BN.CAB.XOKA.GD.ZS:TUR,Current account balance: Turkiye,current_account_gdp,% of GDP,annual,Turkiye,TUR,
+wb-wdi,BN.CAB.XOKA.GD.ZS:USA,Current account balance: United States,current_account_gdp,% of GDP,annual,United States,USA,
+wb-wdi,BN.CAB.XOKA.GD.ZS:ZAF,Current account balance: South Africa,current_account_gdp,% of GDP,annual,South Africa,ZAF,
+wb-wdi,BX.KLT.DINV.WD.GD.ZS:AUS,"Foreign direct investment, net inflows: Australia",fdi_gdp,% of GDP,annual,Australia,AUS,
+wb-wdi,BX.KLT.DINV.WD.GD.ZS:BRA,"Foreign direct investment, net inflows: Brazil",fdi_gdp,% of GDP,annual,Brazil,BRA,
+wb-wdi,BX.KLT.DINV.WD.GD.ZS:CHN,"Foreign direct investment, net inflows: China",fdi_gdp,% of GDP,annual,China,CHN,
+wb-wdi,BX.KLT.DINV.WD.GD.ZS:DEU,"Foreign direct investment, net inflows: Germany",fdi_gdp,% of GDP,annual,Germany,DEU,
+wb-wdi,BX.KLT.DINV.WD.GD.ZS:EMU,"Foreign direct investment, net inflows: Euro area",fdi_gdp,% of GDP,annual,Euro area,EMU,
+wb-wdi,BX.KLT.DINV.WD.GD.ZS:GBR,"Foreign direct investment, net inflows: United Kingdom",fdi_gdp,% of GDP,annual,United Kingdom,GBR,
+wb-wdi,BX.KLT.DINV.WD.GD.ZS:IDN,"Foreign direct investment, net inflows: Indonesia",fdi_gdp,% of GDP,annual,Indonesia,IDN,
+wb-wdi,BX.KLT.DINV.WD.GD.ZS:IND,"Foreign direct investment, net inflows: India",fdi_gdp,% of GDP,annual,India,IND,
+wb-wdi,BX.KLT.DINV.WD.GD.ZS:JPN,"Foreign direct investment, net inflows: Japan",fdi_gdp,% of GDP,annual,Japan,JPN,
+wb-wdi,BX.KLT.DINV.WD.GD.ZS:LMY,"Foreign direct investment, net inflows: Low & middle income",fdi_gdp,% of GDP,annual,Low & middle income,LMY,
+wb-wdi,BX.KLT.DINV.WD.GD.ZS:MEX,"Foreign direct investment, net inflows: Mexico",fdi_gdp,% of GDP,annual,Mexico,MEX,
+wb-wdi,BX.KLT.DINV.WD.GD.ZS:NGA,"Foreign direct investment, net inflows: Nigeria",fdi_gdp,% of GDP,annual,Nigeria,NGA,
+wb-wdi,BX.KLT.DINV.WD.GD.ZS:TUR,"Foreign direct investment, net inflows: Turkiye",fdi_gdp,% of GDP,annual,Turkiye,TUR,
+wb-wdi,BX.KLT.DINV.WD.GD.ZS:USA,"Foreign direct investment, net inflows: United States",fdi_gdp,% of GDP,annual,United States,USA,
+wb-wdi,BX.KLT.DINV.WD.GD.ZS:WLD,"Foreign direct investment, net inflows: World",fdi_gdp,% of GDP,annual,World,WLD,
+wb-wdi,BX.KLT.DINV.WD.GD.ZS:ZAF,"Foreign direct investment, net inflows: South Africa",fdi_gdp,% of GDP,annual,South Africa,ZAF,
+wb-wdi,FP.CPI.TOTL.ZG:AUS,Consumer price inflation: Australia,inflation,% per year,annual,Australia,AUS,
+wb-wdi,FP.CPI.TOTL.ZG:BRA,Consumer price inflation: Brazil,inflation,% per year,annual,Brazil,BRA,
+wb-wdi,FP.CPI.TOTL.ZG:CHN,Consumer price inflation: China,inflation,% per year,annual,China,CHN,
+wb-wdi,FP.CPI.TOTL.ZG:DEU,Consumer price inflation: Germany,inflation,% per year,annual,Germany,DEU,
+wb-wdi,FP.CPI.TOTL.ZG:EMU,Consumer price inflation: Euro area,inflation,% per year,annual,Euro area,EMU,
+wb-wdi,FP.CPI.TOTL.ZG:GBR,Consumer price inflation: United Kingdom,inflation,% per year,annual,United Kingdom,GBR,
+wb-wdi,FP.CPI.TOTL.ZG:IDN,Consumer price inflation: Indonesia,inflation,% per year,annual,Indonesia,IDN,
+wb-wdi,FP.CPI.TOTL.ZG:IND,Consumer price inflation: India,inflation,% per year,annual,India,IND,
+wb-wdi,FP.CPI.TOTL.ZG:JPN,Consumer price inflation: Japan,inflation,% per year,annual,Japan,JPN,
+wb-wdi,FP.CPI.TOTL.ZG:LMY,Consumer price inflation: Low & middle income,inflation,% per year,annual,Low & middle income,LMY,
+wb-wdi,FP.CPI.TOTL.ZG:MEX,Consumer price inflation: Mexico,inflation,% per year,annual,Mexico,MEX,
+wb-wdi,FP.CPI.TOTL.ZG:NGA,Consumer price inflation: Nigeria,inflation,% per year,annual,Nigeria,NGA,
+wb-wdi,FP.CPI.TOTL.ZG:TUR,Consumer price inflation: Turkiye,inflation,% per year,annual,Turkiye,TUR,
+wb-wdi,FP.CPI.TOTL.ZG:USA,Consumer price inflation: United States,inflation,% per year,annual,United States,USA,
+wb-wdi,FP.CPI.TOTL.ZG:WLD,Consumer price inflation: World,inflation,% per year,annual,World,WLD,
+wb-wdi,FP.CPI.TOTL.ZG:ZAF,Consumer price inflation: South Africa,inflation,% per year,annual,South Africa,ZAF,
+wb-wdi,NE.EXP.GNFS.ZS:AUS,Exports of goods and services: Australia,exports_gdp,% of GDP,annual,Australia,AUS,
+wb-wdi,NE.EXP.GNFS.ZS:BRA,Exports of goods and services: Brazil,exports_gdp,% of GDP,annual,Brazil,BRA,
+wb-wdi,NE.EXP.GNFS.ZS:CHN,Exports of goods and services: China,exports_gdp,% of GDP,annual,China,CHN,
+wb-wdi,NE.EXP.GNFS.ZS:DEU,Exports of goods and services: Germany,exports_gdp,% of GDP,annual,Germany,DEU,
+wb-wdi,NE.EXP.GNFS.ZS:EMU,Exports of goods and services: Euro area,exports_gdp,% of GDP,annual,Euro area,EMU,
+wb-wdi,NE.EXP.GNFS.ZS:GBR,Exports of goods and services: United Kingdom,exports_gdp,% of GDP,annual,United Kingdom,GBR,
+wb-wdi,NE.EXP.GNFS.ZS:IDN,Exports of goods and services: Indonesia,exports_gdp,% of GDP,annual,Indonesia,IDN,
+wb-wdi,NE.EXP.GNFS.ZS:IND,Exports of goods and services: India,exports_gdp,% of GDP,annual,India,IND,
+wb-wdi,NE.EXP.GNFS.ZS:JPN,Exports of goods and services: Japan,exports_gdp,% of GDP,annual,Japan,JPN,
+wb-wdi,NE.EXP.GNFS.ZS:LMY,Exports of goods and services: Low & middle income,exports_gdp,% of GDP,annual,Low & middle income,LMY,
+wb-wdi,NE.EXP.GNFS.ZS:MEX,Exports of goods and services: Mexico,exports_gdp,% of GDP,annual,Mexico,MEX,
+wb-wdi,NE.EXP.GNFS.ZS:TUR,Exports of goods and services: Turkiye,exports_gdp,% of GDP,annual,Turkiye,TUR,
+wb-wdi,NE.EXP.GNFS.ZS:USA,Exports of goods and services: United States,exports_gdp,% of GDP,annual,United States,USA,
+wb-wdi,NE.EXP.GNFS.ZS:WLD,Exports of goods and services: World,exports_gdp,% of GDP,annual,World,WLD,
+wb-wdi,NE.EXP.GNFS.ZS:ZAF,Exports of goods and services: South Africa,exports_gdp,% of GDP,annual,South Africa,ZAF,
+wb-wdi,NE.GDI.TOTL.ZS:AUS,Investment (gross capital formation): Australia,investment_gdp,% of GDP,annual,Australia,AUS,
+wb-wdi,NE.GDI.TOTL.ZS:BRA,Investment (gross capital formation): Brazil,investment_gdp,% of GDP,annual,Brazil,BRA,
+wb-wdi,NE.GDI.TOTL.ZS:CHN,Investment (gross capital formation): China,investment_gdp,% of GDP,annual,China,CHN,
+wb-wdi,NE.GDI.TOTL.ZS:DEU,Investment (gross capital formation): Germany,investment_gdp,% of GDP,annual,Germany,DEU,
+wb-wdi,NE.GDI.TOTL.ZS:EMU,Investment (gross capital formation): Euro area,investment_gdp,% of GDP,annual,Euro area,EMU,
+wb-wdi,NE.GDI.TOTL.ZS:GBR,Investment (gross capital formation): United Kingdom,investment_gdp,% of GDP,annual,United Kingdom,GBR,
+wb-wdi,NE.GDI.TOTL.ZS:IDN,Investment (gross capital formation): Indonesia,investment_gdp,% of GDP,annual,Indonesia,IDN,
+wb-wdi,NE.GDI.TOTL.ZS:IND,Investment (gross capital formation): India,investment_gdp,% of GDP,annual,India,IND,
+wb-wdi,NE.GDI.TOTL.ZS:JPN,Investment (gross capital formation): Japan,investment_gdp,% of GDP,annual,Japan,JPN,
+wb-wdi,NE.GDI.TOTL.ZS:LMY,Investment (gross capital formation): Low & middle income,investment_gdp,% of GDP,annual,Low & middle income,LMY,
+wb-wdi,NE.GDI.TOTL.ZS:MEX,Investment (gross capital formation): Mexico,investment_gdp,% of GDP,annual,Mexico,MEX,
+wb-wdi,NE.GDI.TOTL.ZS:TUR,Investment (gross capital formation): Turkiye,investment_gdp,% of GDP,annual,Turkiye,TUR,
+wb-wdi,NE.GDI.TOTL.ZS:USA,Investment (gross capital formation): United States,investment_gdp,% of GDP,annual,United States,USA,
+wb-wdi,NE.GDI.TOTL.ZS:WLD,Investment (gross capital formation): World,investment_gdp,% of GDP,annual,World,WLD,
+wb-wdi,NE.GDI.TOTL.ZS:ZAF,Investment (gross capital formation): South Africa,investment_gdp,% of GDP,annual,South Africa,ZAF,
+wb-wdi,NE.IMP.GNFS.ZS:AUS,Imports of goods and services: Australia,imports_gdp,% of GDP,annual,Australia,AUS,
+wb-wdi,NE.IMP.GNFS.ZS:BRA,Imports of goods and services: Brazil,imports_gdp,% of GDP,annual,Brazil,BRA,
+wb-wdi,NE.IMP.GNFS.ZS:CHN,Imports of goods and services: China,imports_gdp,% of GDP,annual,China,CHN,
+wb-wdi,NE.IMP.GNFS.ZS:DEU,Imports of goods and services: Germany,imports_gdp,% of GDP,annual,Germany,DEU,
+wb-wdi,NE.IMP.GNFS.ZS:EMU,Imports of goods and services: Euro area,imports_gdp,% of GDP,annual,Euro area,EMU,
+wb-wdi,NE.IMP.GNFS.ZS:GBR,Imports of goods and services: United Kingdom,imports_gdp,% of GDP,annual,United Kingdom,GBR,
+wb-wdi,NE.IMP.GNFS.ZS:IDN,Imports of goods and services: Indonesia,imports_gdp,% of GDP,annual,Indonesia,IDN,
+wb-wdi,NE.IMP.GNFS.ZS:IND,Imports of goods and services: India,imports_gdp,% of GDP,annual,India,IND,
+wb-wdi,NE.IMP.GNFS.ZS:JPN,Imports of goods and services: Japan,imports_gdp,% of GDP,annual,Japan,JPN,
+wb-wdi,NE.IMP.GNFS.ZS:LMY,Imports of goods and services: Low & middle income,imports_gdp,% of GDP,annual,Low & middle income,LMY,
+wb-wdi,NE.IMP.GNFS.ZS:MEX,Imports of goods and services: Mexico,imports_gdp,% of GDP,annual,Mexico,MEX,
+wb-wdi,NE.IMP.GNFS.ZS:TUR,Imports of goods and services: Turkiye,imports_gdp,% of GDP,annual,Turkiye,TUR,
+wb-wdi,NE.IMP.GNFS.ZS:USA,Imports of goods and services: United States,imports_gdp,% of GDP,annual,United States,USA,
+wb-wdi,NE.IMP.GNFS.ZS:WLD,Imports of goods and services: World,imports_gdp,% of GDP,annual,World,WLD,
+wb-wdi,NE.IMP.GNFS.ZS:ZAF,Imports of goods and services: South Africa,imports_gdp,% of GDP,annual,South Africa,ZAF,
+wb-wdi,NE.TRD.GNFS.ZS:AUS,Trade (exports plus imports): Australia,trade_gdp,% of GDP,annual,Australia,AUS,
+wb-wdi,NE.TRD.GNFS.ZS:BRA,Trade (exports plus imports): Brazil,trade_gdp,% of GDP,annual,Brazil,BRA,
+wb-wdi,NE.TRD.GNFS.ZS:CHN,Trade (exports plus imports): China,trade_gdp,% of GDP,annual,China,CHN,
+wb-wdi,NE.TRD.GNFS.ZS:DEU,Trade (exports plus imports): Germany,trade_gdp,% of GDP,annual,Germany,DEU,
+wb-wdi,NE.TRD.GNFS.ZS:EMU,Trade (exports plus imports): Euro area,trade_gdp,% of GDP,annual,Euro area,EMU,
+wb-wdi,NE.TRD.GNFS.ZS:GBR,Trade (exports plus imports): United Kingdom,trade_gdp,% of GDP,annual,United Kingdom,GBR,
+wb-wdi,NE.TRD.GNFS.ZS:IDN,Trade (exports plus imports): Indonesia,trade_gdp,% of GDP,annual,Indonesia,IDN,
+wb-wdi,NE.TRD.GNFS.ZS:IND,Trade (exports plus imports): India,trade_gdp,% of GDP,annual,India,IND,
+wb-wdi,NE.TRD.GNFS.ZS:JPN,Trade (exports plus imports): Japan,trade_gdp,% of GDP,annual,Japan,JPN,
+wb-wdi,NE.TRD.GNFS.ZS:LMY,Trade (exports plus imports): Low & middle income,trade_gdp,% of GDP,annual,Low & middle income,LMY,
+wb-wdi,NE.TRD.GNFS.ZS:MEX,Trade (exports plus imports): Mexico,trade_gdp,% of GDP,annual,Mexico,MEX,
+wb-wdi,NE.TRD.GNFS.ZS:TUR,Trade (exports plus imports): Turkiye,trade_gdp,% of GDP,annual,Turkiye,TUR,
+wb-wdi,NE.TRD.GNFS.ZS:USA,Trade (exports plus imports): United States,trade_gdp,% of GDP,annual,United States,USA,
+wb-wdi,NE.TRD.GNFS.ZS:WLD,Trade (exports plus imports): World,trade_gdp,% of GDP,annual,World,WLD,
+wb-wdi,NE.TRD.GNFS.ZS:ZAF,Trade (exports plus imports): South Africa,trade_gdp,% of GDP,annual,South Africa,ZAF,
+wb-wdi,NV.AGR.TOTL.ZS:AUS,"Agriculture, forestry and fishing, value added: Australia",agriculture_va_gdp,% of GDP,annual,Australia,AUS,
+wb-wdi,NV.AGR.TOTL.ZS:BRA,"Agriculture, forestry and fishing, value added: Brazil",agriculture_va_gdp,% of GDP,annual,Brazil,BRA,
+wb-wdi,NV.AGR.TOTL.ZS:CHN,"Agriculture, forestry and fishing, value added: China",agriculture_va_gdp,% of GDP,annual,China,CHN,
+wb-wdi,NV.AGR.TOTL.ZS:DEU,"Agriculture, forestry and fishing, value added: Germany",agriculture_va_gdp,% of GDP,annual,Germany,DEU,
+wb-wdi,NV.AGR.TOTL.ZS:EMU,"Agriculture, forestry and fishing, value added: Euro area",agriculture_va_gdp,% of GDP,annual,Euro area,EMU,
+wb-wdi,NV.AGR.TOTL.ZS:GBR,"Agriculture, forestry and fishing, value added: United Kingdom",agriculture_va_gdp,% of GDP,annual,United Kingdom,GBR,
+wb-wdi,NV.AGR.TOTL.ZS:IDN,"Agriculture, forestry and fishing, value added: Indonesia",agriculture_va_gdp,% of GDP,annual,Indonesia,IDN,
+wb-wdi,NV.AGR.TOTL.ZS:IND,"Agriculture, forestry and fishing, value added: India",agriculture_va_gdp,% of GDP,annual,India,IND,
+wb-wdi,NV.AGR.TOTL.ZS:JPN,"Agriculture, forestry and fishing, value added: Japan",agriculture_va_gdp,% of GDP,annual,Japan,JPN,
+wb-wdi,NV.AGR.TOTL.ZS:LMY,"Agriculture, forestry and fishing, value added: Low & middle income",agriculture_va_gdp,% of GDP,annual,Low & middle income,LMY,
+wb-wdi,NV.AGR.TOTL.ZS:MEX,"Agriculture, forestry and fishing, value added: Mexico",agriculture_va_gdp,% of GDP,annual,Mexico,MEX,
+wb-wdi,NV.AGR.TOTL.ZS:NGA,"Agriculture, forestry and fishing, value added: Nigeria",agriculture_va_gdp,% of GDP,annual,Nigeria,NGA,
+wb-wdi,NV.AGR.TOTL.ZS:TUR,"Agriculture, forestry and fishing, value added: Turkiye",agriculture_va_gdp,% of GDP,annual,Turkiye,TUR,
+wb-wdi,NV.AGR.TOTL.ZS:USA,"Agriculture, forestry and fishing, value added: United States",agriculture_va_gdp,% of GDP,annual,United States,USA,
+wb-wdi,NV.AGR.TOTL.ZS:WLD,"Agriculture, forestry and fishing, value added: World",agriculture_va_gdp,% of GDP,annual,World,WLD,
+wb-wdi,NV.AGR.TOTL.ZS:ZAF,"Agriculture, forestry and fishing, value added: South Africa",agriculture_va_gdp,% of GDP,annual,South Africa,ZAF,
+wb-wdi,NV.IND.MANF.ZS:AUS,"Manufacturing, value added: Australia",manufacturing_va_gdp,% of GDP,annual,Australia,AUS,
+wb-wdi,NV.IND.MANF.ZS:BRA,"Manufacturing, value added: Brazil",manufacturing_va_gdp,% of GDP,annual,Brazil,BRA,
+wb-wdi,NV.IND.MANF.ZS:CHN,"Manufacturing, value added: China",manufacturing_va_gdp,% of GDP,annual,China,CHN,
+wb-wdi,NV.IND.MANF.ZS:DEU,"Manufacturing, value added: Germany",manufacturing_va_gdp,% of GDP,annual,Germany,DEU,
+wb-wdi,NV.IND.MANF.ZS:EMU,"Manufacturing, value added: Euro area",manufacturing_va_gdp,% of GDP,annual,Euro area,EMU,
+wb-wdi,NV.IND.MANF.ZS:GBR,"Manufacturing, value added: United Kingdom",manufacturing_va_gdp,% of GDP,annual,United Kingdom,GBR,
+wb-wdi,NV.IND.MANF.ZS:IDN,"Manufacturing, value added: Indonesia",manufacturing_va_gdp,% of GDP,annual,Indonesia,IDN,
+wb-wdi,NV.IND.MANF.ZS:IND,"Manufacturing, value added: India",manufacturing_va_gdp,% of GDP,annual,India,IND,
+wb-wdi,NV.IND.MANF.ZS:JPN,"Manufacturing, value added: Japan",manufacturing_va_gdp,% of GDP,annual,Japan,JPN,
+wb-wdi,NV.IND.MANF.ZS:LMY,"Manufacturing, value added: Low & middle income",manufacturing_va_gdp,% of GDP,annual,Low & middle income,LMY,
+wb-wdi,NV.IND.MANF.ZS:MEX,"Manufacturing, value added: Mexico",manufacturing_va_gdp,% of GDP,annual,Mexico,MEX,
+wb-wdi,NV.IND.MANF.ZS:NGA,"Manufacturing, value added: Nigeria",manufacturing_va_gdp,% of GDP,annual,Nigeria,NGA,
+wb-wdi,NV.IND.MANF.ZS:TUR,"Manufacturing, value added: Turkiye",manufacturing_va_gdp,% of GDP,annual,Turkiye,TUR,
+wb-wdi,NV.IND.MANF.ZS:USA,"Manufacturing, value added: United States",manufacturing_va_gdp,% of GDP,annual,United States,USA,
+wb-wdi,NV.IND.MANF.ZS:WLD,"Manufacturing, value added: World",manufacturing_va_gdp,% of GDP,annual,World,WLD,
+wb-wdi,NV.IND.MANF.ZS:ZAF,"Manufacturing, value added: South Africa",manufacturing_va_gdp,% of GDP,annual,South Africa,ZAF,
+wb-wdi,NV.IND.TOTL.ZS:AUS,"Industry including construction, value added: Australia",industry_va_gdp,% of GDP,annual,Australia,AUS,
+wb-wdi,NV.IND.TOTL.ZS:BRA,"Industry including construction, value added: Brazil",industry_va_gdp,% of GDP,annual,Brazil,BRA,
+wb-wdi,NV.IND.TOTL.ZS:CHN,"Industry including construction, value added: China",industry_va_gdp,% of GDP,annual,China,CHN,
+wb-wdi,NV.IND.TOTL.ZS:DEU,"Industry including construction, value added: Germany",industry_va_gdp,% of GDP,annual,Germany,DEU,
+wb-wdi,NV.IND.TOTL.ZS:EMU,"Industry including construction, value added: Euro area",industry_va_gdp,% of GDP,annual,Euro area,EMU,
+wb-wdi,NV.IND.TOTL.ZS:GBR,"Industry including construction, value added: United Kingdom",industry_va_gdp,% of GDP,annual,United Kingdom,GBR,
+wb-wdi,NV.IND.TOTL.ZS:IDN,"Industry including construction, value added: Indonesia",industry_va_gdp,% of GDP,annual,Indonesia,IDN,
+wb-wdi,NV.IND.TOTL.ZS:IND,"Industry including construction, value added: India",industry_va_gdp,% of GDP,annual,India,IND,
+wb-wdi,NV.IND.TOTL.ZS:JPN,"Industry including construction, value added: Japan",industry_va_gdp,% of GDP,annual,Japan,JPN,
+wb-wdi,NV.IND.TOTL.ZS:LMY,"Industry including construction, value added: Low & middle income",industry_va_gdp,% of GDP,annual,Low & middle income,LMY,
+wb-wdi,NV.IND.TOTL.ZS:MEX,"Industry including construction, value added: Mexico",industry_va_gdp,% of GDP,annual,Mexico,MEX,
+wb-wdi,NV.IND.TOTL.ZS:NGA,"Industry including construction, value added: Nigeria",industry_va_gdp,% of GDP,annual,Nigeria,NGA,
+wb-wdi,NV.IND.TOTL.ZS:TUR,"Industry including construction, value added: Turkiye",industry_va_gdp,% of GDP,annual,Turkiye,TUR,
+wb-wdi,NV.IND.TOTL.ZS:USA,"Industry including construction, value added: United States",industry_va_gdp,% of GDP,annual,United States,USA,
+wb-wdi,NV.IND.TOTL.ZS:WLD,"Industry including construction, value added: World",industry_va_gdp,% of GDP,annual,World,WLD,
+wb-wdi,NV.IND.TOTL.ZS:ZAF,"Industry including construction, value added: South Africa",industry_va_gdp,% of GDP,annual,South Africa,ZAF,
+wb-wdi,NV.SRV.TOTL.ZS:AUS,"Services, value added: Australia",services_va_gdp,% of GDP,annual,Australia,AUS,
+wb-wdi,NV.SRV.TOTL.ZS:BRA,"Services, value added: Brazil",services_va_gdp,% of GDP,annual,Brazil,BRA,
+wb-wdi,NV.SRV.TOTL.ZS:CHN,"Services, value added: China",services_va_gdp,% of GDP,annual,China,CHN,
+wb-wdi,NV.SRV.TOTL.ZS:DEU,"Services, value added: Germany",services_va_gdp,% of GDP,annual,Germany,DEU,
+wb-wdi,NV.SRV.TOTL.ZS:EMU,"Services, value added: Euro area",services_va_gdp,% of GDP,annual,Euro area,EMU,
+wb-wdi,NV.SRV.TOTL.ZS:GBR,"Services, value added: United Kingdom",services_va_gdp,% of GDP,annual,United Kingdom,GBR,
+wb-wdi,NV.SRV.TOTL.ZS:IDN,"Services, value added: Indonesia",services_va_gdp,% of GDP,annual,Indonesia,IDN,
+wb-wdi,NV.SRV.TOTL.ZS:IND,"Services, value added: India",services_va_gdp,% of GDP,annual,India,IND,
+wb-wdi,NV.SRV.TOTL.ZS:JPN,"Services, value added: Japan",services_va_gdp,% of GDP,annual,Japan,JPN,
+wb-wdi,NV.SRV.TOTL.ZS:LMY,"Services, value added: Low & middle income",services_va_gdp,% of GDP,annual,Low & middle income,LMY,
+wb-wdi,NV.SRV.TOTL.ZS:MEX,"Services, value added: Mexico",services_va_gdp,% of GDP,annual,Mexico,MEX,
+wb-wdi,NV.SRV.TOTL.ZS:NGA,"Services, value added: Nigeria",services_va_gdp,% of GDP,annual,Nigeria,NGA,
+wb-wdi,NV.SRV.TOTL.ZS:TUR,"Services, value added: Turkiye",services_va_gdp,% of GDP,annual,Turkiye,TUR,
+wb-wdi,NV.SRV.TOTL.ZS:USA,"Services, value added: United States",services_va_gdp,% of GDP,annual,United States,USA,
+wb-wdi,NV.SRV.TOTL.ZS:WLD,"Services, value added: World",services_va_gdp,% of GDP,annual,World,WLD,
+wb-wdi,NV.SRV.TOTL.ZS:ZAF,"Services, value added: South Africa",services_va_gdp,% of GDP,annual,South Africa,ZAF,
+wb-wdi,NY.GDP.MKTP.CD:AUS,"GDP, current US dollars: Australia",gdp_usd,current USD,annual,Australia,AUS,
+wb-wdi,NY.GDP.MKTP.CD:BRA,"GDP, current US dollars: Brazil",gdp_usd,current USD,annual,Brazil,BRA,
+wb-wdi,NY.GDP.MKTP.CD:CHN,"GDP, current US dollars: China",gdp_usd,current USD,annual,China,CHN,
+wb-wdi,NY.GDP.MKTP.CD:DEU,"GDP, current US dollars: Germany",gdp_usd,current USD,annual,Germany,DEU,
+wb-wdi,NY.GDP.MKTP.CD:EMU,"GDP, current US dollars: Euro area",gdp_usd,current USD,annual,Euro area,EMU,
+wb-wdi,NY.GDP.MKTP.CD:GBR,"GDP, current US dollars: United Kingdom",gdp_usd,current USD,annual,United Kingdom,GBR,
+wb-wdi,NY.GDP.MKTP.CD:IDN,"GDP, current US dollars: Indonesia",gdp_usd,current USD,annual,Indonesia,IDN,
+wb-wdi,NY.GDP.MKTP.CD:IND,"GDP, current US dollars: India",gdp_usd,current USD,annual,India,IND,
+wb-wdi,NY.GDP.MKTP.CD:JPN,"GDP, current US dollars: Japan",gdp_usd,current USD,annual,Japan,JPN,
+wb-wdi,NY.GDP.MKTP.CD:LMY,"GDP, current US dollars: Low & middle income",gdp_usd,current USD,annual,Low & middle income,LMY,
+wb-wdi,NY.GDP.MKTP.CD:MEX,"GDP, current US dollars: Mexico",gdp_usd,current USD,annual,Mexico,MEX,
+wb-wdi,NY.GDP.MKTP.CD:NGA,"GDP, current US dollars: Nigeria",gdp_usd,current USD,annual,Nigeria,NGA,
+wb-wdi,NY.GDP.MKTP.CD:TUR,"GDP, current US dollars: Turkiye",gdp_usd,current USD,annual,Turkiye,TUR,
+wb-wdi,NY.GDP.MKTP.CD:USA,"GDP, current US dollars: United States",gdp_usd,current USD,annual,United States,USA,
+wb-wdi,NY.GDP.MKTP.CD:WLD,"GDP, current US dollars: World",gdp_usd,current USD,annual,World,WLD,
+wb-wdi,NY.GDP.MKTP.CD:ZAF,"GDP, current US dollars: South Africa",gdp_usd,current USD,annual,South Africa,ZAF,
+wb-wdi,NY.GDP.MKTP.KD.ZG:AUS,Real GDP growth: Australia,gdp_growth,% per year,annual,Australia,AUS,
+wb-wdi,NY.GDP.MKTP.KD.ZG:BRA,Real GDP growth: Brazil,gdp_growth,% per year,annual,Brazil,BRA,
+wb-wdi,NY.GDP.MKTP.KD.ZG:CHN,Real GDP growth: China,gdp_growth,% per year,annual,China,CHN,
+wb-wdi,NY.GDP.MKTP.KD.ZG:DEU,Real GDP growth: Germany,gdp_growth,% per year,annual,Germany,DEU,
+wb-wdi,NY.GDP.MKTP.KD.ZG:EMU,Real GDP growth: Euro area,gdp_growth,% per year,annual,Euro area,EMU,
+wb-wdi,NY.GDP.MKTP.KD.ZG:GBR,Real GDP growth: United Kingdom,gdp_growth,% per year,annual,United Kingdom,GBR,
+wb-wdi,NY.GDP.MKTP.KD.ZG:IDN,Real GDP growth: Indonesia,gdp_growth,% per year,annual,Indonesia,IDN,
+wb-wdi,NY.GDP.MKTP.KD.ZG:IND,Real GDP growth: India,gdp_growth,% per year,annual,India,IND,
+wb-wdi,NY.GDP.MKTP.KD.ZG:JPN,Real GDP growth: Japan,gdp_growth,% per year,annual,Japan,JPN,
+wb-wdi,NY.GDP.MKTP.KD.ZG:LMY,Real GDP growth: Low & middle income,gdp_growth,% per year,annual,Low & middle income,LMY,
+wb-wdi,NY.GDP.MKTP.KD.ZG:MEX,Real GDP growth: Mexico,gdp_growth,% per year,annual,Mexico,MEX,
+wb-wdi,NY.GDP.MKTP.KD.ZG:NGA,Real GDP growth: Nigeria,gdp_growth,% per year,annual,Nigeria,NGA,
+wb-wdi,NY.GDP.MKTP.KD.ZG:TUR,Real GDP growth: Turkiye,gdp_growth,% per year,annual,Turkiye,TUR,
+wb-wdi,NY.GDP.MKTP.KD.ZG:USA,Real GDP growth: United States,gdp_growth,% per year,annual,United States,USA,
+wb-wdi,NY.GDP.MKTP.KD.ZG:WLD,Real GDP growth: World,gdp_growth,% per year,annual,World,WLD,
+wb-wdi,NY.GDP.MKTP.KD.ZG:ZAF,Real GDP growth: South Africa,gdp_growth,% per year,annual,South Africa,ZAF,
+wb-wdi,NY.GDP.PCAP.CD:AUS,"GDP per person, current US dollars: Australia",gdp_per_capita,current USD,annual,Australia,AUS,
+wb-wdi,NY.GDP.PCAP.CD:BRA,"GDP per person, current US dollars: Brazil",gdp_per_capita,current USD,annual,Brazil,BRA,
+wb-wdi,NY.GDP.PCAP.CD:CHN,"GDP per person, current US dollars: China",gdp_per_capita,current USD,annual,China,CHN,
+wb-wdi,NY.GDP.PCAP.CD:DEU,"GDP per person, current US dollars: Germany",gdp_per_capita,current USD,annual,Germany,DEU,
+wb-wdi,NY.GDP.PCAP.CD:EMU,"GDP per person, current US dollars: Euro area",gdp_per_capita,current USD,annual,Euro area,EMU,
+wb-wdi,NY.GDP.PCAP.CD:GBR,"GDP per person, current US dollars: United Kingdom",gdp_per_capita,current USD,annual,United Kingdom,GBR,
+wb-wdi,NY.GDP.PCAP.CD:IDN,"GDP per person, current US dollars: Indonesia",gdp_per_capita,current USD,annual,Indonesia,IDN,
+wb-wdi,NY.GDP.PCAP.CD:IND,"GDP per person, current US dollars: India",gdp_per_capita,current USD,annual,India,IND,
+wb-wdi,NY.GDP.PCAP.CD:JPN,"GDP per person, current US dollars: Japan",gdp_per_capita,current USD,annual,Japan,JPN,
+wb-wdi,NY.GDP.PCAP.CD:LMY,"GDP per person, current US dollars: Low & middle income",gdp_per_capita,current USD,annual,Low & middle income,LMY,
+wb-wdi,NY.GDP.PCAP.CD:MEX,"GDP per person, current US dollars: Mexico",gdp_per_capita,current USD,annual,Mexico,MEX,
+wb-wdi,NY.GDP.PCAP.CD:NGA,"GDP per person, current US dollars: Nigeria",gdp_per_capita,current USD,annual,Nigeria,NGA,
+wb-wdi,NY.GDP.PCAP.CD:TUR,"GDP per person, current US dollars: Turkiye",gdp_per_capita,current USD,annual,Turkiye,TUR,
+wb-wdi,NY.GDP.PCAP.CD:USA,"GDP per person, current US dollars: United States",gdp_per_capita,current USD,annual,United States,USA,
+wb-wdi,NY.GDP.PCAP.CD:WLD,"GDP per person, current US dollars: World",gdp_per_capita,current USD,annual,World,WLD,
+wb-wdi,NY.GDP.PCAP.CD:ZAF,"GDP per person, current US dollars: South Africa",gdp_per_capita,current USD,annual,South Africa,ZAF,
+wb-wdi,SL.UEM.TOTL.ZS:AUS,Unemployment rate: Australia,unemployment,% of labor force,annual,Australia,AUS,
+wb-wdi,SL.UEM.TOTL.ZS:BRA,Unemployment rate: Brazil,unemployment,% of labor force,annual,Brazil,BRA,
+wb-wdi,SL.UEM.TOTL.ZS:CHN,Unemployment rate: China,unemployment,% of labor force,annual,China,CHN,
+wb-wdi,SL.UEM.TOTL.ZS:DEU,Unemployment rate: Germany,unemployment,% of labor force,annual,Germany,DEU,
+wb-wdi,SL.UEM.TOTL.ZS:EMU,Unemployment rate: Euro area,unemployment,% of labor force,annual,Euro area,EMU,
+wb-wdi,SL.UEM.TOTL.ZS:GBR,Unemployment rate: United Kingdom,unemployment,% of labor force,annual,United Kingdom,GBR,
+wb-wdi,SL.UEM.TOTL.ZS:IDN,Unemployment rate: Indonesia,unemployment,% of labor force,annual,Indonesia,IDN,
+wb-wdi,SL.UEM.TOTL.ZS:IND,Unemployment rate: India,unemployment,% of labor force,annual,India,IND,
+wb-wdi,SL.UEM.TOTL.ZS:JPN,Unemployment rate: Japan,unemployment,% of labor force,annual,Japan,JPN,
+wb-wdi,SL.UEM.TOTL.ZS:LMY,Unemployment rate: Low & middle income,unemployment,% of labor force,annual,Low & middle income,LMY,
+wb-wdi,SL.UEM.TOTL.ZS:MEX,Unemployment rate: Mexico,unemployment,% of labor force,annual,Mexico,MEX,
+wb-wdi,SL.UEM.TOTL.ZS:NGA,Unemployment rate: Nigeria,unemployment,% of labor force,annual,Nigeria,NGA,
+wb-wdi,SL.UEM.TOTL.ZS:TUR,Unemployment rate: Turkiye,unemployment,% of labor force,annual,Turkiye,TUR,
+wb-wdi,SL.UEM.TOTL.ZS:USA,Unemployment rate: United States,unemployment,% of labor force,annual,United States,USA,
+wb-wdi,SL.UEM.TOTL.ZS:WLD,Unemployment rate: World,unemployment,% of labor force,annual,World,WLD,
+wb-wdi,SL.UEM.TOTL.ZS:ZAF,Unemployment rate: South Africa,unemployment,% of labor force,annual,South Africa,ZAF,
+wb-wdi,SP.POP.TOTL:AUS,Population: Australia,population,people,annual,Australia,AUS,
+wb-wdi,SP.POP.TOTL:BRA,Population: Brazil,population,people,annual,Brazil,BRA,
+wb-wdi,SP.POP.TOTL:CHN,Population: China,population,people,annual,China,CHN,
+wb-wdi,SP.POP.TOTL:DEU,Population: Germany,population,people,annual,Germany,DEU,
+wb-wdi,SP.POP.TOTL:EMU,Population: Euro area,population,people,annual,Euro area,EMU,
+wb-wdi,SP.POP.TOTL:GBR,Population: United Kingdom,population,people,annual,United Kingdom,GBR,
+wb-wdi,SP.POP.TOTL:IDN,Population: Indonesia,population,people,annual,Indonesia,IDN,
+wb-wdi,SP.POP.TOTL:IND,Population: India,population,people,annual,India,IND,
+wb-wdi,SP.POP.TOTL:JPN,Population: Japan,population,people,annual,Japan,JPN,
+wb-wdi,SP.POP.TOTL:LMY,Population: Low & middle income,population,people,annual,Low & middle income,LMY,
+wb-wdi,SP.POP.TOTL:MEX,Population: Mexico,population,people,annual,Mexico,MEX,
+wb-wdi,SP.POP.TOTL:NGA,Population: Nigeria,population,people,annual,Nigeria,NGA,
+wb-wdi,SP.POP.TOTL:TUR,Population: Turkiye,population,people,annual,Turkiye,TUR,
+wb-wdi,SP.POP.TOTL:USA,Population: United States,population,people,annual,United States,USA,
+wb-wdi,SP.POP.TOTL:WLD,Population: World,population,people,annual,World,WLD,
+wb-wdi,SP.POP.TOTL:ZAF,Population: South Africa,population,people,annual,South Africa,ZAF,
+bis-cpi,AUS,"Consumer prices, change on a year earlier: Australia",cpi_inflation,% per year,monthly,Australia,AUS,
+bis-cpi,BRA,"Consumer prices, change on a year earlier: Brazil",cpi_inflation,% per year,monthly,Brazil,BRA,
+bis-cpi,CHN,"Consumer prices, change on a year earlier: China",cpi_inflation,% per year,monthly,China,CHN,
+bis-cpi,DEU,"Consumer prices, change on a year earlier: Germany",cpi_inflation,% per year,monthly,Germany,DEU,
+bis-cpi,GBR,"Consumer prices, change on a year earlier: United Kingdom",cpi_inflation,% per year,monthly,United Kingdom,GBR,
+bis-cpi,IDN,"Consumer prices, change on a year earlier: Indonesia",cpi_inflation,% per year,monthly,Indonesia,IDN,
+bis-cpi,IND,"Consumer prices, change on a year earlier: India",cpi_inflation,% per year,monthly,India,IND,
+bis-cpi,JPN,"Consumer prices, change on a year earlier: Japan",cpi_inflation,% per year,monthly,Japan,JPN,
+bis-cpi,MEX,"Consumer prices, change on a year earlier: Mexico",cpi_inflation,% per year,monthly,Mexico,MEX,
+bis-cpi,TUR,"Consumer prices, change on a year earlier: Turkiye",cpi_inflation,% per year,monthly,Turkiye,TUR,
+bis-cpi,USA,"Consumer prices, change on a year earlier: United States",cpi_inflation,% per year,monthly,United States,USA,
+bis-cpi,ZAF,"Consumer prices, change on a year earlier: South Africa",cpi_inflation,% per year,monthly,South Africa,ZAF,
+eurostat-industry,DEU:A:industry_employment,"Employment, Agriculture, forestry and fishing: Germany",industry_employment,thousand persons,annual,Germany,DEU,A
+eurostat-industry,DEU:A:industry_value_added,"Gross value added, Agriculture, forestry and fishing: Germany",industry_value_added,"million EUR, current prices",annual,Germany,DEU,A
+eurostat-industry,DEU:C29:industry_employment,"Employment, Manufacture of motor vehicles, trailers and semi-trailers: Germany",industry_employment,thousand persons,annual,Germany,DEU,29
+eurostat-industry,DEU:C29:industry_value_added,"Gross value added, Manufacture of motor vehicles, trailers and semi-trailers: Germany",industry_value_added,"million EUR, current prices",annual,Germany,DEU,29
+eurostat-industry,DEU:C:industry_employment,"Employment, Manufacturing: Germany",industry_employment,thousand persons,annual,Germany,DEU,C
+eurostat-industry,DEU:C:industry_value_added,"Gross value added, Manufacturing: Germany",industry_value_added,"million EUR, current prices",annual,Germany,DEU,C
+eurostat-industry,DEU:F:industry_employment,"Employment, Construction: Germany",industry_employment,thousand persons,annual,Germany,DEU,F
+eurostat-industry,DEU:F:industry_value_added,"Gross value added, Construction: Germany",industry_value_added,"million EUR, current prices",annual,Germany,DEU,F
+eurostat-industry,DEU:G:industry_employment,"Employment, Wholesale and retail trade; repair of motor vehicles and motorcycles: Germany",industry_employment,thousand persons,annual,Germany,DEU,G
+eurostat-industry,DEU:G:industry_value_added,"Gross value added, Wholesale and retail trade; repair of motor vehicles and motorcycles: Germany",industry_value_added,"million EUR, current prices",annual,Germany,DEU,G
+eurostat-industry,DEU:K:industry_employment,"Employment, Financial and insurance activities: Germany",industry_employment,thousand persons,annual,Germany,DEU,K
+eurostat-industry,DEU:K:industry_value_added,"Gross value added, Financial and insurance activities: Germany",industry_value_added,"million EUR, current prices",annual,Germany,DEU,K
+eurostat-industry,DEU:TOTAL:industry_employment,"Employment, all industries: Germany",industry_employment_total,thousand persons,annual,Germany,DEU,
+eurostat-industry,DEU:TOTAL:industry_value_added,"Gross value added, all industries: Germany",industry_value_added_total,"million EUR, current prices",annual,Germany,DEU,
+ilo-employment-industry,AUS:A,"Employment, Agriculture, forestry and fishing: Australia",industry_employment,thousand persons,annual,Australia,AUS,A
+ilo-employment-industry,AUS:B,"Employment, Mining and quarrying: Australia",industry_employment,thousand persons,annual,Australia,AUS,B
+ilo-employment-industry,AUS:C,"Employment, Manufacturing: Australia",industry_employment,thousand persons,annual,Australia,AUS,C
+ilo-employment-industry,AUS:D,"Employment, Electricity, gas, steam and air conditioning supply: Australia",industry_employment,thousand persons,annual,Australia,AUS,D
+ilo-employment-industry,AUS:E,"Employment, Water supply; sewerage, waste management and remediation activities: Australia",industry_employment,thousand persons,annual,Australia,AUS,E
+ilo-employment-industry,AUS:F,"Employment, Construction: Australia",industry_employment,thousand persons,annual,Australia,AUS,F
+ilo-employment-industry,AUS:G,"Employment, Wholesale and retail trade; repair of motor vehicles and motorcycles: Australia",industry_employment,thousand persons,annual,Australia,AUS,G
+ilo-employment-industry,AUS:H,"Employment, Transportation and storage: Australia",industry_employment,thousand persons,annual,Australia,AUS,H
+ilo-employment-industry,AUS:I,"Employment, Accommodation and food service activities: Australia",industry_employment,thousand persons,annual,Australia,AUS,I
+ilo-employment-industry,AUS:J,"Employment, Information and communication: Australia",industry_employment,thousand persons,annual,Australia,AUS,J
+ilo-employment-industry,AUS:K,"Employment, Financial and insurance activities: Australia",industry_employment,thousand persons,annual,Australia,AUS,K
+ilo-employment-industry,AUS:L,"Employment, Real estate activities: Australia",industry_employment,thousand persons,annual,Australia,AUS,L
+ilo-employment-industry,AUS:M,"Employment, Professional, scientific and technical activities: Australia",industry_employment,thousand persons,annual,Australia,AUS,M
+ilo-employment-industry,AUS:N,"Employment, Administrative and support service activities: Australia",industry_employment,thousand persons,annual,Australia,AUS,N
+ilo-employment-industry,AUS:O,"Employment, Public administration and defence; compulsory social security: Australia",industry_employment,thousand persons,annual,Australia,AUS,O
+ilo-employment-industry,AUS:P,"Employment, Education: Australia",industry_employment,thousand persons,annual,Australia,AUS,P
+ilo-employment-industry,AUS:Q,"Employment, Human health and social work activities: Australia",industry_employment,thousand persons,annual,Australia,AUS,Q
+ilo-employment-industry,AUS:R,"Employment, Arts, entertainment and recreation: Australia",industry_employment,thousand persons,annual,Australia,AUS,R
+ilo-employment-industry,AUS:S,"Employment, Other service activities: Australia",industry_employment,thousand persons,annual,Australia,AUS,S
+ilo-employment-industry,AUS:TOTAL,"Employment, all industries: Australia",industry_employment_total,thousand persons,annual,Australia,AUS,
+ilo-employment-industry,BRA:A,"Employment, Agriculture, forestry and fishing: Brazil",industry_employment,thousand persons,annual,Brazil,BRA,A
+ilo-employment-industry,BRA:B,"Employment, Mining and quarrying: Brazil",industry_employment,thousand persons,annual,Brazil,BRA,B
+ilo-employment-industry,BRA:C,"Employment, Manufacturing: Brazil",industry_employment,thousand persons,annual,Brazil,BRA,C
+ilo-employment-industry,BRA:D,"Employment, Electricity, gas, steam and air conditioning supply: Brazil",industry_employment,thousand persons,annual,Brazil,BRA,D
+ilo-employment-industry,BRA:E,"Employment, Water supply; sewerage, waste management and remediation activities: Brazil",industry_employment,thousand persons,annual,Brazil,BRA,E
+ilo-employment-industry,BRA:F,"Employment, Construction: Brazil",industry_employment,thousand persons,annual,Brazil,BRA,F
+ilo-employment-industry,BRA:G,"Employment, Wholesale and retail trade; repair of motor vehicles and motorcycles: Brazil",industry_employment,thousand persons,annual,Brazil,BRA,G
+ilo-employment-industry,BRA:H,"Employment, Transportation and storage: Brazil",industry_employment,thousand persons,annual,Brazil,BRA,H
+ilo-employment-industry,BRA:I,"Employment, Accommodation and food service activities: Brazil",industry_employment,thousand persons,annual,Brazil,BRA,I
+ilo-employment-industry,BRA:J,"Employment, Information and communication: Brazil",industry_employment,thousand persons,annual,Brazil,BRA,J
+ilo-employment-industry,BRA:K,"Employment, Financial and insurance activities: Brazil",industry_employment,thousand persons,annual,Brazil,BRA,K
+ilo-employment-industry,BRA:L,"Employment, Real estate activities: Brazil",industry_employment,thousand persons,annual,Brazil,BRA,L
+ilo-employment-industry,BRA:M,"Employment, Professional, scientific and technical activities: Brazil",industry_employment,thousand persons,annual,Brazil,BRA,M
+ilo-employment-industry,BRA:N,"Employment, Administrative and support service activities: Brazil",industry_employment,thousand persons,annual,Brazil,BRA,N
+ilo-employment-industry,BRA:O,"Employment, Public administration and defence; compulsory social security: Brazil",industry_employment,thousand persons,annual,Brazil,BRA,O
+ilo-employment-industry,BRA:P,"Employment, Education: Brazil",industry_employment,thousand persons,annual,Brazil,BRA,P
+ilo-employment-industry,BRA:Q,"Employment, Human health and social work activities: Brazil",industry_employment,thousand persons,annual,Brazil,BRA,Q
+ilo-employment-industry,BRA:R,"Employment, Arts, entertainment and recreation: Brazil",industry_employment,thousand persons,annual,Brazil,BRA,R
+ilo-employment-industry,BRA:S,"Employment, Other service activities: Brazil",industry_employment,thousand persons,annual,Brazil,BRA,S
+ilo-employment-industry,BRA:T,"Employment, Activities of households as employers; undifferentiated goods- and services-producing activities of households for own use: Brazil",industry_employment,thousand persons,annual,Brazil,BRA,T
+ilo-employment-industry,BRA:TOTAL,"Employment, all industries: Brazil",industry_employment_total,thousand persons,annual,Brazil,BRA,
+ilo-employment-industry,BRA:U,"Employment, Activities of extraterritorial organizations and bodies: Brazil",industry_employment,thousand persons,annual,Brazil,BRA,U
+ilo-employment-industry,DEU:A,"Employment, Agriculture, forestry and fishing: Germany",industry_employment,thousand persons,annual,Germany,DEU,A
+ilo-employment-industry,DEU:B,"Employment, Mining and quarrying: Germany",industry_employment,thousand persons,annual,Germany,DEU,B
+ilo-employment-industry,DEU:C,"Employment, Manufacturing: Germany",industry_employment,thousand persons,annual,Germany,DEU,C
+ilo-employment-industry,DEU:D,"Employment, Electricity, gas, steam and air conditioning supply: Germany",industry_employment,thousand persons,annual,Germany,DEU,D
+ilo-employment-industry,DEU:E,"Employment, Water supply; sewerage, waste management and remediation activities: Germany",industry_employment,thousand persons,annual,Germany,DEU,E
+ilo-employment-industry,DEU:F,"Employment, Construction: Germany",industry_employment,thousand persons,annual,Germany,DEU,F
+ilo-employment-industry,DEU:G,"Employment, Wholesale and retail trade; repair of motor vehicles and motorcycles: Germany",industry_employment,thousand persons,annual,Germany,DEU,G
+ilo-employment-industry,DEU:H,"Employment, Transportation and storage: Germany",industry_employment,thousand persons,annual,Germany,DEU,H
+ilo-employment-industry,DEU:I,"Employment, Accommodation and food service activities: Germany",industry_employment,thousand persons,annual,Germany,DEU,I
+ilo-employment-industry,DEU:J,"Employment, Information and communication: Germany",industry_employment,thousand persons,annual,Germany,DEU,J
+ilo-employment-industry,DEU:K,"Employment, Financial and insurance activities: Germany",industry_employment,thousand persons,annual,Germany,DEU,K
+ilo-employment-industry,DEU:L,"Employment, Real estate activities: Germany",industry_employment,thousand persons,annual,Germany,DEU,L
+ilo-employment-industry,DEU:M,"Employment, Professional, scientific and technical activities: Germany",industry_employment,thousand persons,annual,Germany,DEU,M
+ilo-employment-industry,DEU:N,"Employment, Administrative and support service activities: Germany",industry_employment,thousand persons,annual,Germany,DEU,N
+ilo-employment-industry,DEU:O,"Employment, Public administration and defence; compulsory social security: Germany",industry_employment,thousand persons,annual,Germany,DEU,O
+ilo-employment-industry,DEU:P,"Employment, Education: Germany",industry_employment,thousand persons,annual,Germany,DEU,P
+ilo-employment-industry,DEU:Q,"Employment, Human health and social work activities: Germany",industry_employment,thousand persons,annual,Germany,DEU,Q
+ilo-employment-industry,DEU:R,"Employment, Arts, entertainment and recreation: Germany",industry_employment,thousand persons,annual,Germany,DEU,R
+ilo-employment-industry,DEU:S,"Employment, Other service activities: Germany",industry_employment,thousand persons,annual,Germany,DEU,S
+ilo-employment-industry,DEU:T,"Employment, Activities of households as employers; undifferentiated goods- and services-producing activities of households for own use: Germany",industry_employment,thousand persons,annual,Germany,DEU,T
+ilo-employment-industry,DEU:TOTAL,"Employment, all industries: Germany",industry_employment_total,thousand persons,annual,Germany,DEU,
+ilo-employment-industry,DEU:U,"Employment, Activities of extraterritorial organizations and bodies: Germany",industry_employment,thousand persons,annual,Germany,DEU,U
+ilo-employment-industry,GBR:A,"Employment, Agriculture, forestry and fishing: United Kingdom",industry_employment,thousand persons,annual,United Kingdom,GBR,A
+ilo-employment-industry,GBR:B,"Employment, Mining and quarrying: United Kingdom",industry_employment,thousand persons,annual,United Kingdom,GBR,B
+ilo-employment-industry,GBR:C,"Employment, Manufacturing: United Kingdom",industry_employment,thousand persons,annual,United Kingdom,GBR,C
+ilo-employment-industry,GBR:D,"Employment, Electricity, gas, steam and air conditioning supply: United Kingdom",industry_employment,thousand persons,annual,United Kingdom,GBR,D
+ilo-employment-industry,GBR:E,"Employment, Water supply; sewerage, waste management and remediation activities: United Kingdom",industry_employment,thousand persons,annual,United Kingdom,GBR,E
+ilo-employment-industry,GBR:F,"Employment, Construction: United Kingdom",industry_employment,thousand persons,annual,United Kingdom,GBR,F
+ilo-employment-industry,GBR:G,"Employment, Wholesale and retail trade; repair of motor vehicles and motorcycles: United Kingdom",industry_employment,thousand persons,annual,United Kingdom,GBR,G
+ilo-employment-industry,GBR:H,"Employment, Transportation and storage: United Kingdom",industry_employment,thousand persons,annual,United Kingdom,GBR,H
+ilo-employment-industry,GBR:I,"Employment, Accommodation and food service activities: United Kingdom",industry_employment,thousand persons,annual,United Kingdom,GBR,I
+ilo-employment-industry,GBR:J,"Employment, Information and communication: United Kingdom",industry_employment,thousand persons,annual,United Kingdom,GBR,J
+ilo-employment-industry,GBR:K,"Employment, Financial and insurance activities: United Kingdom",industry_employment,thousand persons,annual,United Kingdom,GBR,K
+ilo-employment-industry,GBR:L,"Employment, Real estate activities: United Kingdom",industry_employment,thousand persons,annual,United Kingdom,GBR,L
+ilo-employment-industry,GBR:M,"Employment, Professional, scientific and technical activities: United Kingdom",industry_employment,thousand persons,annual,United Kingdom,GBR,M
+ilo-employment-industry,GBR:N,"Employment, Administrative and support service activities: United Kingdom",industry_employment,thousand persons,annual,United Kingdom,GBR,N
+ilo-employment-industry,GBR:O,"Employment, Public administration and defence; compulsory social security: United Kingdom",industry_employment,thousand persons,annual,United Kingdom,GBR,O
+ilo-employment-industry,GBR:P,"Employment, Education: United Kingdom",industry_employment,thousand persons,annual,United Kingdom,GBR,P
+ilo-employment-industry,GBR:Q,"Employment, Human health and social work activities: United Kingdom",industry_employment,thousand persons,annual,United Kingdom,GBR,Q
+ilo-employment-industry,GBR:R,"Employment, Arts, entertainment and recreation: United Kingdom",industry_employment,thousand persons,annual,United Kingdom,GBR,R
+ilo-employment-industry,GBR:S,"Employment, Other service activities: United Kingdom",industry_employment,thousand persons,annual,United Kingdom,GBR,S
+ilo-employment-industry,GBR:T,"Employment, Activities of households as employers; undifferentiated goods- and services-producing activities of households for own use: United Kingdom",industry_employment,thousand persons,annual,United Kingdom,GBR,T
+ilo-employment-industry,GBR:TOTAL,"Employment, all industries: United Kingdom",industry_employment_total,thousand persons,annual,United Kingdom,GBR,
+ilo-employment-industry,GBR:U,"Employment, Activities of extraterritorial organizations and bodies: United Kingdom",industry_employment,thousand persons,annual,United Kingdom,GBR,U
+ilo-employment-industry,IDN:A,"Employment, Agriculture, forestry and fishing: Indonesia",industry_employment,thousand persons,annual,Indonesia,IDN,A
+ilo-employment-industry,IDN:B,"Employment, Mining and quarrying: Indonesia",industry_employment,thousand persons,annual,Indonesia,IDN,B
+ilo-employment-industry,IDN:C,"Employment, Manufacturing: Indonesia",industry_employment,thousand persons,annual,Indonesia,IDN,C
+ilo-employment-industry,IDN:D,"Employment, Electricity, gas, steam and air conditioning supply: Indonesia",industry_employment,thousand persons,annual,Indonesia,IDN,D
+ilo-employment-industry,IDN:E,"Employment, Water supply; sewerage, waste management and remediation activities: Indonesia",industry_employment,thousand persons,annual,Indonesia,IDN,E
+ilo-employment-industry,IDN:F,"Employment, Construction: Indonesia",industry_employment,thousand persons,annual,Indonesia,IDN,F
+ilo-employment-industry,IDN:G,"Employment, Wholesale and retail trade; repair of motor vehicles and motorcycles: Indonesia",industry_employment,thousand persons,annual,Indonesia,IDN,G
+ilo-employment-industry,IDN:H,"Employment, Transportation and storage: Indonesia",industry_employment,thousand persons,annual,Indonesia,IDN,H
+ilo-employment-industry,IDN:I,"Employment, Accommodation and food service activities: Indonesia",industry_employment,thousand persons,annual,Indonesia,IDN,I
+ilo-employment-industry,IDN:J,"Employment, Information and communication: Indonesia",industry_employment,thousand persons,annual,Indonesia,IDN,J
+ilo-employment-industry,IDN:K,"Employment, Financial and insurance activities: Indonesia",industry_employment,thousand persons,annual,Indonesia,IDN,K
+ilo-employment-industry,IDN:L,"Employment, Real estate activities: Indonesia",industry_employment,thousand persons,annual,Indonesia,IDN,L
+ilo-employment-industry,IDN:M,"Employment, Professional, scientific and technical activities: Indonesia",industry_employment,thousand persons,annual,Indonesia,IDN,M
+ilo-employment-industry,IDN:N,"Employment, Administrative and support service activities: Indonesia",industry_employment,thousand persons,annual,Indonesia,IDN,N
+ilo-employment-industry,IDN:O,"Employment, Public administration and defence; compulsory social security: Indonesia",industry_employment,thousand persons,annual,Indonesia,IDN,O
+ilo-employment-industry,IDN:P,"Employment, Education: Indonesia",industry_employment,thousand persons,annual,Indonesia,IDN,P
+ilo-employment-industry,IDN:Q,"Employment, Human health and social work activities: Indonesia",industry_employment,thousand persons,annual,Indonesia,IDN,Q
+ilo-employment-industry,IDN:R,"Employment, Arts, entertainment and recreation: Indonesia",industry_employment,thousand persons,annual,Indonesia,IDN,R
+ilo-employment-industry,IDN:S,"Employment, Other service activities: Indonesia",industry_employment,thousand persons,annual,Indonesia,IDN,S
+ilo-employment-industry,IDN:T,"Employment, Activities of households as employers; undifferentiated goods- and services-producing activities of households for own use: Indonesia",industry_employment,thousand persons,annual,Indonesia,IDN,T
+ilo-employment-industry,IDN:TOTAL,"Employment, all industries: Indonesia",industry_employment_total,thousand persons,annual,Indonesia,IDN,
+ilo-employment-industry,IDN:U,"Employment, Activities of extraterritorial organizations and bodies: Indonesia",industry_employment,thousand persons,annual,Indonesia,IDN,U
+ilo-employment-industry,IND:A,"Employment, Agriculture, forestry and fishing: India",industry_employment,thousand persons,annual,India,IND,A
+ilo-employment-industry,IND:B,"Employment, Mining and quarrying: India",industry_employment,thousand persons,annual,India,IND,B
+ilo-employment-industry,IND:C,"Employment, Manufacturing: India",industry_employment,thousand persons,annual,India,IND,C
+ilo-employment-industry,IND:D,"Employment, Electricity, gas, steam and air conditioning supply: India",industry_employment,thousand persons,annual,India,IND,D
+ilo-employment-industry,IND:E,"Employment, Water supply; sewerage, waste management and remediation activities: India",industry_employment,thousand persons,annual,India,IND,E
+ilo-employment-industry,IND:F,"Employment, Construction: India",industry_employment,thousand persons,annual,India,IND,F
+ilo-employment-industry,IND:G,"Employment, Wholesale and retail trade; repair of motor vehicles and motorcycles: India",industry_employment,thousand persons,annual,India,IND,G
+ilo-employment-industry,IND:H,"Employment, Transportation and storage: India",industry_employment,thousand persons,annual,India,IND,H
+ilo-employment-industry,IND:I,"Employment, Accommodation and food service activities: India",industry_employment,thousand persons,annual,India,IND,I
+ilo-employment-industry,IND:J,"Employment, Information and communication: India",industry_employment,thousand persons,annual,India,IND,J
+ilo-employment-industry,IND:K,"Employment, Financial and insurance activities: India",industry_employment,thousand persons,annual,India,IND,K
+ilo-employment-industry,IND:L,"Employment, Real estate activities: India",industry_employment,thousand persons,annual,India,IND,L
+ilo-employment-industry,IND:M,"Employment, Professional, scientific and technical activities: India",industry_employment,thousand persons,annual,India,IND,M
+ilo-employment-industry,IND:N,"Employment, Administrative and support service activities: India",industry_employment,thousand persons,annual,India,IND,N
+ilo-employment-industry,IND:O,"Employment, Public administration and defence; compulsory social security: India",industry_employment,thousand persons,annual,India,IND,O
+ilo-employment-industry,IND:P,"Employment, Education: India",industry_employment,thousand persons,annual,India,IND,P
+ilo-employment-industry,IND:Q,"Employment, Human health and social work activities: India",industry_employment,thousand persons,annual,India,IND,Q
+ilo-employment-industry,IND:R,"Employment, Arts, entertainment and recreation: India",industry_employment,thousand persons,annual,India,IND,R
+ilo-employment-industry,IND:S,"Employment, Other service activities: India",industry_employment,thousand persons,annual,India,IND,S
+ilo-employment-industry,IND:T,"Employment, Activities of households as employers; undifferentiated goods- and services-producing activities of households for own use: India",industry_employment,thousand persons,annual,India,IND,T
+ilo-employment-industry,IND:TOTAL,"Employment, all industries: India",industry_employment_total,thousand persons,annual,India,IND,
+ilo-employment-industry,MEX:A,"Employment, Agriculture, forestry and fishing: Mexico",industry_employment,thousand persons,annual,Mexico,MEX,A
+ilo-employment-industry,MEX:B,"Employment, Mining and quarrying: Mexico",industry_employment,thousand persons,annual,Mexico,MEX,B
+ilo-employment-industry,MEX:C,"Employment, Manufacturing: Mexico",industry_employment,thousand persons,annual,Mexico,MEX,C
+ilo-employment-industry,MEX:D,"Employment, Electricity, gas, steam and air conditioning supply: Mexico",industry_employment,thousand persons,annual,Mexico,MEX,D
+ilo-employment-industry,MEX:E,"Employment, Water supply; sewerage, waste management and remediation activities: Mexico",industry_employment,thousand persons,annual,Mexico,MEX,E
+ilo-employment-industry,MEX:F,"Employment, Construction: Mexico",industry_employment,thousand persons,annual,Mexico,MEX,F
+ilo-employment-industry,MEX:G,"Employment, Wholesale and retail trade; repair of motor vehicles and motorcycles: Mexico",industry_employment,thousand persons,annual,Mexico,MEX,G
+ilo-employment-industry,MEX:H,"Employment, Transportation and storage: Mexico",industry_employment,thousand persons,annual,Mexico,MEX,H
+ilo-employment-industry,MEX:I,"Employment, Accommodation and food service activities: Mexico",industry_employment,thousand persons,annual,Mexico,MEX,I
+ilo-employment-industry,MEX:J,"Employment, Information and communication: Mexico",industry_employment,thousand persons,annual,Mexico,MEX,J
+ilo-employment-industry,MEX:K,"Employment, Financial and insurance activities: Mexico",industry_employment,thousand persons,annual,Mexico,MEX,K
+ilo-employment-industry,MEX:L,"Employment, Real estate activities: Mexico",industry_employment,thousand persons,annual,Mexico,MEX,L
+ilo-employment-industry,MEX:M,"Employment, Professional, scientific and technical activities: Mexico",industry_employment,thousand persons,annual,Mexico,MEX,M
+ilo-employment-industry,MEX:N,"Employment, Administrative and support service activities: Mexico",industry_employment,thousand persons,annual,Mexico,MEX,N
+ilo-employment-industry,MEX:O,"Employment, Public administration and defence; compulsory social security: Mexico",industry_employment,thousand persons,annual,Mexico,MEX,O
+ilo-employment-industry,MEX:P,"Employment, Education: Mexico",industry_employment,thousand persons,annual,Mexico,MEX,P
+ilo-employment-industry,MEX:Q,"Employment, Human health and social work activities: Mexico",industry_employment,thousand persons,annual,Mexico,MEX,Q
+ilo-employment-industry,MEX:R,"Employment, Arts, entertainment and recreation: Mexico",industry_employment,thousand persons,annual,Mexico,MEX,R
+ilo-employment-industry,MEX:S,"Employment, Other service activities: Mexico",industry_employment,thousand persons,annual,Mexico,MEX,S
+ilo-employment-industry,MEX:T,"Employment, Activities of households as employers; undifferentiated goods- and services-producing activities of households for own use: Mexico",industry_employment,thousand persons,annual,Mexico,MEX,T
+ilo-employment-industry,MEX:TOTAL,"Employment, all industries: Mexico",industry_employment_total,thousand persons,annual,Mexico,MEX,
+ilo-employment-industry,MEX:U,"Employment, Activities of extraterritorial organizations and bodies: Mexico",industry_employment,thousand persons,annual,Mexico,MEX,U
+ilo-employment-industry,NGA:A,"Employment, Agriculture, forestry and fishing: Nigeria",industry_employment,thousand persons,annual,Nigeria,NGA,A
+ilo-employment-industry,NGA:B,"Employment, Mining and quarrying: Nigeria",industry_employment,thousand persons,annual,Nigeria,NGA,B
+ilo-employment-industry,NGA:C,"Employment, Manufacturing: Nigeria",industry_employment,thousand persons,annual,Nigeria,NGA,C
+ilo-employment-industry,NGA:D,"Employment, Electricity, gas, steam and air conditioning supply: Nigeria",industry_employment,thousand persons,annual,Nigeria,NGA,D
+ilo-employment-industry,NGA:E,"Employment, Water supply; sewerage, waste management and remediation activities: Nigeria",industry_employment,thousand persons,annual,Nigeria,NGA,E
+ilo-employment-industry,NGA:F,"Employment, Construction: Nigeria",industry_employment,thousand persons,annual,Nigeria,NGA,F
+ilo-employment-industry,NGA:G,"Employment, Wholesale and retail trade; repair of motor vehicles and motorcycles: Nigeria",industry_employment,thousand persons,annual,Nigeria,NGA,G
+ilo-employment-industry,NGA:H,"Employment, Transportation and storage: Nigeria",industry_employment,thousand persons,annual,Nigeria,NGA,H
+ilo-employment-industry,NGA:I,"Employment, Accommodation and food service activities: Nigeria",industry_employment,thousand persons,annual,Nigeria,NGA,I
+ilo-employment-industry,NGA:J,"Employment, Information and communication: Nigeria",industry_employment,thousand persons,annual,Nigeria,NGA,J
+ilo-employment-industry,NGA:K,"Employment, Financial and insurance activities: Nigeria",industry_employment,thousand persons,annual,Nigeria,NGA,K
+ilo-employment-industry,NGA:L,"Employment, Real estate activities: Nigeria",industry_employment,thousand persons,annual,Nigeria,NGA,L
+ilo-employment-industry,NGA:M,"Employment, Professional, scientific and technical activities: Nigeria",industry_employment,thousand persons,annual,Nigeria,NGA,M
+ilo-employment-industry,NGA:N,"Employment, Administrative and support service activities: Nigeria",industry_employment,thousand persons,annual,Nigeria,NGA,N
+ilo-employment-industry,NGA:O,"Employment, Public administration and defence; compulsory social security: Nigeria",industry_employment,thousand persons,annual,Nigeria,NGA,O
+ilo-employment-industry,NGA:P,"Employment, Education: Nigeria",industry_employment,thousand persons,annual,Nigeria,NGA,P
+ilo-employment-industry,NGA:Q,"Employment, Human health and social work activities: Nigeria",industry_employment,thousand persons,annual,Nigeria,NGA,Q
+ilo-employment-industry,NGA:R,"Employment, Arts, entertainment and recreation: Nigeria",industry_employment,thousand persons,annual,Nigeria,NGA,R
+ilo-employment-industry,NGA:S,"Employment, Other service activities: Nigeria",industry_employment,thousand persons,annual,Nigeria,NGA,S
+ilo-employment-industry,NGA:T,"Employment, Activities of households as employers; undifferentiated goods- and services-producing activities of households for own use: Nigeria",industry_employment,thousand persons,annual,Nigeria,NGA,T
+ilo-employment-industry,NGA:TOTAL,"Employment, all industries: Nigeria",industry_employment_total,thousand persons,annual,Nigeria,NGA,
+ilo-employment-industry,TUR:A,"Employment, Agriculture, forestry and fishing: Turkiye",industry_employment,thousand persons,annual,Turkiye,TUR,A
+ilo-employment-industry,TUR:B,"Employment, Mining and quarrying: Turkiye",industry_employment,thousand persons,annual,Turkiye,TUR,B
+ilo-employment-industry,TUR:C,"Employment, Manufacturing: Turkiye",industry_employment,thousand persons,annual,Turkiye,TUR,C
+ilo-employment-industry,TUR:D,"Employment, Electricity, gas, steam and air conditioning supply: Turkiye",industry_employment,thousand persons,annual,Turkiye,TUR,D
+ilo-employment-industry,TUR:E,"Employment, Water supply; sewerage, waste management and remediation activities: Turkiye",industry_employment,thousand persons,annual,Turkiye,TUR,E
+ilo-employment-industry,TUR:F,"Employment, Construction: Turkiye",industry_employment,thousand persons,annual,Turkiye,TUR,F
+ilo-employment-industry,TUR:G,"Employment, Wholesale and retail trade; repair of motor vehicles and motorcycles: Turkiye",industry_employment,thousand persons,annual,Turkiye,TUR,G
+ilo-employment-industry,TUR:H,"Employment, Transportation and storage: Turkiye",industry_employment,thousand persons,annual,Turkiye,TUR,H
+ilo-employment-industry,TUR:I,"Employment, Accommodation and food service activities: Turkiye",industry_employment,thousand persons,annual,Turkiye,TUR,I
+ilo-employment-industry,TUR:J,"Employment, Information and communication: Turkiye",industry_employment,thousand persons,annual,Turkiye,TUR,J
+ilo-employment-industry,TUR:K,"Employment, Financial and insurance activities: Turkiye",industry_employment,thousand persons,annual,Turkiye,TUR,K
+ilo-employment-industry,TUR:L,"Employment, Real estate activities: Turkiye",industry_employment,thousand persons,annual,Turkiye,TUR,L
+ilo-employment-industry,TUR:M,"Employment, Professional, scientific and technical activities: Turkiye",industry_employment,thousand persons,annual,Turkiye,TUR,M
+ilo-employment-industry,TUR:N,"Employment, Administrative and support service activities: Turkiye",industry_employment,thousand persons,annual,Turkiye,TUR,N
+ilo-employment-industry,TUR:O,"Employment, Public administration and defence; compulsory social security: Turkiye",industry_employment,thousand persons,annual,Turkiye,TUR,O
+ilo-employment-industry,TUR:P,"Employment, Education: Turkiye",industry_employment,thousand persons,annual,Turkiye,TUR,P
+ilo-employment-industry,TUR:Q,"Employment, Human health and social work activities: Turkiye",industry_employment,thousand persons,annual,Turkiye,TUR,Q
+ilo-employment-industry,TUR:R,"Employment, Arts, entertainment and recreation: Turkiye",industry_employment,thousand persons,annual,Turkiye,TUR,R
+ilo-employment-industry,TUR:S,"Employment, Other service activities: Turkiye",industry_employment,thousand persons,annual,Turkiye,TUR,S
+ilo-employment-industry,TUR:T,"Employment, Activities of households as employers; undifferentiated goods- and services-producing activities of households for own use: Turkiye",industry_employment,thousand persons,annual,Turkiye,TUR,T
+ilo-employment-industry,TUR:TOTAL,"Employment, all industries: Turkiye",industry_employment_total,thousand persons,annual,Turkiye,TUR,
+ilo-employment-industry,TUR:U,"Employment, Activities of extraterritorial organizations and bodies: Turkiye",industry_employment,thousand persons,annual,Turkiye,TUR,U
+ilo-employment-industry,USA:A,"Employment, Agriculture, forestry and fishing: United States",industry_employment,thousand persons,annual,United States,USA,A
+ilo-employment-industry,USA:B,"Employment, Mining and quarrying: United States",industry_employment,thousand persons,annual,United States,USA,B
+ilo-employment-industry,USA:C,"Employment, Manufacturing: United States",industry_employment,thousand persons,annual,United States,USA,C
+ilo-employment-industry,USA:D,"Employment, Electricity, gas, steam and air conditioning supply: United States",industry_employment,thousand persons,annual,United States,USA,D
+ilo-employment-industry,USA:E,"Employment, Water supply; sewerage, waste management and remediation activities: United States",industry_employment,thousand persons,annual,United States,USA,E
+ilo-employment-industry,USA:F,"Employment, Construction: United States",industry_employment,thousand persons,annual,United States,USA,F
+ilo-employment-industry,USA:G,"Employment, Wholesale and retail trade; repair of motor vehicles and motorcycles: United States",industry_employment,thousand persons,annual,United States,USA,G
+ilo-employment-industry,USA:H,"Employment, Transportation and storage: United States",industry_employment,thousand persons,annual,United States,USA,H
+ilo-employment-industry,USA:I,"Employment, Accommodation and food service activities: United States",industry_employment,thousand persons,annual,United States,USA,I
+ilo-employment-industry,USA:J,"Employment, Information and communication: United States",industry_employment,thousand persons,annual,United States,USA,J
+ilo-employment-industry,USA:K,"Employment, Financial and insurance activities: United States",industry_employment,thousand persons,annual,United States,USA,K
+ilo-employment-industry,USA:L,"Employment, Real estate activities: United States",industry_employment,thousand persons,annual,United States,USA,L
+ilo-employment-industry,USA:M,"Employment, Professional, scientific and technical activities: United States",industry_employment,thousand persons,annual,United States,USA,M
+ilo-employment-industry,USA:N,"Employment, Administrative and support service activities: United States",industry_employment,thousand persons,annual,United States,USA,N
+ilo-employment-industry,USA:O,"Employment, Public administration and defence; compulsory social security: United States",industry_employment,thousand persons,annual,United States,USA,O
+ilo-employment-industry,USA:P,"Employment, Education: United States",industry_employment,thousand persons,annual,United States,USA,P
+ilo-employment-industry,USA:Q,"Employment, Human health and social work activities: United States",industry_employment,thousand persons,annual,United States,USA,Q
+ilo-employment-industry,USA:R,"Employment, Arts, entertainment and recreation: United States",industry_employment,thousand persons,annual,United States,USA,R
+ilo-employment-industry,USA:S,"Employment, Other service activities: United States",industry_employment,thousand persons,annual,United States,USA,S
+ilo-employment-industry,USA:T,"Employment, Activities of households as employers; undifferentiated goods- and services-producing activities of households for own use: United States",industry_employment,thousand persons,annual,United States,USA,T
+ilo-employment-industry,USA:TOTAL,"Employment, all industries: United States",industry_employment_total,thousand persons,annual,United States,USA,
+ilo-employment-industry,USA:U,"Employment, Activities of extraterritorial organizations and bodies: United States",industry_employment,thousand persons,annual,United States,USA,U
+oecd-qna,AUS,"Real GDP, change on the previous quarter: Australia",gdp_growth_quarterly,% per quarter,quarterly,Australia,AUS,
+oecd-qna,BRA,"Real GDP, change on the previous quarter: Brazil",gdp_growth_quarterly,% per quarter,quarterly,Brazil,BRA,
+oecd-qna,CHN,"Real GDP, change on the previous quarter: China",gdp_growth_quarterly,% per quarter,quarterly,China,CHN,
+oecd-qna,DEU,"Real GDP, change on the previous quarter: Germany",gdp_growth_quarterly,% per quarter,quarterly,Germany,DEU,
+oecd-qna,GBR,"Real GDP, change on the previous quarter: United Kingdom",gdp_growth_quarterly,% per quarter,quarterly,United Kingdom,GBR,
+oecd-qna,IDN,"Real GDP, change on the previous quarter: Indonesia",gdp_growth_quarterly,% per quarter,quarterly,Indonesia,IDN,
+oecd-qna,IND,"Real GDP, change on the previous quarter: India",gdp_growth_quarterly,% per quarter,quarterly,India,IND,
+oecd-qna,JPN,"Real GDP, change on the previous quarter: Japan",gdp_growth_quarterly,% per quarter,quarterly,Japan,JPN,
+oecd-qna,MEX,"Real GDP, change on the previous quarter: Mexico",gdp_growth_quarterly,% per quarter,quarterly,Mexico,MEX,
+oecd-qna,TUR,"Real GDP, change on the previous quarter: Turkiye",gdp_growth_quarterly,% per quarter,quarterly,Turkiye,TUR,
+oecd-qna,USA,"Real GDP, change on the previous quarter: United States",gdp_growth_quarterly,% per quarter,quarterly,United States,USA,
+oecd-qna,ZAF,"Real GDP, change on the previous quarter: South Africa",gdp_growth_quarterly,% per quarter,quarterly,South Africa,ZAF,
+oecd-unemployment,AUS,"Unemployment rate, seasonally adjusted: Australia",unemployment_monthly,% of labor force,monthly,Australia,AUS,
+oecd-unemployment,DEU,"Unemployment rate, seasonally adjusted: Germany",unemployment_monthly,% of labor force,monthly,Germany,DEU,
+oecd-unemployment,GBR,"Unemployment rate, seasonally adjusted: United Kingdom",unemployment_monthly,% of labor force,monthly,United Kingdom,GBR,
+oecd-unemployment,JPN,"Unemployment rate, seasonally adjusted: Japan",unemployment_monthly,% of labor force,monthly,Japan,JPN,
+oecd-unemployment,MEX,"Unemployment rate, seasonally adjusted: Mexico",unemployment_monthly,% of labor force,monthly,Mexico,MEX,
+oecd-unemployment,TUR,"Unemployment rate, seasonally adjusted: Turkiye",unemployment_monthly,% of labor force,monthly,Turkiye,TUR,
+oecd-unemployment,USA,"Unemployment rate, seasonally adjusted: United States",unemployment_monthly,% of labor force,monthly,United States,USA,
+wb-wdi,NY.GDP.PCAP.PP.CD:AUS,GDP per person at purchasing power parity: Australia,gdp_per_capita_ppp,current international $,annual,Australia,AUS,
+wb-wdi,NY.GDP.PCAP.PP.CD:BRA,GDP per person at purchasing power parity: Brazil,gdp_per_capita_ppp,current international $,annual,Brazil,BRA,
+wb-wdi,NY.GDP.PCAP.PP.CD:CHN,GDP per person at purchasing power parity: China,gdp_per_capita_ppp,current international $,annual,China,CHN,
+wb-wdi,NY.GDP.PCAP.PP.CD:DEU,GDP per person at purchasing power parity: Germany,gdp_per_capita_ppp,current international $,annual,Germany,DEU,
+wb-wdi,NY.GDP.PCAP.PP.CD:GBR,GDP per person at purchasing power parity: United Kingdom,gdp_per_capita_ppp,current international $,annual,United Kingdom,GBR,
+wb-wdi,NY.GDP.PCAP.PP.CD:IDN,GDP per person at purchasing power parity: Indonesia,gdp_per_capita_ppp,current international $,annual,Indonesia,IDN,
+wb-wdi,NY.GDP.PCAP.PP.CD:IND,GDP per person at purchasing power parity: India,gdp_per_capita_ppp,current international $,annual,India,IND,
+wb-wdi,NY.GDP.PCAP.PP.CD:JPN,GDP per person at purchasing power parity: Japan,gdp_per_capita_ppp,current international $,annual,Japan,JPN,
+wb-wdi,NY.GDP.PCAP.PP.CD:MEX,GDP per person at purchasing power parity: Mexico,gdp_per_capita_ppp,current international $,annual,Mexico,MEX,
+wb-wdi,NY.GDP.PCAP.PP.CD:NGA,GDP per person at purchasing power parity: Nigeria,gdp_per_capita_ppp,current international $,annual,Nigeria,NGA,
+wb-wdi,NY.GDP.PCAP.PP.CD:TUR,GDP per person at purchasing power parity: Turkiye,gdp_per_capita_ppp,current international $,annual,Turkiye,TUR,
+wb-wdi,NY.GDP.PCAP.PP.CD:USA,GDP per person at purchasing power parity: United States,gdp_per_capita_ppp,current international $,annual,United States,USA,
+wb-wdi,NY.GDP.PCAP.PP.CD:ZAF,GDP per person at purchasing power parity: South Africa,gdp_per_capita_ppp,current international $,annual,South Africa,ZAF,
+oecd-bond-yields,AUS,Long-term government bond yield: Australia,bond_yield_10y,% per year,monthly,Australia,AUS,
+oecd-bond-yields,BRA,Long-term government bond yield: Brazil,bond_yield_10y,% per year,monthly,Brazil,BRA,
+oecd-bond-yields,CHN,Long-term government bond yield: China,bond_yield_10y,% per year,monthly,China,CHN,
+oecd-bond-yields,DEU,Long-term government bond yield: Germany,bond_yield_10y,% per year,monthly,Germany,DEU,
+oecd-bond-yields,GBR,Long-term government bond yield: United Kingdom,bond_yield_10y,% per year,monthly,United Kingdom,GBR,
+oecd-bond-yields,IDN,Long-term government bond yield: Indonesia,bond_yield_10y,% per year,monthly,Indonesia,IDN,
+oecd-bond-yields,IND,Long-term government bond yield: India,bond_yield_10y,% per year,monthly,India,IND,
+oecd-bond-yields,JPN,Long-term government bond yield: Japan,bond_yield_10y,% per year,monthly,Japan,JPN,
+oecd-bond-yields,MEX,Long-term government bond yield: Mexico,bond_yield_10y,% per year,monthly,Mexico,MEX,
+oecd-bond-yields,USA,Long-term government bond yield: United States,bond_yield_10y,% per year,monthly,United States,USA,
+oecd-bond-yields,ZAF,Long-term government bond yield: South Africa,bond_yield_10y,% per year,monthly,South Africa,ZAF,
+oecd-short-rates,AUS,Three-month interbank rate: Australia,short_rate_3m,% per year,monthly,Australia,AUS,
+oecd-short-rates,CHN,Three-month interbank rate: China,short_rate_3m,% per year,monthly,China,CHN,
+oecd-short-rates,DEU,Three-month interbank rate: Germany,short_rate_3m,% per year,monthly,Germany,DEU,
+oecd-short-rates,GBR,Three-month interbank rate: United Kingdom,short_rate_3m,% per year,monthly,United Kingdom,GBR,
+oecd-short-rates,IDN,Three-month interbank rate: Indonesia,short_rate_3m,% per year,monthly,Indonesia,IDN,
+oecd-short-rates,IND,Three-month interbank rate: India,short_rate_3m,% per year,monthly,India,IND,
+oecd-short-rates,JPN,Three-month interbank rate: Japan,short_rate_3m,% per year,monthly,Japan,JPN,
+oecd-short-rates,MEX,Three-month interbank rate: Mexico,short_rate_3m,% per year,monthly,Mexico,MEX,
+oecd-short-rates,USA,Three-month interbank rate: United States,short_rate_3m,% per year,monthly,United States,USA,
+oecd-short-rates,ZAF,Three-month interbank rate: South Africa,short_rate_3m,% per year,monthly,South Africa,ZAF,
+oecd-eo-growth,AUS,"Real GDP growth, OECD estimate and projection: Australia",oecd_gdp_growth,% per year,annual,Australia,AUS,
+oecd-eo-growth,BRA,"Real GDP growth, OECD estimate and projection: Brazil",oecd_gdp_growth,% per year,annual,Brazil,BRA,
+oecd-eo-growth,CHN,"Real GDP growth, OECD estimate and projection: China",oecd_gdp_growth,% per year,annual,China,CHN,
+oecd-eo-growth,DEU,"Real GDP growth, OECD estimate and projection: Germany",oecd_gdp_growth,% per year,annual,Germany,DEU,
+oecd-eo-growth,GBR,"Real GDP growth, OECD estimate and projection: United Kingdom",oecd_gdp_growth,% per year,annual,United Kingdom,GBR,
+oecd-eo-growth,IDN,"Real GDP growth, OECD estimate and projection: Indonesia",oecd_gdp_growth,% per year,annual,Indonesia,IDN,
+oecd-eo-growth,IND,"Real GDP growth, OECD estimate and projection: India",oecd_gdp_growth,% per year,annual,India,IND,
+oecd-eo-growth,JPN,"Real GDP growth, OECD estimate and projection: Japan",oecd_gdp_growth,% per year,annual,Japan,JPN,
+oecd-eo-growth,MEX,"Real GDP growth, OECD estimate and projection: Mexico",oecd_gdp_growth,% per year,annual,Mexico,MEX,
+oecd-eo-growth,TUR,"Real GDP growth, OECD estimate and projection: Turkiye",oecd_gdp_growth,% per year,annual,Turkiye,TUR,
+oecd-eo-growth,USA,"Real GDP growth, OECD estimate and projection: United States",oecd_gdp_growth,% per year,annual,United States,USA,
+oecd-eo-growth,ZAF,"Real GDP growth, OECD estimate and projection: South Africa",oecd_gdp_growth,% per year,annual,South Africa,ZAF,
+oecd-eo-inflation,AUS,"Consumer price inflation, OECD estimate and projection: Australia",oecd_inflation,% per year,annual,Australia,AUS,
+oecd-eo-inflation,BRA,"Consumer price inflation, OECD estimate and projection: Brazil",oecd_inflation,% per year,annual,Brazil,BRA,
+oecd-eo-inflation,CHN,"Consumer price inflation, OECD estimate and projection: China",oecd_inflation,% per year,annual,China,CHN,
+oecd-eo-inflation,IDN,"Consumer price inflation, OECD estimate and projection: Indonesia",oecd_inflation,% per year,annual,Indonesia,IDN,
+oecd-eo-inflation,IND,"Consumer price inflation, OECD estimate and projection: India",oecd_inflation,% per year,annual,India,IND,
+oecd-eo-inflation,JPN,"Consumer price inflation, OECD estimate and projection: Japan",oecd_inflation,% per year,annual,Japan,JPN,
+oecd-eo-inflation,MEX,"Consumer price inflation, OECD estimate and projection: Mexico",oecd_inflation,% per year,annual,Mexico,MEX,
+oecd-eo-inflation,TUR,"Consumer price inflation, OECD estimate and projection: Turkiye",oecd_inflation,% per year,annual,Turkiye,TUR,
+oecd-eo-inflation,USA,"Consumer price inflation, OECD estimate and projection: United States",oecd_inflation,% per year,annual,United States,USA,
+oecd-eo-inflation,ZAF,"Consumer price inflation, OECD estimate and projection: South Africa",oecd_inflation,% per year,annual,South Africa,ZAF,
+oecd-eo-unemployment,AUS,"Unemployment rate, OECD estimate and projection: Australia",oecd_unemployment,% of labor force,annual,Australia,AUS,
+oecd-eo-unemployment,BRA,"Unemployment rate, OECD estimate and projection: Brazil",oecd_unemployment,% of labor force,annual,Brazil,BRA,
+oecd-eo-unemployment,DEU,"Unemployment rate, OECD estimate and projection: Germany",oecd_unemployment,% of labor force,annual,Germany,DEU,
+oecd-eo-unemployment,GBR,"Unemployment rate, OECD estimate and projection: United Kingdom",oecd_unemployment,% of labor force,annual,United Kingdom,GBR,
+oecd-eo-unemployment,JPN,"Unemployment rate, OECD estimate and projection: Japan",oecd_unemployment,% of labor force,annual,Japan,JPN,
+oecd-eo-unemployment,MEX,"Unemployment rate, OECD estimate and projection: Mexico",oecd_unemployment,% of labor force,annual,Mexico,MEX,
+oecd-eo-unemployment,TUR,"Unemployment rate, OECD estimate and projection: Turkiye",oecd_unemployment,% of labor force,annual,Turkiye,TUR,
+oecd-eo-unemployment,USA,"Unemployment rate, OECD estimate and projection: United States",oecd_unemployment,% of labor force,annual,United States,USA,
+oecd-eo-unemployment,ZAF,"Unemployment rate, OECD estimate and projection: South Africa",oecd_unemployment,% of labor force,annual,South Africa,ZAF,
+bis-debt-service,AUS,"Debt service ratio, private non-financial sector: Australia",debt_service_ratio,% of income,quarterly,Australia,AUS,
+bis-debt-service,BRA,"Debt service ratio, private non-financial sector: Brazil",debt_service_ratio,% of income,quarterly,Brazil,BRA,
+bis-debt-service,CHN,"Debt service ratio, private non-financial sector: China",debt_service_ratio,% of income,quarterly,China,CHN,
+bis-debt-service,DEU,"Debt service ratio, private non-financial sector: Germany",debt_service_ratio,% of income,quarterly,Germany,DEU,
+bis-debt-service,GBR,"Debt service ratio, private non-financial sector: United Kingdom",debt_service_ratio,% of income,quarterly,United Kingdom,GBR,
+bis-debt-service,IDN,"Debt service ratio, private non-financial sector: Indonesia",debt_service_ratio,% of income,quarterly,Indonesia,IDN,
+bis-debt-service,IND,"Debt service ratio, private non-financial sector: India",debt_service_ratio,% of income,quarterly,India,IND,
+bis-debt-service,JPN,"Debt service ratio, private non-financial sector: Japan",debt_service_ratio,% of income,quarterly,Japan,JPN,
+bis-debt-service,MEX,"Debt service ratio, private non-financial sector: Mexico",debt_service_ratio,% of income,quarterly,Mexico,MEX,
+bis-debt-service,TUR,"Debt service ratio, private non-financial sector: Turkiye",debt_service_ratio,% of income,quarterly,Turkiye,TUR,
+bis-debt-service,USA,"Debt service ratio, private non-financial sector: United States",debt_service_ratio,% of income,quarterly,United States,USA,
+bis-debt-service,ZAF,"Debt service ratio, private non-financial sector: South Africa",debt_service_ratio,% of income,quarterly,South Africa,ZAF,
+wb-wdi,BG.GSR.NFSV.GD.ZS:AUS,Trade in services: Australia,services_trade_gdp,% of GDP,annual,Australia,AUS,
+wb-wdi,BG.GSR.NFSV.GD.ZS:BRA,Trade in services: Brazil,services_trade_gdp,% of GDP,annual,Brazil,BRA,
+wb-wdi,BG.GSR.NFSV.GD.ZS:CHN,Trade in services: China,services_trade_gdp,% of GDP,annual,China,CHN,
+wb-wdi,BG.GSR.NFSV.GD.ZS:DEU,Trade in services: Germany,services_trade_gdp,% of GDP,annual,Germany,DEU,
+wb-wdi,BG.GSR.NFSV.GD.ZS:GBR,Trade in services: United Kingdom,services_trade_gdp,% of GDP,annual,United Kingdom,GBR,
+wb-wdi,BG.GSR.NFSV.GD.ZS:IDN,Trade in services: Indonesia,services_trade_gdp,% of GDP,annual,Indonesia,IDN,
+wb-wdi,BG.GSR.NFSV.GD.ZS:IND,Trade in services: India,services_trade_gdp,% of GDP,annual,India,IND,
+wb-wdi,BG.GSR.NFSV.GD.ZS:JPN,Trade in services: Japan,services_trade_gdp,% of GDP,annual,Japan,JPN,
+wb-wdi,BG.GSR.NFSV.GD.ZS:MEX,Trade in services: Mexico,services_trade_gdp,% of GDP,annual,Mexico,MEX,
+wb-wdi,BG.GSR.NFSV.GD.ZS:NGA,Trade in services: Nigeria,services_trade_gdp,% of GDP,annual,Nigeria,NGA,
+wb-wdi,BG.GSR.NFSV.GD.ZS:TUR,Trade in services: Turkiye,services_trade_gdp,% of GDP,annual,Turkiye,TUR,
+wb-wdi,BG.GSR.NFSV.GD.ZS:USA,Trade in services: United States,services_trade_gdp,% of GDP,annual,United States,USA,
+wb-wdi,BG.GSR.NFSV.GD.ZS:ZAF,Trade in services: South Africa,services_trade_gdp,% of GDP,annual,South Africa,ZAF,
+wb-wdi,BX.TRF.PWKR.DT.GD.ZS:AUS,Remittances received: Australia,remittances_gdp,% of GDP,annual,Australia,AUS,
+wb-wdi,BX.TRF.PWKR.DT.GD.ZS:BRA,Remittances received: Brazil,remittances_gdp,% of GDP,annual,Brazil,BRA,
+wb-wdi,BX.TRF.PWKR.DT.GD.ZS:CHN,Remittances received: China,remittances_gdp,% of GDP,annual,China,CHN,
+wb-wdi,BX.TRF.PWKR.DT.GD.ZS:DEU,Remittances received: Germany,remittances_gdp,% of GDP,annual,Germany,DEU,
+wb-wdi,BX.TRF.PWKR.DT.GD.ZS:GBR,Remittances received: United Kingdom,remittances_gdp,% of GDP,annual,United Kingdom,GBR,
+wb-wdi,BX.TRF.PWKR.DT.GD.ZS:IDN,Remittances received: Indonesia,remittances_gdp,% of GDP,annual,Indonesia,IDN,
+wb-wdi,BX.TRF.PWKR.DT.GD.ZS:IND,Remittances received: India,remittances_gdp,% of GDP,annual,India,IND,
+wb-wdi,BX.TRF.PWKR.DT.GD.ZS:JPN,Remittances received: Japan,remittances_gdp,% of GDP,annual,Japan,JPN,
+wb-wdi,BX.TRF.PWKR.DT.GD.ZS:MEX,Remittances received: Mexico,remittances_gdp,% of GDP,annual,Mexico,MEX,
+wb-wdi,BX.TRF.PWKR.DT.GD.ZS:NGA,Remittances received: Nigeria,remittances_gdp,% of GDP,annual,Nigeria,NGA,
+wb-wdi,BX.TRF.PWKR.DT.GD.ZS:TUR,Remittances received: Turkiye,remittances_gdp,% of GDP,annual,Turkiye,TUR,
+wb-wdi,BX.TRF.PWKR.DT.GD.ZS:USA,Remittances received: United States,remittances_gdp,% of GDP,annual,United States,USA,
+wb-wdi,BX.TRF.PWKR.DT.GD.ZS:ZAF,Remittances received: South Africa,remittances_gdp,% of GDP,annual,South Africa,ZAF,
+wb-wdi,DT.DOD.DECT.GN.ZS:BRA,External debt: Brazil,external_debt_gni,% of GNI,annual,Brazil,BRA,
+wb-wdi,DT.DOD.DECT.GN.ZS:CHN,External debt: China,external_debt_gni,% of GNI,annual,China,CHN,
+wb-wdi,DT.DOD.DECT.GN.ZS:IDN,External debt: Indonesia,external_debt_gni,% of GNI,annual,Indonesia,IDN,
+wb-wdi,DT.DOD.DECT.GN.ZS:IND,External debt: India,external_debt_gni,% of GNI,annual,India,IND,
+wb-wdi,DT.DOD.DECT.GN.ZS:MEX,External debt: Mexico,external_debt_gni,% of GNI,annual,Mexico,MEX,
+wb-wdi,DT.DOD.DECT.GN.ZS:NGA,External debt: Nigeria,external_debt_gni,% of GNI,annual,Nigeria,NGA,
+wb-wdi,DT.DOD.DECT.GN.ZS:TUR,External debt: Turkiye,external_debt_gni,% of GNI,annual,Turkiye,TUR,
+wb-wdi,DT.DOD.DECT.GN.ZS:ZAF,External debt: South Africa,external_debt_gni,% of GNI,annual,South Africa,ZAF,
+wb-wdi,DT.DOD.DSTC.IR.ZS:BRA,Short-term external debt against reserves: Brazil,short_term_debt_reserves,% of reserves,annual,Brazil,BRA,
+wb-wdi,DT.DOD.DSTC.IR.ZS:CHN,Short-term external debt against reserves: China,short_term_debt_reserves,% of reserves,annual,China,CHN,
+wb-wdi,DT.DOD.DSTC.IR.ZS:IDN,Short-term external debt against reserves: Indonesia,short_term_debt_reserves,% of reserves,annual,Indonesia,IDN,
+wb-wdi,DT.DOD.DSTC.IR.ZS:IND,Short-term external debt against reserves: India,short_term_debt_reserves,% of reserves,annual,India,IND,
+wb-wdi,DT.DOD.DSTC.IR.ZS:MEX,Short-term external debt against reserves: Mexico,short_term_debt_reserves,% of reserves,annual,Mexico,MEX,
+wb-wdi,DT.DOD.DSTC.IR.ZS:NGA,Short-term external debt against reserves: Nigeria,short_term_debt_reserves,% of reserves,annual,Nigeria,NGA,
+wb-wdi,DT.DOD.DSTC.IR.ZS:TUR,Short-term external debt against reserves: Turkiye,short_term_debt_reserves,% of reserves,annual,Turkiye,TUR,
+wb-wdi,DT.DOD.DSTC.IR.ZS:ZAF,Short-term external debt against reserves: South Africa,short_term_debt_reserves,% of reserves,annual,South Africa,ZAF,
+wb-wdi,FI.RES.TOTL.MO:AUS,Foreign exchange reserves in months of imports: Australia,reserves_months,months of imports,annual,Australia,AUS,
+wb-wdi,FI.RES.TOTL.MO:BRA,Foreign exchange reserves in months of imports: Brazil,reserves_months,months of imports,annual,Brazil,BRA,
+wb-wdi,FI.RES.TOTL.MO:CHN,Foreign exchange reserves in months of imports: China,reserves_months,months of imports,annual,China,CHN,
+wb-wdi,FI.RES.TOTL.MO:DEU,Foreign exchange reserves in months of imports: Germany,reserves_months,months of imports,annual,Germany,DEU,
+wb-wdi,FI.RES.TOTL.MO:GBR,Foreign exchange reserves in months of imports: United Kingdom,reserves_months,months of imports,annual,United Kingdom,GBR,
+wb-wdi,FI.RES.TOTL.MO:IDN,Foreign exchange reserves in months of imports: Indonesia,reserves_months,months of imports,annual,Indonesia,IDN,
+wb-wdi,FI.RES.TOTL.MO:IND,Foreign exchange reserves in months of imports: India,reserves_months,months of imports,annual,India,IND,
+wb-wdi,FI.RES.TOTL.MO:JPN,Foreign exchange reserves in months of imports: Japan,reserves_months,months of imports,annual,Japan,JPN,
+wb-wdi,FI.RES.TOTL.MO:MEX,Foreign exchange reserves in months of imports: Mexico,reserves_months,months of imports,annual,Mexico,MEX,
+wb-wdi,FI.RES.TOTL.MO:NGA,Foreign exchange reserves in months of imports: Nigeria,reserves_months,months of imports,annual,Nigeria,NGA,
+wb-wdi,FI.RES.TOTL.MO:TUR,Foreign exchange reserves in months of imports: Turkiye,reserves_months,months of imports,annual,Turkiye,TUR,
+wb-wdi,FI.RES.TOTL.MO:USA,Foreign exchange reserves in months of imports: United States,reserves_months,months of imports,annual,United States,USA,
+wb-wdi,FI.RES.TOTL.MO:ZAF,Foreign exchange reserves in months of imports: South Africa,reserves_months,months of imports,annual,South Africa,ZAF,
+imf-weo,GGXCNL_NGDP:AUS,"Government budget balance, IMF estimate and projection: Australia",weo_fiscal_balance_gdp,% of GDP,annual,Australia,AUS,
+imf-weo,GGXCNL_NGDP:BRA,"Government budget balance, IMF estimate and projection: Brazil",weo_fiscal_balance_gdp,% of GDP,annual,Brazil,BRA,
+imf-weo,GGXCNL_NGDP:CHN,"Government budget balance, IMF estimate and projection: China",weo_fiscal_balance_gdp,% of GDP,annual,China,CHN,
+imf-weo,GGXCNL_NGDP:DEU,"Government budget balance, IMF estimate and projection: Germany",weo_fiscal_balance_gdp,% of GDP,annual,Germany,DEU,
+imf-weo,GGXCNL_NGDP:GBR,"Government budget balance, IMF estimate and projection: United Kingdom",weo_fiscal_balance_gdp,% of GDP,annual,United Kingdom,GBR,
+imf-weo,GGXCNL_NGDP:IDN,"Government budget balance, IMF estimate and projection: Indonesia",weo_fiscal_balance_gdp,% of GDP,annual,Indonesia,IDN,
+imf-weo,GGXCNL_NGDP:IND,"Government budget balance, IMF estimate and projection: India",weo_fiscal_balance_gdp,% of GDP,annual,India,IND,
+imf-weo,GGXCNL_NGDP:JPN,"Government budget balance, IMF estimate and projection: Japan",weo_fiscal_balance_gdp,% of GDP,annual,Japan,JPN,
+imf-weo,GGXCNL_NGDP:MEX,"Government budget balance, IMF estimate and projection: Mexico",weo_fiscal_balance_gdp,% of GDP,annual,Mexico,MEX,
+imf-weo,GGXCNL_NGDP:NGA,"Government budget balance, IMF estimate and projection: Nigeria",weo_fiscal_balance_gdp,% of GDP,annual,Nigeria,NGA,
+imf-weo,GGXCNL_NGDP:TUR,"Government budget balance, IMF estimate and projection: Turkiye",weo_fiscal_balance_gdp,% of GDP,annual,Turkiye,TUR,
+imf-weo,GGXCNL_NGDP:USA,"Government budget balance, IMF estimate and projection: United States",weo_fiscal_balance_gdp,% of GDP,annual,United States,USA,
+imf-weo,GGXCNL_NGDP:ZAF,"Government budget balance, IMF estimate and projection: South Africa",weo_fiscal_balance_gdp,% of GDP,annual,South Africa,ZAF,
+oecd-industrial-production,DEU,"Industrial production, seasonally adjusted: Germany",industrial_production,"index, 2015 = 100",monthly,Germany,DEU,
+oecd-industrial-production,JPN,"Industrial production, seasonally adjusted: Japan",industrial_production,"index, 2015 = 100",monthly,Japan,JPN,
+oecd-industrial-production,USA,"Industrial production, seasonally adjusted: United States",industrial_production,"index, 2015 = 100",monthly,United States,USA,

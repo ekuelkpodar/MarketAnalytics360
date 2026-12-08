@@ -1,0 +1,443 @@
+year,reporter_iso3,product_code,product_name,flow,value_usd
+2023,AUS,01-05_Animal,Animal,export,15741020645.2
+2023,AUS,06-15_Vegetable,Vegetable,export,23265501318.98
+2023,AUS,16-24_FoodProd,Food Products,export,4803665602.98
+2023,AUS,25-26_Minerals,Minerals,export,116514191609.39
+2023,AUS,27-27_Fuels,Fuels,export,129171296046.46
+2023,AUS,28-38_Chemicals,Chemicals,export,12079321818.89
+2023,AUS,39-40_PlastiRub,Plastic or Rubber,export,1172318995.76
+2023,AUS,41-43_HidesSkin,Hides and Skins,export,531080620.94
+2023,AUS,44-49_Wood,Wood,export,1901871019.25
+2023,AUS,50-63_TextCloth,Textiles and Clothing,export,5593965255.84
+2023,AUS,64-67_Footwear,Footwear,export,141467057.44
+2023,AUS,68-71_StoneGlas,Stone and Glass,export,20238034586.2
+2023,AUS,72-83_Metals,Metals,export,13202596690.84
+2023,AUS,84-85_MachElec,Mach and Elec,export,9165994945.09
+2023,AUS,86-89_Transport,Transportation,export,3324979588.85
+2023,AUS,90-99_Miscellan,Miscellaneous,export,12387818356.95
+2023,AUS,Total,All Products,export,369235124159.05
+2023,AUS,01-05_Animal,Animal,import,3206548187.17
+2023,AUS,06-15_Vegetable,Vegetable,import,3835691814.33
+2023,AUS,16-24_FoodProd,Food Products,import,11226875697.06
+2023,AUS,25-26_Minerals,Minerals,import,1443703667.59
+2023,AUS,27-27_Fuels,Fuels,import,42492798655.31
+2023,AUS,28-38_Chemicals,Chemicals,import,25374220753.08
+2023,AUS,39-40_PlastiRub,Plastic or Rubber,import,11809840959.23
+2023,AUS,41-43_HidesSkin,Hides and Skins,import,1777986121.96
+2023,AUS,44-49_Wood,Wood,import,5573989128.42
+2023,AUS,50-63_TextCloth,Textiles and Clothing,import,10859565051.05
+2023,AUS,64-67_Footwear,Footwear,import,2391196650.96
+2023,AUS,68-71_StoneGlas,Stone and Glass,import,11203868854.48
+2023,AUS,72-83_Metals,Metals,import,14072351302.73
+2023,AUS,84-85_MachElec,Mach and Elec,import,70190440389.26
+2023,AUS,86-89_Transport,Transportation,import,49107802375.93
+2023,AUS,90-99_Miscellan,Miscellaneous,import,23294461554.94
+2023,AUS,Total,All Products,import,287861341163.51
+2023,BRA,01-05_Animal,Animal,export,24052105141.0
+2023,BRA,06-15_Vegetable,Vegetable,export,82160770732.0
+2023,BRA,16-24_FoodProd,Food Products,export,39620167499.0
+2023,BRA,25-26_Minerals,Minerals,export,36398941365.0
+2023,BRA,27-27_Fuels,Fuels,export,55165415512.0
+2023,BRA,28-38_Chemicals,Chemicals,export,12050568651.0
+2023,BRA,39-40_PlastiRub,Plastic or Rubber,export,4932933107.0
+2023,BRA,41-43_HidesSkin,Hides and Skins,export,1197349749.0
+2023,BRA,44-49_Wood,Wood,export,13885280397.0
+2023,BRA,50-63_TextCloth,Textiles and Clothing,export,4043825840.0
+2023,BRA,64-67_Footwear,Footwear,export,1276565451.0
+2023,BRA,68-71_StoneGlas,Stone and Glass,export,5957443732.0
+2023,BRA,72-83_Metals,Metals,export,20438822762.0
+2023,BRA,84-85_MachElec,Mach and Elec,export,18596213335.0
+2023,BRA,86-89_Transport,Transportation,export,16752895247.0
+2023,BRA,90-99_Miscellan,Miscellaneous,export,3166467488.0
+2023,BRA,Total,All Products,export,339695766008.0
+2023,BRA,01-05_Animal,Animal,import,3184137706.0
+2023,BRA,06-15_Vegetable,Vegetable,import,7478313323.0
+2023,BRA,16-24_FoodProd,Food Products,import,3571969222.0
+2023,BRA,25-26_Minerals,Minerals,import,1951874889.0
+2023,BRA,27-27_Fuels,Fuels,import,38983570633.0
+2023,BRA,28-38_Chemicals,Chemicals,import,55088460837.0
+2023,BRA,39-40_PlastiRub,Plastic or Rubber,import,14735704955.0
+2023,BRA,41-43_HidesSkin,Hides and Skins,import,690799997.0
+2023,BRA,44-49_Wood,Wood,import,1534025749.0
+2023,BRA,50-63_TextCloth,Textiles and Clothing,import,6045042358.0
+2023,BRA,64-67_Footwear,Footwear,import,681898831.0
+2023,BRA,68-71_StoneGlas,Stone and Glass,import,2612778334.0
+2023,BRA,72-83_Metals,Metals,import,16904042024.0
+2023,BRA,84-85_MachElec,Mach and Elec,import,65634254400.0
+2023,BRA,86-89_Transport,Transportation,import,22808672053.0
+2023,BRA,90-99_Miscellan,Miscellaneous,import,10804914829.0
+2023,BRA,Total,All Products,import,252710460140.0
+2023,CHN,01-05_Animal,Animal,export,13967525929.0
+2023,CHN,06-15_Vegetable,Vegetable,export,32468363599.0
+2023,CHN,16-24_FoodProd,Food Products,export,42244108025.0
+2023,CHN,25-26_Minerals,Minerals,export,7198218479.0
+2023,CHN,27-27_Fuels,Fuels,export,61092825863.0
+2023,CHN,28-38_Chemicals,Chemicals,export,202947229863.0
+2023,CHN,39-40_PlastiRub,Plastic or Rubber,export,167528920691.0
+2023,CHN,41-43_HidesSkin,Hides and Skins,export,40638693259.0
+2023,CHN,44-49_Wood,Wood,export,53988579756.0
+2023,CHN,50-63_TextCloth,Textiles and Clothing,export,290777395867.0
+2023,CHN,64-67_Footwear,Footwear,export,72603225065.0
+2023,CHN,68-71_StoneGlas,Stone and Glass,export,95692436400.0
+2023,CHN,72-83_Metals,Metals,export,268110136490.0
+2023,CHN,84-85_MachElec,Mach and Elec,export,1408365482695.0
+2023,CHN,86-89_Transport,Transportation,export,241120978946.0
+2023,CHN,90-99_Miscellan,Miscellaneous,export,381003713957.0
+2023,CHN,Total,All Products,export,3379747834884.0
+2023,CHN,01-05_Animal,Animal,import,53379876524.0
+2023,CHN,06-15_Vegetable,Vegetable,import,134572623611.0
+2023,CHN,16-24_FoodProd,Food Products,import,38553187447.0
+2023,CHN,25-26_Minerals,Minerals,import,259492669449.0
+2023,CHN,27-27_Fuels,Fuels,import,515914205157.0
+2023,CHN,28-38_Chemicals,Chemicals,import,174721393243.0
+2023,CHN,39-40_PlastiRub,Plastic or Rubber,import,84518423864.0
+2023,CHN,41-43_HidesSkin,Hides and Skins,import,10224551036.0
+2023,CHN,44-49_Wood,Wood,import,51237995233.0
+2023,CHN,50-63_TextCloth,Textiles and Clothing,import,29880869800.0
+2023,CHN,64-67_Footwear,Footwear,import,7823109303.0
+2023,CHN,68-71_StoneGlas,Stone and Glass,import,123484413236.0
+2023,CHN,72-83_Metals,Metals,import,142839168152.0
+2023,CHN,84-85_MachElec,Mach and Elec,import,745814010218.0
+2023,CHN,86-89_Transport,Transportation,import,83048299457.0
+2023,CHN,90-99_Miscellan,Miscellaneous,import,101258222865.0
+2023,CHN,Total,All Products,import,2556763018595.0
+2023,DEU,01-05_Animal,Animal,export,25719479541.66
+2023,DEU,06-15_Vegetable,Vegetable,export,23797953316.06
+2023,DEU,16-24_FoodProd,Food Products,export,59191415761.81
+2023,DEU,25-26_Minerals,Minerals,export,4474521336.6
+2023,DEU,27-27_Fuels,Fuels,export,36340242116.1
+2023,DEU,28-38_Chemicals,Chemicals,export,233007818684.77
+2023,DEU,39-40_PlastiRub,Plastic or Rubber,export,95438103746.62
+2023,DEU,41-43_HidesSkin,Hides and Skins,export,4006093275.13
+2023,DEU,44-49_Wood,Wood,export,40141734742.08
+2023,DEU,50-63_TextCloth,Textiles and Clothing,export,43619627735.78
+2023,DEU,64-67_Footwear,Footwear,export,12636034684.42
+2023,DEU,68-71_StoneGlas,Stone and Glass,export,40529194068.05
+2023,DEU,72-83_Metals,Metals,export,129464796804.69
+2023,DEU,84-85_MachElec,Mach and Elec,export,467708131071.7
+2023,DEU,86-89_Transport,Transportation,export,345518496710.29
+2023,DEU,90-99_Miscellan,Miscellaneous,export,163933644758.78
+2023,DEU,Total,All Products,export,1725527288354.53
+2023,DEU,01-05_Animal,Animal,import,27713618812.1
+2023,DEU,06-15_Vegetable,Vegetable,import,50488667224.62
+2023,DEU,16-24_FoodProd,Food Products,import,54828706549.98
+2023,DEU,25-26_Minerals,Minerals,import,15932814846.07
+2023,DEU,27-27_Fuels,Fuels,import,133885730230.88
+2023,DEU,28-38_Chemicals,Chemicals,import,170291305830.3
+2023,DEU,39-40_PlastiRub,Plastic or Rubber,import,72223654333.29
+2023,DEU,41-43_HidesSkin,Hides and Skins,import,5632799938.99
+2023,DEU,44-49_Wood,Wood,import,32336266054.6
+2023,DEU,50-63_TextCloth,Textiles and Clothing,import,56257142037.49
+2023,DEU,64-67_Footwear,Footwear,import,15211675188.16
+2023,DEU,68-71_StoneGlas,Stone and Glass,import,33888874361.67
+2023,DEU,72-83_Metals,Metals,import,117140477529.88
+2023,DEU,84-85_MachElec,Mach and Elec,import,393638747439.82
+2023,DEU,86-89_Transport,Transportation,import,184392878487.27
+2023,DEU,90-99_Miscellan,Miscellaneous,import,122883253686.4
+2023,DEU,Total,All Products,import,1486746612551.53
+2023,GBR,01-05_Animal,Animal,export,7484862589.78
+2023,GBR,06-15_Vegetable,Vegetable,export,3593935107.64
+2023,GBR,16-24_FoodProd,Food Products,export,20844458833.49
+2023,GBR,25-26_Minerals,Minerals,export,1459826025.55
+2023,GBR,27-27_Fuels,Fuels,export,42674466288.31
+2023,GBR,28-38_Chemicals,Chemicals,export,62718621643.6
+2023,GBR,39-40_PlastiRub,Plastic or Rubber,export,16736093771.52
+2023,GBR,41-43_HidesSkin,Hides and Skins,export,1355191345.12
+2023,GBR,44-49_Wood,Wood,export,7205158945.23
+2023,GBR,50-63_TextCloth,Textiles and Clothing,export,7952063227.53
+2023,GBR,64-67_Footwear,Footwear,export,1150372379.32
+2023,GBR,68-71_StoneGlas,Stone and Glass,export,83419463997.87
+2023,GBR,72-83_Metals,Metals,export,26643952855.04
+2023,GBR,84-85_MachElec,Mach and Elec,export,114343869729.22
+2023,GBR,86-89_Transport,Transportation,export,66718267100.28
+2023,GBR,90-99_Miscellan,Miscellaneous,export,56906619115.81
+2023,GBR,Total,All Products,export,521207222955.33
+2023,GBR,01-05_Animal,Animal,import,14557932452.25
+2023,GBR,06-15_Vegetable,Vegetable,import,23160131034.19
+2023,GBR,16-24_FoodProd,Food Products,import,43946011625.82
+2023,GBR,25-26_Minerals,Minerals,import,4520871378.14
+2023,GBR,27-27_Fuels,Fuels,import,92443663274.54
+2023,GBR,28-38_Chemicals,Chemicals,import,67199640306.72
+2023,GBR,39-40_PlastiRub,Plastic or Rubber,import,27202865894.58
+2023,GBR,41-43_HidesSkin,Hides and Skins,import,3503473403.58
+2023,GBR,44-49_Wood,Wood,import,19704179821.78
+2023,GBR,50-63_TextCloth,Textiles and Clothing,import,27777474151.35
+2023,GBR,64-67_Footwear,Footwear,import,6251686914.1
+2023,GBR,68-71_StoneGlas,Stone and Glass,import,70009400926.06
+2023,GBR,72-83_Metals,Metals,import,34384868225.87
+2023,GBR,84-85_MachElec,Mach and Elec,import,170429596013.42
+2023,GBR,86-89_Transport,Transportation,import,107744390411.71
+2023,GBR,90-99_Miscellan,Miscellaneous,import,78821021238.12
+2023,GBR,Total,All Products,import,791657207072.25
+2023,IDN,01-05_Animal,Animal,export,4134688979.58
+2023,IDN,06-15_Vegetable,Vegetable,export,37269064973.97
+2023,IDN,16-24_FoodProd,Food Products,export,11430812115.46
+2023,IDN,25-26_Minerals,Minerals,export,9286157234.41
+2023,IDN,27-27_Fuels,Fuels,export,59493963506.89
+2023,IDN,28-38_Chemicals,Chemicals,export,10470129669.78
+2023,IDN,39-40_PlastiRub,Plastic or Rubber,export,7895712223.46
+2023,IDN,41-43_HidesSkin,Hides and Skins,export,1269502745.66
+2023,IDN,44-49_Wood,Wood,export,12484532121.18
+2023,IDN,50-63_TextCloth,Textiles and Clothing,export,11623584131.44
+2023,IDN,64-67_Footwear,Footwear,export,6856791633.52
+2023,IDN,68-71_StoneGlas,Stone and Glass,export,8295943386.52
+2023,IDN,72-83_Metals,Metals,export,40503623304.26
+2023,IDN,84-85_MachElec,Mach and Elec,export,20794566155.71
+2023,IDN,86-89_Transport,Transportation,export,12171660144.46
+2023,IDN,90-99_Miscellan,Miscellaneous,export,4793654318.7
+2023,IDN,Total,All Products,export,258774386645.0
+2023,IDN,01-05_Animal,Animal,import,3470720428.0
+2023,IDN,06-15_Vegetable,Vegetable,import,11532211210.0
+2023,IDN,16-24_FoodProd,Food Products,import,11740543150.0
+2023,IDN,25-26_Minerals,Minerals,import,3053788515.0
+2023,IDN,27-27_Fuels,Fuels,import,40120441935.0
+2023,IDN,28-38_Chemicals,Chemicals,import,19473112262.0
+2023,IDN,39-40_PlastiRub,Plastic or Rubber,import,12359119792.0
+2023,IDN,41-43_HidesSkin,Hides and Skins,import,1089425533.0
+2023,IDN,44-49_Wood,Wood,import,3983258536.0
+2023,IDN,50-63_TextCloth,Textiles and Clothing,import,8342414004.0
+2023,IDN,64-67_Footwear,Footwear,import,1103390900.0
+2023,IDN,68-71_StoneGlas,Stone and Glass,import,4616441878.0
+2023,IDN,72-83_Metals,Metals,import,21390095761.0
+2023,IDN,84-85_MachElec,Mach and Elec,import,57879070019.0
+2023,IDN,86-89_Transport,Transportation,import,12821131737.0
+2023,IDN,90-99_Miscellan,Miscellaneous,import,8911046819.0
+2023,IDN,Total,All Products,import,221886212479.0
+2023,IND,01-05_Animal,Animal,export,10653497213.75
+2023,IND,06-15_Vegetable,Vegetable,export,25339424170.17
+2023,IND,16-24_FoodProd,Food Products,export,13373058467.56
+2023,IND,25-26_Minerals,Minerals,export,6217551314.31
+2023,IND,27-27_Fuels,Fuels,export,89330986218.74
+2023,IND,28-38_Chemicals,Chemicals,export,57817969444.36
+2023,IND,39-40_PlastiRub,Plastic or Rubber,export,11678398012.88
+2023,IND,41-43_HidesSkin,Hides and Skins,export,2906658312.35
+2023,IND,44-49_Wood,Wood,export,3817001921.54
+2023,IND,50-63_TextCloth,Textiles and Clothing,export,34226997534.31
+2023,IND,64-67_Footwear,Footwear,export,3201006697.63
+2023,IND,68-71_StoneGlas,Stone and Glass,export,39613534883.56
+2023,IND,72-83_Metals,Metals,export,34942271104.68
+2023,IND,84-85_MachElec,Mach and Elec,export,61616682337.36
+2023,IND,86-89_Transport,Transportation,export,27404657864.19
+2023,IND,90-99_Miscellan,Miscellaneous,export,9272281713.93
+2023,IND,Total,All Products,export,431411977211.3
+2023,IND,01-05_Animal,Animal,import,267639550.6
+2023,IND,06-15_Vegetable,Vegetable,import,27493843238.79
+2023,IND,16-24_FoodProd,Food Products,import,4710692251.52
+2023,IND,25-26_Minerals,Minerals,import,10285004838.89
+2023,IND,27-27_Fuels,Fuels,import,220593798333.95
+2023,IND,28-38_Chemicals,Chemicals,import,64861167834.23
+2023,IND,39-40_PlastiRub,Plastic or Rubber,import,27249200256.38
+2023,IND,41-43_HidesSkin,Hides and Skins,import,915468010.52
+2023,IND,44-49_Wood,Wood,import,9177636879.95
+2023,IND,50-63_TextCloth,Textiles and Clothing,import,9185933451.86
+2023,IND,64-67_Footwear,Footwear,import,998789728.93
+2023,IND,68-71_StoneGlas,Stone and Glass,import,76435844683.49
+2023,IND,72-83_Metals,Metals,import,46706148181.82
+2023,IND,84-85_MachElec,Mach and Elec,import,132554305566.18
+2023,IND,86-89_Transport,Transportation,import,22203520347.48
+2023,IND,90-99_Miscellan,Miscellaneous,import,18501136481.28
+2023,IND,Total,All Products,import,672140129635.88
+2023,JPN,01-05_Animal,Animal,export,2209715915.32
+2023,JPN,06-15_Vegetable,Vegetable,export,1283824825.3
+2023,JPN,16-24_FoodProd,Food Products,export,5129935131.59
+2023,JPN,25-26_Minerals,Minerals,export,958709926.41
+2023,JPN,27-27_Fuels,Fuels,export,12726473279.25
+2023,JPN,28-38_Chemicals,Chemicals,export,60038835798.52
+2023,JPN,39-40_PlastiRub,Plastic or Rubber,export,34819559987.18
+2023,JPN,41-43_HidesSkin,Hides and Skins,export,242325484.22
+2023,JPN,44-49_Wood,Wood,export,4068358208.44
+2023,JPN,50-63_TextCloth,Textiles and Clothing,export,6902162902.22
+2023,JPN,64-67_Footwear,Footwear,export,339285701.12
+2023,JPN,68-71_StoneGlas,Stone and Glass,export,24783479323.38
+2023,JPN,72-83_Metals,Metals,export,62267318965.37
+2023,JPN,84-85_MachElec,Mach and Elec,export,231492810019.57
+2023,JPN,86-89_Transport,Transportation,export,169814735503.87
+2023,JPN,90-99_Miscellan,Miscellaneous,export,100868861167.4
+2023,JPN,Total,All Products,export,717946392139.14
+2023,JPN,01-05_Animal,Animal,import,22399640930.4
+2023,JPN,06-15_Vegetable,Vegetable,import,25496618012.29
+2023,JPN,16-24_FoodProd,Food Products,import,28299868921.45
+2023,JPN,25-26_Minerals,Minerals,import,29710559715.12
+2023,JPN,27-27_Fuels,Fuels,import,194666525342.26
+2023,JPN,28-38_Chemicals,Chemicals,import,70160135180.97
+2023,JPN,39-40_PlastiRub,Plastic or Rubber,import,22104727025.52
+2023,JPN,41-43_HidesSkin,Hides and Skins,import,6578286258.2
+2023,JPN,44-49_Wood,Wood,import,15069998939.59
+2023,JPN,50-63_TextCloth,Textiles and Clothing,import,32479369687.11
+2023,JPN,64-67_Footwear,Footwear,import,6204007891.67
+2023,JPN,68-71_StoneGlas,Stone and Glass,import,17588221867.76
+2023,JPN,72-83_Metals,Metals,import,36240330553.07
+2023,JPN,84-85_MachElec,Mach and Elec,import,184420283562.93
+2023,JPN,86-89_Transport,Transportation,import,29668098877.48
+2023,JPN,90-99_Miscellan,Miscellaneous,import,30663679422.29
+2023,JPN,Total,All Products,import,751750352188.12
+2023,MEX,01-05_Animal,Animal,export,5128632931.0
+2023,MEX,06-15_Vegetable,Vegetable,export,21772702186.0
+2023,MEX,16-24_FoodProd,Food Products,export,23915474889.0
+2023,MEX,25-26_Minerals,Minerals,export,9031857478.0
+2023,MEX,27-27_Fuels,Fuels,export,32566816932.0
+2023,MEX,28-38_Chemicals,Chemicals,export,12862665589.0
+2023,MEX,39-40_PlastiRub,Plastic or Rubber,export,16982787584.0
+2023,MEX,41-43_HidesSkin,Hides and Skins,export,864012854.0
+2023,MEX,44-49_Wood,Wood,export,4219805864.0
+2023,MEX,50-63_TextCloth,Textiles and Clothing,export,9232873901.0
+2023,MEX,64-67_Footwear,Footwear,export,1265313463.0
+2023,MEX,68-71_StoneGlas,Stone and Glass,export,12126176130.0
+2023,MEX,72-83_Metals,Metals,export,24879214526.0
+2023,MEX,84-85_MachElec,Mach and Elec,export,195261464591.0
+2023,MEX,86-89_Transport,Transportation,export,165891472534.0
+2023,MEX,90-99_Miscellan,Miscellaneous,export,57705937452.0
+2023,MEX,Total,All Products,export,593707208904.0
+2023,MEX,01-05_Animal,Animal,import,10684381102.0
+2023,MEX,06-15_Vegetable,Vegetable,import,20834105425.0
+2023,MEX,16-24_FoodProd,Food Products,import,11031981541.0
+2023,MEX,25-26_Minerals,Minerals,import,3017671386.0
+2023,MEX,27-27_Fuels,Fuels,import,43173417098.0
+2023,MEX,28-38_Chemicals,Chemicals,import,44470874498.0
+2023,MEX,39-40_PlastiRub,Plastic or Rubber,import,40509249806.0
+2023,MEX,41-43_HidesSkin,Hides and Skins,import,1827127335.0
+2023,MEX,44-49_Wood,Wood,import,11364749429.0
+2023,MEX,50-63_TextCloth,Textiles and Clothing,import,13270641029.0
+2023,MEX,64-67_Footwear,Footwear,import,2304476115.0
+2023,MEX,68-71_StoneGlas,Stone and Glass,import,5579837313.0
+2023,MEX,72-83_Metals,Metals,import,57007290198.0
+2023,MEX,84-85_MachElec,Mach and Elec,import,215963750229.0
+2023,MEX,86-89_Transport,Transportation,import,63484646786.0
+2023,MEX,90-99_Miscellan,Miscellaneous,import,53243203948.0
+2023,MEX,Total,All Products,import,597767403238.0
+2023,NGA,01-05_Animal,Animal,export,65393025.72
+2023,NGA,06-15_Vegetable,Vegetable,export,1450544568.86
+2023,NGA,16-24_FoodProd,Food Products,export,1110974677.74
+2023,NGA,25-26_Minerals,Minerals,export,235945536.35
+2023,NGA,27-27_Fuels,Fuels,export,59664171813.35
+2023,NGA,28-38_Chemicals,Chemicals,export,1143896116.72
+2023,NGA,39-40_PlastiRub,Plastic or Rubber,export,96269804.66
+2023,NGA,41-43_HidesSkin,Hides and Skins,export,85483566.74
+2023,NGA,44-49_Wood,Wood,export,13298320.58
+2023,NGA,50-63_TextCloth,Textiles and Clothing,export,33966376.49
+2023,NGA,64-67_Footwear,Footwear,export,10744612.38
+2023,NGA,68-71_StoneGlas,Stone and Glass,export,181399000.02
+2023,NGA,72-83_Metals,Metals,export,632356001.17
+2023,NGA,84-85_MachElec,Mach and Elec,export,185726082.41
+2023,NGA,86-89_Transport,Transportation,export,214622587.3
+2023,NGA,90-99_Miscellan,Miscellaneous,export,4215457.37
+2023,NGA,Total,All Products,export,65129007547.87
+2023,NGA,01-05_Animal,Animal,import,1071957219.75
+2023,NGA,06-15_Vegetable,Vegetable,import,3368808169.36
+2023,NGA,16-24_FoodProd,Food Products,import,2676431420.85
+2023,NGA,25-26_Minerals,Minerals,import,282937070.07
+2023,NGA,27-27_Fuels,Fuels,import,21752856577.88
+2023,NGA,28-38_Chemicals,Chemicals,import,3535301360.77
+2023,NGA,39-40_PlastiRub,Plastic or Rubber,import,2154604478.27
+2023,NGA,41-43_HidesSkin,Hides and Skins,import,177994021.39
+2023,NGA,44-49_Wood,Wood,import,1357819308.61
+2023,NGA,50-63_TextCloth,Textiles and Clothing,import,623591621.7
+2023,NGA,64-67_Footwear,Footwear,import,49365436.76
+2023,NGA,68-71_StoneGlas,Stone and Glass,import,345326699.18
+2023,NGA,72-83_Metals,Metals,import,1650957158.83
+2023,NGA,84-85_MachElec,Mach and Elec,import,9211715683.8
+2023,NGA,86-89_Transport,Transportation,import,13876823940.85
+2023,NGA,90-99_Miscellan,Miscellaneous,import,2911404049.83
+2023,NGA,Total,All Products,import,65047894217.9
+2023,TUR,01-05_Animal,Animal,export,3372845952.0
+2023,TUR,06-15_Vegetable,Vegetable,export,15682461396.0
+2023,TUR,16-24_FoodProd,Food Products,export,11990855149.0
+2023,TUR,25-26_Minerals,Minerals,export,5268810165.0
+2023,TUR,27-27_Fuels,Fuels,export,16389206844.0
+2023,TUR,28-38_Chemicals,Chemicals,export,12814769349.0
+2023,TUR,39-40_PlastiRub,Plastic or Rubber,export,14496834441.0
+2023,TUR,41-43_HidesSkin,Hides and Skins,export,848689554.0
+2023,TUR,44-49_Wood,Wood,export,5641314959.0
+2023,TUR,50-63_TextCloth,Textiles and Clothing,export,32869822029.0
+2023,TUR,64-67_Footwear,Footwear,export,1386495805.0
+2023,TUR,68-71_StoneGlas,Stone and Glass,export,18602419471.0
+2023,TUR,72-83_Metals,Metals,export,29208531485.0
+2023,TUR,84-85_MachElec,Mach and Elec,export,40727099076.0
+2023,TUR,86-89_Transport,Transportation,export,34333938179.0
+2023,TUR,90-99_Miscellan,Miscellaneous,export,11993335157.0
+2023,TUR,Total,All Products,export,255627429011.0
+2023,TUR,01-05_Animal,Animal,import,2063277204.0
+2023,TUR,06-15_Vegetable,Vegetable,import,15064609906.0
+2023,TUR,16-24_FoodProd,Food Products,import,7155026479.0
+2023,TUR,25-26_Minerals,Minerals,import,1846469065.0
+2023,TUR,27-27_Fuels,Fuels,import,69113810547.0
+2023,TUR,28-38_Chemicals,Chemicals,import,28667464879.0
+2023,TUR,39-40_PlastiRub,Plastic or Rubber,import,20424570025.0
+2023,TUR,41-43_HidesSkin,Hides and Skins,import,989650833.0
+2023,TUR,44-49_Wood,Wood,import,5758655828.0
+2023,TUR,50-63_TextCloth,Textiles and Clothing,import,12232712947.0
+2023,TUR,64-67_Footwear,Footwear,import,1559079934.0
+2023,TUR,68-71_StoneGlas,Stone and Glass,import,36674746845.0
+2023,TUR,72-83_Metals,Metals,import,44137772663.0
+2023,TUR,84-85_MachElec,Mach and Elec,import,68907631854.0
+2023,TUR,86-89_Transport,Transportation,import,37701765947.0
+2023,TUR,90-99_Miscellan,Miscellaneous,import,9669667812.0
+2023,TUR,Total,All Products,import,361966912768.0
+2023,USA,01-05_Animal,Animal,export,35528334321.0
+2023,USA,06-15_Vegetable,Vegetable,export,84463274754.0
+2023,USA,16-24_FoodProd,Food Products,export,55495204717.0
+2023,USA,25-26_Minerals,Minerals,export,12246981668.0
+2023,USA,27-27_Fuels,Fuels,export,323170541814.0
+2023,USA,28-38_Chemicals,Chemicals,export,230314983406.0
+2023,USA,39-40_PlastiRub,Plastic or Rubber,export,102969056134.0
+2023,USA,41-43_HidesSkin,Hides and Skins,export,3290132198.0
+2023,USA,44-49_Wood,Wood,export,38246581875.0
+2023,USA,50-63_TextCloth,Textiles and Clothing,export,26550191300.0
+2023,USA,64-67_Footwear,Footwear,export,2130262961.0
+2023,USA,68-71_StoneGlas,Stone and Glass,export,87911241801.0
+2023,USA,72-83_Metals,Metals,export,87433580199.0
+2023,USA,84-85_MachElec,Mach and Elec,export,432794991329.0
+2023,USA,86-89_Transport,Transportation,export,171047052379.0
+2023,USA,90-99_Miscellan,Miscellaneous,export,324950172915.0
+2023,USA,Total,All Products,export,2018542583771.0
+2023,USA,01-05_Animal,Animal,import,42474214296.0
+2023,USA,06-15_Vegetable,Vegetable,import,81803389121.0
+2023,USA,16-24_FoodProd,Food Products,import,99953171891.0
+2023,USA,25-26_Minerals,Minerals,import,10603143264.0
+2023,USA,27-27_Fuels,Fuels,import,266592032220.0
+2023,USA,28-38_Chemicals,Chemicals,import,328749996353.0
+2023,USA,39-40_PlastiRub,Plastic or Rubber,import,114158444377.0
+2023,USA,41-43_HidesSkin,Hides and Skins,import,14549657788.0
+2023,USA,44-49_Wood,Wood,import,54977249829.0
+2023,USA,50-63_TextCloth,Textiles and Clothing,import,114567918877.0
+2023,USA,64-67_Footwear,Footwear,import,33108039703.0
+2023,USA,68-71_StoneGlas,Stone and Glass,import,111487007956.0
+2023,USA,72-83_Metals,Metals,import,168160479511.0
+2023,USA,84-85_MachElec,Mach and Elec,import,922651642841.0
+2023,USA,86-89_Transport,Transportation,import,417928601063.0
+2023,USA,90-99_Miscellan,Miscellaneous,import,386706131986.0
+2023,USA,Total,All Products,import,3168471121076.0
+2023,ZAF,01-05_Animal,Animal,export,1099527656.42
+2023,ZAF,06-15_Vegetable,Vegetable,export,7872774966.77
+2023,ZAF,16-24_FoodProd,Food Products,export,4438705766.37
+2023,ZAF,25-26_Minerals,Minerals,export,17088303078.6
+2023,ZAF,27-27_Fuels,Fuels,export,11855076704.89
+2023,ZAF,28-38_Chemicals,Chemicals,export,6355040459.08
+2023,ZAF,39-40_PlastiRub,Plastic or Rubber,export,2031965147.98
+2023,ZAF,41-43_HidesSkin,Hides and Skins,export,234810670.73
+2023,ZAF,44-49_Wood,Wood,export,2540401603.11
+2023,ZAF,50-63_TextCloth,Textiles and Clothing,export,1256951364.12
+2023,ZAF,64-67_Footwear,Footwear,export,229604016.55
+2023,ZAF,68-71_StoneGlas,Stone and Glass,export,20005602873.94
+2023,ZAF,72-83_Metals,Metals,export,12270365636.47
+2023,ZAF,84-85_MachElec,Mach and Elec,export,8266128948.42
+2023,ZAF,86-89_Transport,Transportation,export,13536142079.61
+2023,ZAF,90-99_Miscellan,Miscellaneous,export,1526122911.47
+2023,ZAF,Total,All Products,export,110607523884.53
+2023,ZAF,01-05_Animal,Animal,import,1126365156.31
+2023,ZAF,06-15_Vegetable,Vegetable,import,3039713064.64
+2023,ZAF,16-24_FoodProd,Food Products,import,2914757436.14
+2023,ZAF,25-26_Minerals,Minerals,import,290931083.18
+2023,ZAF,27-27_Fuels,Fuels,import,22459628528.37
+2023,ZAF,28-38_Chemicals,Chemicals,import,10247275282.14
+2023,ZAF,39-40_PlastiRub,Plastic or Rubber,import,4277719836.01
+2023,ZAF,41-43_HidesSkin,Hides and Skins,import,270137477.72
+2023,ZAF,44-49_Wood,Wood,import,3566269873.67
+2023,ZAF,50-63_TextCloth,Textiles and Clothing,import,3231350577.53
+2023,ZAF,64-67_Footwear,Footwear,import,977379805.07
+2023,ZAF,68-71_StoneGlas,Stone and Glass,import,2400410004.44
+2023,ZAF,72-83_Metals,Metals,import,5228536494.53
+2023,ZAF,84-85_MachElec,Mach and Elec,import,25189915921.05
+2023,ZAF,86-89_Transport,Transportation,import,9389491579.65
+2023,ZAF,90-99_Miscellan,Miscellaneous,import,12512842008.94
+2023,ZAF,Total,All Products,import,107122724129.39

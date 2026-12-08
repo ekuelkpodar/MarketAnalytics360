@@ -7,3 +7,10 @@ node_modules
 npm-debug.log*
 pnpm-debug.log*
 yarn-error.log*
+.env*.local
+test-results
+playwright-report
+tsconfig.tsbuildinfo
+.venv
+__pycache__
+.pytest_cache

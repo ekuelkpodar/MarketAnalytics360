@@ -1,0 +1,1710 @@
+naics_2022,isic_4,part_of_naics,part_of_isic,note
+111110,0111,false,true,
+111120,0111,false,true,
+111130,0111,false,true,
+111140,0111,false,true,
+111150,0111,false,true,
+111160,0112,false,false,
+111191,0111,false,true,
+111199,0111,false,true,
+111211,0113,false,true,
+111219,0113,true,true,"except kale, mangold wurzel, and pepper farming"
+111219,0119,true,true,"kale, mangold wurzel, etc. farming"
+111219,0128,true,true,"pepper farming (e.g., bell, chili, red, green)"
+111310,0123,false,true,
+111320,0123,false,true,
+111331,0124,false,true,
+111332,0121,false,false,
+111333,0125,false,true,
+111334,0125,false,true,
+111335,0125,true,true,except nuts used chiefly for oil extraction
+111335,0126,true,true,nuts used chiefly for oil extraction including tung nuts
+111336,012,false,true,
+111339,0122,true,true,banana and other tropical or subtropical fruit farming
+111339,0124,true,true,"growing of apricots, peaches, cherries and other stone or pome fruits"
+111339,0125,true,true,other noncitrus fruit seed growing
+111339,0126,true,true,growing of olives and coconuts and other oleaginous fruits
+111339,0127,true,true,growing coffee
+111411,0113,false,true,
+111419,0113,true,true,"growing melons, vegetables, etc. under cover"
+111419,0122,true,true,tropical and subtropical fruit grown under cover
+111419,0128,true,true,herbs and ginseng grown under cover
+111421,0129,true,true,short rotation tree farming (such as Christmas trees)
+111421,0130,true,false,except short rotation tree farming (such as Christmas tree farms)
+111422,0119,false,true,
+111910,0115,false,false,
+111920,0116,false,true,
+111930,0114,false,false,
+111940,0119,false,true,
+111991,0113,false,true,
+111992,0111,false,true,
+111998,0111,true,true,"field crops, n.e.c.; and combinations of grains, cereal crops, and other similar crops"
+111998,0116,true,true,"sisal, abaca, and other textile fibers"
+111998,012,true,true,"ISIC group level link - combinations of fruit, nut, beverage and spice crops, based on primary"
+111998,0127,true,true,tea and mate growing
+111998,0128,true,true,spice crop production
+111998,0129,true,true,natural rubber latex; growing maple trees for the harvest of maple sap
+111998,0150,true,true,"combinations of crops, livestock, and animal specialties (primarily but less than 66% crops)"
+111998,0230,true,true,gathering maple sap in the wild
+111998,1072,true,true,maple sugars and syrups produced in a separate central facility
+112111,0141,false,true,
+112112,0141,false,true,
+112120,0141,false,true,
+112130,0141,false,true,null set for U.S.
+112210,0145,false,false,
+112310,0146,false,true,
+112320,0146,false,true,
+112330,0146,false,true,
+112340,0146,false,true,
+112390,0146,true,true,"except emu, ostriches"
+112390,0149,true,true,"emu, ostriches"
+112410,0144,false,true,
+112420,0144,false,true,
+112511,0321,true,true,saltwater finfish farming and hatcheries
+112511,0322,true,true,freshwater finfish farming and hatcheries
+112512,0321,true,true,saltwater shellfish farming including production of cultured pearls
+112512,0322,true,true,freshwater shellfish farming
+112519,0321,true,true,"saltwater alligator, frog, algae, seaweed, turtle, worm, snake, and other animal aquaculture n.e.c."
+112519,0322,true,true,"freshwater alligator, frog, algae, seaweed, turtle, worm, snake and other animal aquaculture n.e.c."
+112910,0149,false,true,
+112920,0142,false,false,
+112930,0149,false,true,
+112990,014,true,false,"ISIC group level link - other general livestock farms including combinations of animals, such as horses, asses, mules, cattle, sheep and goats"
+112990,0143,true,false,camels and camelids
+112990,0149,true,true,"other animal farms including cats, crickets and other insects, dogs, pet birds"
+112990,0150,true,true,"combinations of crops, livestock, and animal specialties (primarily but less than 66% livestock)"
+113110,0210,false,true,operating timber tracts
+113210,0210,true,true,except gathering forest products in the wild
+113210,0230,true,true,gathering forest products in the wild
+113310,0220,true,false,except separate log hauling in the forest and production of wood chips in the forest
+113310,0240,true,true,separate log hauling in the forest without logging
+113310,1610,true,true,"production of wood chips in the forest, portable chipper mills"
+114111,0311,true,true,marine finfish fishing
+114111,0312,true,true,freshwater finfish fishing
+114112,0311,true,true,marine shellfish fishing
+114112,0312,true,true,freshwater shellfish fishing
+114119,0311,true,true,"saltwater seaweed gathering, sponge gathering, and catching turtles and frogs in the wild"
+114119,0312,true,true,"freshwater seaweed gathering, sponge gathering, and catching turtles and frogs in the wild"
+114210,0170,false,false,
+115111,0163,false,true,
+115112,0161,false,true,
+115113,0161,false,true,
+115114,0163,true,true,except seed processing
+115114,0164,true,false,seed processing
+115115,0161,false,true,
+115116,0161,true,true,crop farm management services - running a farm on a contract or fee basis
+115116,0162,true,true,animal farm management services - running a farm on a contract or fee basis
+115210,0162,true,true,except vaccinating livestock not performed by veterinarians
+115210,7500,true,true,vaccinating livestock not performed by veterinarians
+115310,0240,false,true,
+211120,0610,false,false,
+211130,0510,true,true,liquefying and extracting coal
+211130,0620,true,false,extraction of natural gas and natural gas liquids
+212114,0510,true,true,anthracite surface mining and/or beneficiating
+212114,0520,true,true,bituminous coal and lignite surface mining and/or beneficiating
+212115,0510,true,true,anthracite underground mining and beneficiating
+212115,0520,true,true,bituminous coal underground mining and beneficiating
+212210,0710,false,false,
+212220,0729,false,true,
+212230,0729,false,true,
+212290,0721,true,false,"uranium, radium, and thorium ore mining and/or beneficiating"
+212290,0729,true,true,"except uranium, radium, and thorium ore mining and/or beneficiating"
+212311,0810,false,true,
+212312,0810,true,true,except quarrying or mining marl
+212312,0891,true,true,quarrying or mining marl
+212313,0810,false,true,
+212319,0810,false,true,
+212321,0810,false,true,
+212322,0810,false,true,
+212323,0810,true,true,except quarrying or mining non-clay ceramic and refractory minerals
+212323,0899,true,true,"quarrying or mining ceramic and refractory minerals, except clays and bentonite"
+212390,0810,true,true,"quarrying or mining other crushed stone including anhydrite, pulpstone, millstone, grindstone, gypsum, alabaster, and pulpstone"
+212390,0891,true,true,"quarrying or mining potash, soda, borate, phosphate rock, lepidolite (lithium mineral), cryolite, meerschaum, and other chemical and fertilizer minerals, except salt extraction or evaporation of brine to obtain salt"
+212390,0892,true,false,"peat mining, digging or beneficiating in combination with mining"
+212390,0893,true,true,salt extraction and/or beneficiating or evaporation of brine to obtain salt
+212390,0899,true,true,"quarrying or mining abrasives, bitumen, natural asphalt, gem stones, mica, graphite, and other nonmetallic minerals n.e.c."
+213111,0910,false,true,
+213112,0910,false,true,
+213113,0990,true,true,except overburden removal for coal mining
+213113,4312,true,true,"overburden removal for coal mining, performed on a contract or fee basis"
+213114,0990,true,true,except overburden removal for metal mining
+213114,4312,true,true,"overburden removal for ferrous metal mining, performed on a contract or fee basis"
+213115,0990,true,true,except overburden removal for nonmetallic mineral mining
+213115,4312,true,true,"overburden removal for nonmetallic mining, performed on a contract or fee basis"
+221111,3510,false,true,
+221112,3510,false,true,
+221113,3510,false,true,
+221114,3510,false,true,
+221115,3510,false,true,
+221116,3510,false,true,
+221117,3510,false,true,
+221118,3510,false,true,
+221121,3510,false,true,
+221122,3510,false,true,
+221210,3520,false,false,
+221310,3600,true,false,except long distance water pipelines
+221310,4930,true,true,water pipelines (long distance)
+221320,3700,false,true,
+221330,3530,false,true,
+236115,4100,false,true,
+236116,4100,false,true,
+236117,4100,false,true,
+236118,4100,false,true,
+236210,4100,true,true,except chemical plant and industrial oven construction
+236210,4290,true,true,chemical plant construction
+236210,4390,true,true,industrial oven construction
+236220,4100,true,true,except stadium construction
+236220,4290,true,true,stadium construction
+237110,4220,false,true,
+237120,4220,true,true,except refinery construction
+237120,4290,true,true,refinery construction
+237130,4220,false,true,
+237210,4290,false,true,
+237310,4210,true,true,except traffic signaling and highway lighting installation contractors
+237310,4321,true,true,traffic signaling and lighting installation contractors (if they are specialized in this activity only)
+237990,4210,true,true,"construction of tunnels, subways, and railroads"
+237990,4220,true,true,construction of hydroelectric generating facilities
+237990,4290,true,true,"marine construction projects, ski lift construction, outdoor recreational facility construction including athletic fields, golf courses, playgrounds, tennis courts, and similar"
+237990,4312,true,true,"microtunneling (horizontal drilling to install cables, conduit, drains, and similar), drainage projects (such as urban storm water runoff control systems), soil stabilization using anchored earth procedures"
+238110,4390,false,true,
+238120,4390,false,true,
+238130,4390,false,true,
+238140,4330,true,true,glass block and stucco installation contractors
+238140,4390,true,true,except glass block and stucco installation contractors
+238150,4330,false,true,
+238160,4390,false,true,
+238170,4390,false,true,
+238190,4390,false,true,
+238210,4321,false,true,
+238220,3320,true,true,industrial furnace and power boiler installation
+238220,4322,true,false,"except boiler chipping, cleaning, and scaling; industrial furnace and power boiler installation; chimney liner installation"
+238220,4390,true,true,chimney liner installation
+238220,8129,true,true,"boiler chipping, cleaning, and scaling"
+238290,331,true,false,"ISIC group level link - servicing, repair and maintenance of miscellaneous building equipment performed by millwrights and machine rigging contractors"
+238290,3320,true,true,installation of industrial machinery and equipment by specialty contractors
+238290,4321,true,true,installation of residential satellite dishes
+238290,4329,true,true,"except repair and maintenance of miscellaneous building equipment, installation of industrial machinery and equipment by specialty contractors, and installation of satellite dishes"
+238310,4329,true,true,"soundproofing and building insulation contractors (wall cavity, attic, for example)"
+238310,4330,true,true,fireproof flooring construction contractors; except soundproofing and building insulation and other fireproofing contractors
+238310,4390,true,true,building fireproofing contractors
+238320,4330,false,true,
+238330,4330,false,true,
+238340,4330,false,true,
+238350,4330,false,true,
+238390,4330,true,true,"except waterproofing, damp proofing, bathtub refinishing and installation of custom sheet metal work fabricated on site"
+238390,4390,true,true,"waterproofing, damp proofing, bathtub refinishing and installation of custom sheet metal work fabricated on site"
+238910,4311,true,false,demolition of buildings and other structures
+238910,4312,true,true,"except demolition, septic and cess pool installation, pile driving and rental of construction equipment (except bulldozers) with operator"
+238910,4390,true,true,"septic tank and cess pool installation, pile driving, rental of construction equipment (except bulldozers) with operator"
+238990,4210,true,true,"construction of interlocking block walkways, driveways, patios, etc."
+238990,4390,true,true,"except construction of interlocking block walkways, driveways, patios, etc."
+311111,1080,false,true,
+311119,1080,false,true,
+311211,1030,true,true,potato flour
+311211,1061,true,true,except potato flour
+311212,1061,false,true,
+311213,1103,false,true,
+311221,1040,true,true,"vegetable oils (except corn), margarine, and other edible and inedible oils produced by wet milling"
+311221,1062,true,true,"wet corn milling, starches, and starch products"
+311224,1040,false,true,
+311225,1040,true,true,except corn oil made from purchased oil
+311225,1062,true,true,corn oil made from purchased oil
+311230,1061,false,true,
+311313,1072,false,true,
+311314,1072,false,true,
+311340,1073,false,true,
+311351,1073,false,true,
+311352,1073,false,true,
+311411,1030,false,true,
+311412,1071,true,true,"frozen french toast, waffles, and pancakes"
+311412,1074,true,true,frozen pasta (plain)
+311412,1075,true,true,"except frozen french toast and waffles, frozen soup, and frozen nondairy whipped topping"
+311412,1079,true,true,"frozen soup, frozen nondairy whipped topping"
+311421,1030,true,true,except catsup and similar tomato sauces
+311421,1079,true,true,catsup and similar tomato sauces
+311422,1074,true,true,canned pasta (plain)
+311422,1075,true,true,"except canned pasta, canned soups, and canned baby foods"
+311422,1079,true,true,"canned soups, canned baby foods"
+311423,1030,true,true,except soup mixes
+311423,1079,true,true,soup mixes
+311511,1050,true,true,except nondairy milk substitutes
+311511,1079,true,true,nondairy milk substitutes
+311512,1050,false,true,
+311513,1050,true,true,except imitation or substitute cheese products
+311513,1079,true,true,imitation or substitute cheese products
+311514,1050,true,true,except infant formula and dietary drinks (dairy and nondairy)
+311514,1079,true,true,"infant formula, dietary drinks (dairy and nondairy)"
+311520,1050,false,true,
+311611,1010,false,true,
+311612,1010,true,true,except meat extracts made from purchased carcasses
+311612,1079,true,true,meat extracts made from purchased carcasses
+311613,1010,false,true,
+311615,1010,false,true,
+311710,0311,true,true,"gathering and processing of seafood into fresh, frozen, or canned seafood in factory ships (i.e. factory ships that also fish)"
+311710,1010,true,true,whale slaughtering and processing
+311710,1020,true,false,"except soups, chowders, stews, broth, fish oils, whale slaughtering and processing, or the combined gathering and processing of seafood into fresh, frozen, or canned seafood in factory ships (i.e. factory ships that also fish)"
+311710,1040,true,true,frozen or canned fish oils
+311710,1075,true,true,"seafood dinners and stews - canned, or prepared and packaged"
+311710,1079,true,true,"seafood soups, chowders, and broth"
+311811,1071,false,true,
+311812,1071,false,true,
+311813,1071,false,true,
+311821,1071,false,true,
+311824,1061,true,true,except plain dry pasta and dried pasta mixed with other ingredients to make a dish when the pasta is made in the same establishment
+311824,1074,true,true,plain dry pasta
+311824,1075,true,true,dried pasta mixed with other ingredients to make a dish when the pasta is made in the same establishment
+311830,1071,false,true,
+311911,1030,false,true,
+311919,1030,true,true,potato chips and potato snacks
+311919,1071,true,true,except potato chips and potato snacks
+311920,1079,false,true,
+311930,1030,true,true,fruit juice based flavoring syrups and concentrates
+311930,1079,true,true,except fruit juice based flavoring syrups and concentrates
+311941,1030,true,true,"apple cider, non-alcoholic"
+311941,1079,true,true,except non-alcoholic apple cider
+311942,1030,true,true,fruit and fruit juice extracts
+311942,1079,true,true,except fruit and fruit juice extracts
+311991,1030,true,true,"cole slaw, fresh cut or peeled potatoes and tofu"
+311991,1074,true,true,fresh pasta
+311991,1079,true,true,"except cole slaw, fresh cut or peeled potatoes, tofu, and fresh pasta"
+311999,1030,true,true,fresh cut or peeled fruits and vegetables
+311999,1075,true,true,fried noodles and dried pasta dish mixes made entirely of purchased dried ingredients
+311999,1079,true,true,"except fresh cut or peeled fruits and vegetables, fried noodles, and dried pasta dish mixes made entirely from purchased dried ingredients"
+312111,1104,false,true,
+312112,1104,false,true,
+312113,3530,false,true,
+312120,1103,false,true,
+312130,1101,true,true,brandies and fruit spirits
+312130,1102,true,false,except brandies and fruit spirits
+312140,1101,true,true,except potable ethyl alcohol
+312140,2011,true,true,potable ethyl alcohol
+312230,1200,false,false,
+313110,1311,false,true,
+313210,1312,false,false,
+313220,1399,false,true,
+313230,1399,false,true,
+313240,1391,true,false,"knitted and crocheted fabrics and knit lace, except finishing"
+313240,1399,true,true,"lace and lace products except knit lace, except finishing"
+313310,1311,true,true,preparation of fibers
+313310,1313,true,true,except preparation of fibers
+313320,1313,true,true,except rubberized fabric
+313320,2219,true,true,rubberized fabric
+314110,1393,false,true,
+314120,1392,true,true,except plastics shower curtains and tablecloths made from purchased materials
+314120,2220,true,true,plastics shower curtains and tablecloths made from purchased materials
+314910,1392,true,true,except plastics blanket bags
+314910,1512,true,true,plastics blanket bags - sewn
+314910,2220,true,true,plastics blanket bags - heat seamed
+314994,1394,true,true,except tire cord and tire fabric
+314994,1399,true,true,tire cord and tire fabric
+314999,1311,true,true,processing textile mill waste
+314999,1313,true,true,"embroidery, decorative stitching, dyeing, etc. on textile articles and apparel"
+314999,1392,true,true,"miscellaneous textile products, such as dust cloths, sleeping bags, etc."
+314999,1393,true,true,"rug binding for the trade and carpet cutting, carpets made from purchased fabric"
+314999,1394,true,true,knotted rope net products made from purchased rope
+314999,1399,true,true,"bats, batting, upholstery filling, textile fire hose, and similar industrial textile products; powder puffs and mitts"
+314999,1410,true,true,cloth diapers
+315120,1430,false,false,
+315210,1410,true,true,"cut and sew contractors for apparel and apparel accessories, except for fur apparel and fur scarves, gloves and mittens"
+315210,1420,true,true,"cut and sew contractors for fur apparel and fur apparel accessories, except hats"
+315250,1410,true,true,"cut and sew manufacturing (except contractors) of apparel and apparel accessories, except for fur apparel and fur scarves, gloves, and mittens"
+315250,1420,true,true,"cut and sew manufacturing (except contractors) of fur apparel and fur apparel accessories, except hats"
+315990,1399,true,true,"hat, cap, apparel, umbrella, and similar trimmings made from purchased fabrics"
+315990,1410,true,true,"except fur scarves, gloves, and mittens; rubber bathing caps and aprons; and hat, cap, umbrella, and similar trimmings made from purchased fabrics"
+315990,1420,true,true,"fur scarves, gloves, and mittens"
+315990,2219,true,true,rubber bathing caps and aprons
+316110,1511,false,false,
+316210,1520,false,true,
+316990,1410,true,true,leather industrial work accessories; protective leather garments
+316990,1512,true,true,"except leather footwear cut stock (uppers, soles, etc.)"
+316990,1520,true,true,"leather footwear cut stock (uppers, soles, etc.)"
+321113,1610,true,true,except shingles and shakes made in sawmills
+321113,1622,true,true,shingles and shakes made in sawmills
+321114,1610,false,true,
+321211,1621,false,true,
+321212,1621,false,true,
+321215,1621,true,true,laminated veneer lumber (LVL) and similar
+321215,1622,true,true,except laminated veneer lumber (LVL) and similar
+321219,1621,false,true,
+321911,1622,false,true,
+321912,1610,true,true,"cutting, resawing, or planing lumber initially cut in other locations"
+321912,1622,true,true,"dimension lumber (i.e. building lumber or solid wood structural members) made by cutting, resawing, or planing purchased rough lumber"
+321912,1629,true,true,blocks for the manufacture of smoking pipes
+321918,1610,true,true,unassembled wood flooring
+321918,1622,true,true,except unassembled wood flooring
+321920,1623,true,true,except wooden jewelry boxes
+321920,1629,true,true,"jewelry boxes, wood or part wood"
+321991,1622,false,true,
+321992,1622,false,true,
+321999,1610,true,true,"excelsior, wood wool, kiln drying of lumber"
+321999,1623,true,true,wooden cable reels (cable drums)
+321999,1629,true,true,"except excelsior, wood wool, kiln drying of lumber, cable drums, plastic shoe lasts, and furniture"
+321999,2220,true,true,plastic shoe lasts
+321999,3100,true,true,"wood television, radio, and sewing machine cabinets"
+322110,1701,false,true,
+322120,1701,true,true,paper and newsprint made in paper mills
+322120,1702,true,true,"corrugated paper, corrugated paperboard, and containers of paper and paperboard made in paper mills"
+322120,1709,true,true,other articles of paper made in paper mills
+322120,2399,true,true,tar paper made in paper mills
+322130,1701,true,true,paperboard made in paperboard mills
+322130,1702,true,true,corrugated paperboard and containers of paper and paperboard made in paperboard mills
+322130,1709,true,true,other articles of paper made in paperboard mills
+322211,1702,false,true,
+322212,1702,false,true,
+322219,1702,true,true,"except cones, bobbins, spools, paper cups, dishes, straws, etc. made from purchased paper or paperboard"
+322219,1709,true,true,"cones, bobbins, spools, paper cups, dishes, straws, etc. made from purchased paper or paperboard"
+322220,1399,true,true,pressure-sensitive cloth tape
+322220,1701,true,true,"laminating purchased foil and purchased paper, paper as primary component; coating and laminating paper for other than packaging uses; coating purchased paperboard"
+322220,1702,true,true,except foil bags
+322220,1709,true,true,"labels, gummed stock (including printing done at the same establishment), wallpaper, paper pressure sensitive tape, and chipboard, coated or laminated, made from purchased paperboard"
+322220,2220,true,true,"vinyl wallpaper, plastic wallpaper, plastics self-adhesive tape"
+322220,2420,true,true,"aluminum foil laminates made from purchased aluminum, foil as primary component; precious metal foil laminates made from purchased foil; laminating purchased foil and paper for packaging uses, foil as primary component"
+322220,2599,true,true,foil bags
+322230,1709,false,true,
+322291,1709,false,true,
+322299,1701,true,true,crepe paper (or crinkling paper) made from purchased paper
+322299,1702,true,true,die-cut paper products (except office use) made from purchased paper or paperboard
+322299,1709,true,true,except crepe paper and die-cut paper products (except office use) made from purchased paper
+323111,1709,true,true,"except printing only of looseleaf fillers, looseleaf binding fittings, and quick printing combined with (primary) photocopy services"
+323111,1811,true,true,"lithographic, gravure, flexographic, digital, quick, and other commercial printing, except screen and books; printing manifold business forms and looseleaf fillers"
+323111,2599,true,true,looseleaf binding fittings
+323111,8219,true,true,"quick printing combined with photocopy services, photocopy primary"
+323113,1313,true,true,"screen printing on made up textile products, including apparel"
+323113,1811,true,true,except screen printing on made up textile products and apparel
+323117,1811,false,true,
+323120,1812,false,false,
+324110,1920,false,true,
+324121,2399,false,true,
+324122,2399,false,true,
+324191,1920,false,true,
+324199,1629,true,true,fire logs made of pressed wood and purchased refined petroleum binders
+324199,1910,true,true,"coke oven products, such as coke, gasses, tar"
+324199,1920,true,true,except coke oven products and fire logs made of pressed wood with purchased petroleum binders
+325110,1920,true,true,manufacture of paraffin and similar from purchased refined petroleum in petrochemical plants
+325110,2011,true,true,except manufacture of paraffin and similar from purchased refined petroleum in petrochemical plants
+325120,2011,false,true,
+325130,2011,false,true,
+325180,2011,true,true,"except ammonium chloride and other ammonium compounds not specified elsewhere, potassium nitrate, etc."
+325180,2012,true,true,"ammonium chloride and other ammonium compounds not specified elsewhere, potassium nitrate, etc."
+325193,2011,false,true,
+325194,1910,true,true,coal tar distillates
+325194,2011,true,true,except prepared water pigments for finishing leather and coal tar distillates
+325194,2022,true,true,prepared water pigments for finishing leather
+325199,2011,true,true,"except synthetic plasticizer compounds, synthetic accelerators, synthetic essential oils, naphthenic acid soaps, and salicylic acid (nonmedicinal)"
+325199,2029,true,true,"synthetic plasticizer compounds, synthetic accelerators, synthetic essential oils, naphthenic acid soaps"
+325199,2100,true,true,salicylic acid (nonmedicinal)
+325211,2013,false,true,
+325212,2013,false,true,
+325220,2030,true,false,except cellophane film or sheet
+325220,2220,true,true,cellophane film or sheet
+325311,2012,false,true,
+325312,2011,true,true,phosphoric acid
+325312,2012,true,true,except phosphoric acid
+325314,2012,false,true,
+325315,3821,false,true,
+325320,2021,false,true,
+325411,2100,false,true,
+325412,2100,false,true,
+325413,2029,true,true,diagnostic reagents
+325413,2100,true,true,except diagnostic reagents
+325414,2100,false,true,
+325510,2022,false,true,
+325520,2022,true,true,except glues
+325520,2029,true,true,glues
+325611,2023,false,true,
+325612,2011,true,true,household lye
+325612,2021,true,true,household and industrial disinfectants
+325612,2023,true,true,"except household and industrial disinfectants, household lye, and laundry starch"
+325612,2029,true,true,laundry starch
+325613,2023,true,true,"except leather and textile finishing agents, mordants"
+325613,2029,true,true,"leather and textile finishing agents, mordants"
+325620,2023,false,true,
+325910,2022,false,true,
+325920,2029,false,true,
+325991,2013,false,true,
+325992,2029,true,true,except toner cartridges
+325992,2817,true,true,toner cartridges
+325998,2011,true,true,distilled water
+325998,2022,true,true,textile dye preparations and other household dye or tinting preparations (except hair)
+325998,2023,true,true,incense and engine degreasers
+325998,2029,true,true,"except distilled water, textile dye preparations, household dye (except hair) drilling mud compounds, and aerosol packaging"
+325998,2399,true,true,drilling mud compounds
+325998,8292,true,true,aerosol packaging
+326111,2220,false,true,
+326112,2220,false,true,
+326113,2220,false,true,
+326121,2220,false,true,
+326122,2220,false,true,
+326130,2220,false,true,
+326140,2220,false,true,
+326150,2220,false,true,
+326160,2220,false,true,
+326191,2220,false,true,
+326199,2220,true,true,except plastics air cargo containers and plastics countertops not fabricated at the site of construction
+326199,2920,true,true,plastics air cargo containers
+326199,3100,true,true,"plastics countertops, not fabricated at the construction site"
+326211,2211,true,true,except rubber tire repair materials
+326211,2219,true,true,rubber tire repair materials
+326212,2211,false,true,
+326220,2219,true,true,except plastics hose and belting
+326220,2220,true,true,plastics (reinforced) hose and belting
+326291,2219,false,true,
+326299,2219,false,true,
+327110,2392,true,true,ceramic plumbing fixtures
+327110,2393,true,false,except ceramic plumbing fixtures
+327120,2391,true,false,refractory ceramic products
+327120,2392,true,true,"except refractory ceramic products, adobe bricks and similar articles of fibre cement"
+327120,2395,true,true,adobe bricks and similar articles of fibre cement
+327211,2310,false,true,
+327212,2310,false,true,
+327213,2310,false,true,
+327215,2310,false,true,
+327310,2394,false,true,
+327320,2395,false,true,
+327331,2395,false,true,
+327332,2395,false,true,
+327390,2395,false,true,
+327410,2394,false,true,
+327420,2394,true,true,gypsum plaster
+327420,2395,true,true,except gypsum plaster
+327910,2399,false,true,
+327991,2396,false,false,
+327992,2399,false,true,
+327993,2310,true,true,fiberglass insulation products
+327993,2399,true,true,except fiberglass insulation products
+327999,2395,true,true,"dry mix mortar, dry mix concrete, stucco, and asbestos cement products"
+327999,2399,true,true,"except dry mix mortar, dry mix concrete, stucco, asbestos cement products, and manufacturing/working but not setting synthetic precious or semiprecious stones for jewelry uses"
+327999,3211,true,true,manufacturing and working but not setting synthetic precious or semiprecious stones for jewelry uses
+331110,2410,false,true,
+331210,2431,false,true,
+331221,2410,false,true,
+331222,2410,true,true,drawing steel wire from purchased steel
+331222,2599,true,true,"wire products except steel wire, steel wire shopping carts made in drawing plants, and insulated steel wire to be used as a conductor"
+331222,2732,true,true,"insulated steel cable capable of being used as a conductor, made in steel wire drawing plants"
+331222,3099,true,true,shopping carts made in wire drawing plants
+331313,2420,false,true,
+331314,2420,false,true,
+331315,2420,false,true,
+331318,2420,true,true,except aluminum wire products made in drawing plants and insulated aluminum wire capable of being used as a conductor made in drawing plants
+331318,2599,true,true,aluminum wire products made in drawing plants
+331318,2732,true,true,"insulated aluminum wire capable of being used as a conductor, made in wire drawing plants"
+331410,2420,false,true,
+331420,2420,true,true,"drawing copper wire from purchased wire, except copper mechanical wire products made in drawing mills"
+331420,2599,true,true,"copper mechanical wire products made in drawing mills, except drawing copper wire from purchased wire and drawing and insulating copper wire capable of being used as a conductor"
+331420,2732,true,true,insulated copper wire made in integrated secondary smelting and drawing plants or made from purchased copper in drawing plants
+331491,2420,true,true,except other nonferrous wire products made in drawing plants
+331491,2599,true,true,other nonferrous wire products made in drawing plants
+331492,2420,false,true,
+331511,2431,true,true,except iron rolling mill rolls and steel ingot molds
+331511,2823,true,true,iron rolling mill rolls and steel ingot molds
+331512,2431,false,true,
+331513,2431,false,true,
+331523,2432,false,true,
+331524,2432,false,true,
+331529,2432,false,true,
+332111,2591,false,true,
+332112,2591,false,true,
+332114,2591,false,true,
+332117,2591,false,true,
+332119,2591,true,true,metal stamping
+332119,2599,true,true,except metal stamping
+332215,2593,true,true,metal kitchen cutlery
+332215,2599,true,true,except kitchen cutlery and hand sieves
+332215,3290,true,true,kitchen hand sieves
+332216,2593,true,true,"except electric soldering irons, mechanical jacks, machinists' precision tools, and non-powered lawn mowers"
+332216,2790,true,true,electric hand held soldering irons and soldering guns
+332216,2816,true,true,jacks (except hydraulic and pneumatic)
+332216,2819,true,true,"levels, tape measures and similar hand tools, machinists' precision tools (except optical)"
+332216,2821,true,true,"non-powered lawn mowers (e.g., rotary push mowers)"
+332311,2511,false,true,
+332312,2511,true,true,except prefabricated ship and boat sections
+332312,3011,true,true,prefabricated ship and barge sections
+332312,3012,true,true,prefabricated boat sections
+332313,2511,true,true,"except platework containers, such as hoppers over 300 liters, reactor containment vessels, laminated crane hooks, ladle bails, and metal plate buoys"
+332313,2512,true,true,"metal platework containers over 300 liters, such as hoppers"
+332313,2513,true,true,"platework for nuclear reactors, such as reactor containment vessels"
+332313,2816,true,true,laminated crane hooks
+332313,2823,true,true,ladle bails
+332313,3011,true,true,fabricated metal plate buoys
+332321,2511,false,true,
+332322,2511,true,true,except sheet metal countertops not fabricated at the site of construction
+332322,2599,true,true,sheet metal countertops not fabricated at the site of construction
+332323,2511,true,true,except chain ladders
+332323,2599,true,true,chain ladders
+332410,2513,true,true,except heat exchangers
+332410,2819,true,true,heat exchangers
+332420,2512,true,true,"except autoclaves, fractioning columns, gas absorbers, ladles, annealing pots, smelting pots, retorts, and metal containers for one or more modes of transportation"
+332420,2819,true,true,"industrial autoclaves, fractioning columns, gas absorbers"
+332420,2823,true,true,"ladles, annealing pots, smelting pots, retorts, etc. for metallurgy"
+332420,2920,true,true,heavy gauge containers for one or more modes of transportation including tanks for tanker trailers
+332431,2599,false,true,
+332439,2512,true,true,"light gauge containers over 300 liters, such as hoppers and bins"
+332439,2599,true,true,except light gauge containers over 300 liters and light gauge metal air cargo containers
+332439,2920,true,true,"air cargo containers, light gauge metal"
+332510,2593,false,true,
+332613,2599,false,true,
+332618,2599,true,true,except hand sieves
+332618,3290,true,true,"hand sieves, except kitchen"
+332710,2592,false,true,
+332721,2599,false,true,
+332722,2599,false,true,
+332811,2592,false,true,
+332812,2592,false,true,
+332813,2592,false,true,
+332911,2813,false,true,
+332912,2410,true,true,ferrous fluid power hose fittings made from purchased ferrous materials
+332912,2420,true,true,fluid power hose fittings made from purchased nonferrous metal
+332912,2812,true,true,except ferrous and nonferrous fluid power hose fittings
+332913,2220,true,true,plastics plumbing fixture fittings and trim
+332913,2420,true,true,"copper pipe fittings (such as copper elbows, unions, and compression fittings)"
+332913,2813,true,true,except plastics plumbing fixture fittings and trim and copper pipe fittings
+332919,2410,true,true,"flanges, unions, and other pipe fittings made from purchased pipe"
+332919,2813,true,true,"aerosol valves, hose nozzles (fire and garden), inline plumbing and heating valves (stops, cut-off etc.)"
+332919,2819,true,true,lawn sprinklers
+332991,2814,false,true,
+332992,1709,true,true,ammunition wads
+332992,2029,true,true,small arms percussion caps and primers
+332992,2520,true,true,"except ammunition wads, percussion caps and primers"
+332993,2029,true,true,"detonators, fuses, and primers for ammunition"
+332993,2520,true,true,"except detonators, fuses and primers"
+332994,2520,false,true,
+332996,2410,true,true,"fabricated metal pipe fittings made from purchased pipe, steel"
+332996,2420,true,true,pipe and pipe fittings made from purchased other nonferrous metal pipe
+332999,2023,true,true,soap impregnated metal scouring pads
+332999,2420,true,true,miscellaneous nonferrous metal foil made from purchased foil
+332999,2593,true,true,"saddlery parts, horse bits, shower rods, metal car seals and hand bellows"
+332999,2599,true,true,"except soap impregnated scouring pads, nonferrous metal foils, precious metal foils, hand bellows, horse bits, saddlery parts, and shower rods"
+333111,2813,true,true,farm type windmills
+333111,2818,true,true,electric hand held animal hair clippers
+333111,2821,true,true,"except cotton ginning machinery, farm type windmills, electric hand held animal hair clippers, and crop dryers, cream separators and similar of the type used on farms"
+333111,2825,true,true,"crop dryers, cream separators, etc. of the type used on farms (not the type used in food processing factories)"
+333111,2826,true,true,cotton ginning machinery
+333112,2818,true,true,"powered hand tools for lawn and garden use, such as hedge trimmers and blowers"
+333112,2821,true,true,except powered hand tools for lawn and garden use and garden wagons
+333112,3099,true,true,garden wagons
+333120,2593,true,true,construction and surface mining drill bits
+333120,2816,true,true,construction cranes
+333120,2818,true,true,hand held construction drilling equipment
+333120,2819,true,true,highway line painting equipment (spraying equipment)
+333120,2821,true,true,logging machinery
+333120,2824,true,true,"except logging machinery, highway lane painting equipment, hand held construction drills, construction cranes, and bits for construction and surface mining drills"
+333131,2593,true,true,underground mining drill bits
+333131,2816,true,true,rotary rail car dumpers
+333131,2818,true,true,hand held portable rock drills
+333131,2824,true,true,"except mining rail cars, portable rock drills, rotary rail car dumpers, and underground mining drill bits"
+333131,3020,true,true,mining rail cars
+333132,2824,false,true,
+333241,2819,true,true,beverage distilling machinery
+333241,2825,true,true,except beverage distilling machinery
+333242,2829,false,true,
+333243,2821,true,true,"log debarking machinery, log splitters, and similar"
+333243,2822,true,true,woodworking machinery and machine tools
+333243,2829,true,true,"except log debarking machinery, log splitters, and woodworking machinery and machine tools"
+333248,2815,true,true,cement kilns and chemical kilns
+333248,2819,true,true,calendering machinery for textiles and distilling equipment (except beverage and laboratory types)
+333248,2822,true,true,"hard plastic and hard rubber working machinery, electroplating machinery, and other tools for working stone, glass etc."
+333248,2823,true,true,metal casting machinery (except die-casting)
+333248,2825,true,true,"tobacco processing machinery, including cigarette making machines"
+333248,2826,true,true,"textile making and printing machinery, domestic and industrial sewing machines, and leather working machinery; except calendering machinery for textiles"
+333248,2829,true,true,"except hard plastic and hard rubber working machinery, textile making and printing machinery, domestic and industrial sewing machines, leather working machinery, tobacco processing machinery, metal casting machinery, electroplating machinery, cement and chemical kilns, calendering machinery for textiles, and distilling apparatus (except beverage and laboratory types)"
+333248,3250,true,true,laboratory distilling apparatus
+333310,2670,true,false,"optical instruments and photographic equipment, except blueprinting and photocopying equipment"
+333310,2790,true,true,electrical teaching machines (except flight simulators)
+333310,2817,true,true,"office machinery, including blueprinting and photocopying equipment"
+333310,2819,true,true,"except electrical teaching machines, office machinery, brake service machinery, commercial floor sanding machines, commercial food service equipment, commercial laundry machinery, car washing machinery, wheel alignment and tire balancing equipment, carnival and amusement park rides, commercial and industrial floor and carpet cleaning machines, type specific flight simulators, and mechanical carpet sweepers"
+333310,2822,true,true,"brake service machinery, such as drum or disc turning machines, and commercial floor sanding machines (except hand-held)"
+333310,2825,true,true,"commercial and service industry food processing equipment (restaurant, hotel, or catering type)"
+333310,2826,true,true,commercial laundry machinery
+333310,2829,true,true,"car washing machinery, wheel alignment and tire balancing equipment, carnival and amusement park rides, shooting galleries, roundabouts, and commercial and industrial floor and carpet cleaning machines"
+333310,3030,true,true,flight simulators - type specific
+333310,3290,true,true,mechanical carpet sweepers
+333413,2819,false,true,
+333414,2512,true,true,central heating boilers and radiators
+333414,2815,true,true,except central heating boilers and radiators
+333415,2813,true,true,air-conditioning compressors
+333415,2815,true,true,forced air heating furnaces and heat pumps
+333415,2819,true,true,except separate air-conditioning compressors and forced air heating furnaces
+333511,2593,false,true,
+333514,2593,true,true,"except jigs, fixtures, and similar noncutting machine tool accessories"
+333514,2822,true,true,"jigs, fixtures, and similar machine tool accessories (noncutting)"
+333515,2593,true,true,"except noncutting accessories, such as work holders, dividing heads, and other special attachments for machine tools"
+333515,2822,true,true,"parts and accessories for the machine tools: work holders, dividing heads and other special attachments for machine tools"
+333517,2822,true,true,except die-casting machinery
+333517,2823,true,true,die-casting machinery
+333519,2822,true,true,except metalworking rolling mill and roll machinery
+333519,2823,true,true,metalworking rolling mill and roll machinery
+333611,2811,false,true,
+333612,2814,false,true,
+333613,2814,false,true,
+333618,2790,true,true,electric outboard motors
+333618,2811,true,true,"except automotive diesel engines, motorcycle engines and electric outboard boat motors"
+333618,2910,true,true,automotive diesel engines
+333618,3091,true,true,motorcycle engines
+333912,2813,true,true,"except airless paint spraying systems, manual pump sprayers"
+333912,2819,true,true,"airless paint spraying systems, manual pump sprayers"
+333914,2813,false,true,
+333921,2816,false,true,
+333922,2816,true,true,except mining conveyors
+333922,2824,true,true,mining conveyors
+333923,2816,true,true,except locomotive cranes
+333923,3020,true,true,locomotive cranes
+333924,2816,true,true,except grocery carts made from purchased wire
+333924,3099,true,true,"grocery carts made from purchased wire, and similar"
+333991,2818,true,true,except pneumatic spray guns
+333991,2819,true,true,"spray guns, pneumatic"
+333992,2599,true,true,welding rods and electrodes
+333992,2710,true,true,arc welding transformers
+333992,2790,true,true,"welding, soldering, and brazing equipment, electrical"
+333992,2819,true,true,"except electrical welding and soldering equipment, welding rods and electrodes, and arc welding transformers"
+333993,2819,false,true,
+333994,2815,false,true,
+333995,2812,false,true,
+333996,2812,false,true,
+333998,2599,true,true,"industrial bellows, weather vanes"
+333998,2651,true,true,laboratory scales and balances
+333998,2815,true,true,cremating ovens
+333998,2816,true,true,"hydraulic and pneumatic jacks, bridge and gate lifting machinery"
+333998,2819,true,true,"except industrial bellows, weather vanes, laboratory scales and balances, cremating ovens, hydraulic and pneumatic jacks, bridge and gate lifting machinery, balancing equipment (except wheel balancing equipment), aircraft carrier catapults, and laboratory centrifuges"
+333998,2829,true,true,balancing equipment (except wheel balancing) and aircraft carrier catapults
+333998,3250,true,true,laboratory centrifuges
+334111,2620,false,true,
+334112,2620,false,true,
+334118,2620,false,true,
+334210,2630,false,true,
+334220,2630,true,true,except GPS equipment and satellite manufacturing
+334220,2651,true,true,GPS equipment manufacturing
+334220,3030,true,true,satellites
+334290,2630,true,true,"except motion detectors, traffic and pedestrian signaling equipment, and electromechanical safety and traffic control equipment"
+334290,2651,true,true,motion detectors
+334290,2790,true,true,"signaling equipment, such as traffic and pedestrian signaling equipment, sirens"
+334290,3020,true,true,"electromechanical signaling, safety, and traffic control equipment (such as railroad crossing equipment)"
+334310,2640,false,true,
+334412,2610,false,true,
+334413,2610,false,true,
+334416,2610,false,true,
+334417,2610,false,true,
+334418,2610,false,true,
+334419,2610,false,true,
+334510,2660,false,true,
+334511,2651,false,true,
+334512,2651,false,true,
+334513,2651,false,true,
+334514,2651,true,true,except parking meters
+334514,2652,true,true,parking meters
+334515,2651,false,true,
+334516,2651,false,true,
+334517,2660,false,true,
+334519,2651,true,true,except watches and clocks
+334519,2652,true,true,watches and clocks
+334610,1820,true,false,except blank magnetic and optical recording media
+334610,2680,true,false,blank magnetic and optical recording media
+335131,2740,false,true,
+335132,2740,false,true,
+335139,1399,true,true,textile incandescent gas mantles
+335139,2740,true,true,except textile incandescent gas mantles and electrical flytraps without light
+335139,2790,true,true,electrical flytraps without light
+335210,2750,false,true,
+335220,2750,false,true,
+335311,2710,false,true,
+335312,2710,false,true,
+335313,2710,false,true,
+335314,2710,true,true,except electromagnetic brakes and clutches
+335314,2790,true,true,electromagnetic brakes and clutches
+335910,2720,false,false,
+335921,2731,false,false,
+335929,2732,false,true,
+335931,2733,false,true,
+335932,2733,false,true,
+335991,2399,true,true,carbon and graphite fibers and products (except electrodes and products for electrical applications)
+335991,2790,true,true,carbon and graphite electrodes and products for electrical use
+335999,2790,false,true,
+336110,2910,false,true,
+336120,2910,false,true,
+336211,2816,true,true,dump truck lifting mechanisms and tail gate loaders
+336211,2910,true,true,assembly of completed vehicles on purchased chassis (upfitters)
+336211,2920,true,true,"except assembly of completed vehicles on purchased chassis, dump truck lifting mechanisms, and fifth wheel assemblies"
+336211,2930,true,true,fifth wheel assemblies
+336212,2920,false,true,
+336213,2910,false,true,
+336214,2920,false,true,
+336310,2811,true,true,"intake and exhaust valves, pistons, and piston rings"
+336310,2813,true,true,pumps for mounting on internal combustion engines
+336310,2910,true,true,"motor vehicle engines, gasoline, new; factory rebuilding of automotive engines"
+336310,2930,true,true,"except intake and exhaust valves, pistons, piston rings, complete motor vehicle gasoline engines, and pumps for internal combustion engines"
+336320,2740,true,true,vehicular lighting fixtures
+336320,2813,true,true,electric fuel pumps
+336320,2930,true,true,except vehicular lighting fixtures and electric fuel pumps
+336330,2813,true,true,power steering pumps
+336330,2930,true,true,except power steering pumps
+336340,2399,true,true,asbestos based brake linings
+336340,2813,true,true,brake master cylinders - hydraulic pumps
+336340,2930,true,true,except asbestos based brake linings and brake master cylinders - hydraulic pumps
+336350,2399,true,true,asbestos based clutch facings
+336350,2930,true,true,except asbestos based clutch facings
+336360,1392,true,true,"automobile motor vehicle interior systems (headliners, panels), seat belts, tire covers and seat covers made from purchased fabrics"
+336360,1399,true,true,automotive trimmings
+336360,2220,true,true,plastic motor vehicle interior panels and trim
+336360,2930,true,true,motor vehicle seats
+336360,3011,true,true,ship and floating structure seats
+336360,3020,true,true,railway equipment seats
+336360,3030,true,true,aircraft seats
+336370,2591,false,true,
+336390,2813,true,true,motor vehicle air-conditioning compressors
+336390,2819,true,true,"filters, automotive type including fuel, oil, air, etc."
+336390,2930,true,true,except motor vehicle filters and motor vehicle air-conditioning compressors
+336411,3030,false,true,
+336412,2813,true,true,pumps used on aircraft engines
+336412,3030,true,true,except pumps used on aircraft engines
+336413,3030,false,true,
+336414,3030,false,true,
+336415,3030,false,true,
+336419,3030,false,true,
+336510,2910,true,true,trackless trolley buses (electric power from overhead or underground wires)
+336510,3020,true,true,except trackless trolley buses
+336611,3011,true,true,except repairs performed in a shipyard
+336611,3315,true,true,repair and maintenance performed in a shipyard
+336612,3012,false,true,
+336991,3091,true,true,"except bicycles and parts, metal tricycles"
+336991,3092,true,true,"bicycles and bicycle parts, children's metal tricycles"
+336992,3040,false,false,
+336999,2910,true,true,"except ATV, snowmobile, and golf cart parts; personal watercraft, and animal drawn vehicles"
+336999,2930,true,true,"ATV, snowmobile, and golf cart parts"
+336999,3012,true,true,personal watercraft
+336999,3099,true,true,"animal drawn wagons and buggies, vendor carts and similar"
+337110,3100,false,true,
+337121,3100,false,true,
+337122,3100,false,true,
+337126,3100,false,true,
+337127,3100,true,true,except hydraulic beauty and barber chairs
+337127,3250,true,true,hydraulic type beauty and barber chairs
+337211,3100,false,true,
+337212,3100,false,true,
+337214,3100,false,true,
+337215,1622,true,true,wood partitions (except free standing)
+337215,2220,true,true,"finished plastic furniture parts (e.g., frames)"
+337215,2511,true,true,"room partitions for floor attachment, metal"
+337215,3100,true,true,"except wood partitions, finished plastics furniture parts, and metal room partitions"
+337910,2219,true,true,rubber waterbed mattresses
+337910,2220,true,true,plastic waterbed mattresses
+337910,3100,true,true,except rubber and plastic waterbed mattresses
+337920,1392,true,true,"except wooden blinds and drapery rods, plastics shades and drapery rods, metal drapery rods, and metal shades and blinds"
+337920,1629,true,true,wooden window blinds and curtain and drapery rods and fixtures
+337920,2220,true,true,"plastic shades, blinds (e.g., miniblinds), and plastics hardware for hanging shades, blinds, and drapery"
+337920,2593,true,true,drapery and curtain rods and hardware
+337920,2599,true,true,metal blinds
+339112,3250,false,true,
+339113,2100,true,true,"surgical dressings, surgical sutures, etc., medicated"
+339113,2651,true,true,laboratory incubators
+339113,2813,true,true,laboratory pumps (vacuum pumps and similar)
+339113,3092,true,true,wheel chairs
+339113,3250,true,true,"except medicated surgical dressings, laboratory incubators, laboratory pumps, wheel chairs, protective safety clothing, and personal safety devices"
+339113,3290,true,true,protective safety clothing and personal safety devices
+339114,3250,false,true,
+339115,3250,false,true,
+339116,3250,false,true,
+339910,2592,true,true,"industrial engraving on precious metal; engraving (including laser) and etching precious jewelry; engraving (including laser), etching or chasing precious or precious clad hollowware and silverware"
+339910,2599,true,true,"personal goods (cigar and cigarette cases, coin purses, compacts, etc.) of base metal and of base metal plated with precious metal"
+339910,3211,true,true,"except engraving, chasing, or etching on precious jewelry, metal, or clad hollowware and silverware"
+339910,3212,true,false,except personal goods of base metal or base metal plated with precious metal
+339920,2219,true,true,rubber wet suits and diving suits
+339920,2829,true,true,bowling alley equipment (pin setters and ball return equipment)
+339920,3220,true,true,game calls (mouth blown signaling instruments)
+339920,3230,true,true,"except game calls, wet suits, bowling alley equipment, and pool tables and related equipment"
+339920,3240,true,true,billiard and pool tables and equipment
+339930,2640,true,true,video game consoles (dedicated games)
+339930,3092,true,true,baby carriages and strollers
+339930,3230,true,true,"miscellaneous sporting toys (wiffle ball bats, other)"
+339930,3240,true,true,"except sporting toys, baby carriages, strollers, and dedicated video game consoles"
+339940,1399,true,true,artists' canvas boards and tracing cloth
+339940,1629,true,true,frames for artists' canvases
+339940,1701,true,true,bulk carbon paper or stencil paper in rolls or large sheets
+339940,1709,true,true,"ready to use carbon paper, duplicator stencils, etc."
+339940,2022,true,true,artists' paints and colors
+339940,2817,true,true,"staplers, hand-held punches, labelers, and similar office machinery, blackboards, whiteboards"
+339940,2819,true,true,artists' air brushes
+339940,3290,true,true,"except artists' canvas boards, canvas frames, hand-held office machines, artists' air brushes, and carbon paper"
+339950,1629,true,true,wooden signs
+339950,1811,true,true,"printing plastic, wood, glass, etc. signs"
+339950,2220,true,true,"blanks for plastic name plates, plastic letters for signs"
+339950,2599,true,true,metal signs and metal sign letters
+339950,2790,true,true,"except wooden, plastic, and metal nonelectric signs"
+339991,1399,true,true,textile gaskets
+339991,1512,true,true,leather gaskets
+339991,1629,true,true,cork gaskets
+339991,1709,true,true,paper or paperboard gaskets made from purchased paper
+339991,2219,true,true,"except textile, leather, cork, paper, plastic, nonmetallic mineral and multimaterial laminated gaskets"
+339991,2220,true,true,plastic gaskets
+339991,2399,true,true,nonmetallic mineral gaskets
+339991,2819,true,true,gaskets and sealing devices of a combination of materials or laminates of the same material
+339992,3220,false,true,
+339993,2599,true,true,"buckles, hooks, clasps, and similar"
+339993,2826,true,true,"sewing needles, household or commercial"
+339993,3290,true,true,"except metal buckles, hooks, and similar, and sewing needles"
+339994,3290,false,true,
+339995,3290,false,true,
+339999,1410,true,true,hair nets
+339999,1629,true,true,wooden mirror and picture frames
+339999,2023,true,true,potpourri
+339999,2220,true,true,miscellaneous plastic items
+339999,2599,true,true,metal picture frames
+339999,2819,true,true,fire extinguishers
+339999,3220,true,true,music boxes and whistles
+339999,3240,true,true,"coin operated game machines, puppets, slot machines"
+339999,3290,true,true,"except coin operated game machines, puppets, slot machines, music boxes, whistles, fire extinguishers, picture frames, hair nets, potpourri, and miscellaneous plastics items"
+423110,4510,true,true,except motor vehicle bodies and motorcycles
+423110,4530,true,true,motor vehicle bodies
+423110,4540,true,true,motorcycles
+423120,4530,true,true,"except new motorcycle parts, engine testing equipment, and mechanics' hand tools"
+423120,4540,true,true,new motorcycle parts
+423120,4659,true,true,engine testing equipment
+423120,4663,true,true,mechanics' hand tools
+423130,4530,true,true,except motorcycle tires and tubes
+423130,4540,true,true,motorcycle tires and tubes
+423140,4530,true,true,except used motorcycle parts
+423140,4540,true,true,used motorcycle parts
+423210,4649,true,true,household furniture
+423210,4659,true,true,except household furniture
+423220,4641,true,true,"linens (bed, bath, table, etc.)"
+423220,4649,true,true,except linens and floor coverings
+423220,4663,true,true,floor coverings
+423310,4649,true,true,kitchen cabinets
+423310,4663,true,true,except kitchen cabinets
+423320,4663,false,true,
+423330,4663,false,true,
+423390,4663,false,true,
+423410,4649,true,true,"except motion picture and theater projection equipment, commercial video equipment, and television cameras"
+423410,4659,true,true,"motion picture and theater projection equipment, commercial video equipment, and television cameras"
+423420,4659,false,true,
+423430,4651,false,false,
+423440,4659,false,true,
+423450,4649,true,true,medical instruments and orthopedic devices
+423450,4659,true,true,except household medical instruments and orthopedic devices
+423460,4649,false,true,
+423490,4659,false,true,
+423510,4662,false,true,
+423520,4661,true,true,except metal ores
+423520,4662,true,true,metal ores
+423610,4649,true,true,lighting equipment and light bulbs
+423610,4652,true,true,security systems
+423610,4659,true,true,"except lighting equipment, light bulbs, and security systems"
+423620,4649,false,true,
+423690,4652,true,true,except sonar and radar equipment
+423690,4659,true,true,sonar and radar equipment
+423710,4663,false,true,
+423720,4659,true,true,power boilers
+423720,4663,true,true,except power boilers
+423730,4530,true,true,automotive air-conditioners
+423730,4663,true,true,except automotive air-conditioners
+423740,4659,false,true,
+423810,4659,false,true,
+423820,4653,false,false,
+423830,4659,true,true,"except chainsaws, ladders, and welding supplies and consumables"
+423830,4663,true,true,"chainsaws, ladders, and welding supplies and consumables"
+423840,4659,true,true,except printing inks
+423840,4669,true,true,printing inks
+423850,4649,true,true,janitorial supplies
+423850,4659,true,true,except janitorial supplies
+423860,4659,false,true,
+423910,4510,true,true,go-carts
+423910,4649,true,true,except go-carts and hot tubs
+423910,4663,true,true,hot tubs
+423920,4649,false,true,
+423930,4669,false,true,
+423940,4649,true,true,except precious stones
+423940,4669,true,true,precious stones
+423990,4649,true,true,"pre-recorded audio and video tapes, CDs, records, and similar; luggage, and musical instruments"
+423990,4659,true,true,coin- or card-operated games and amusement devices
+423990,4661,true,true,firewood
+423990,4663,true,true,"ties, poles, wood chips and shavings"
+423990,4690,true,true,"except ties, poles, wood chips, firewood, coin- or card-operated games, prerecorded audio and video tapes, luggage, and musical instruments"
+424110,4669,false,true,
+424120,4649,false,true,
+424130,4649,true,true,"disposable cups, dishes, flatware, etc."
+424130,4669,true,true,"except disposable cups, dishes, flatware, etc."
+424210,4649,false,true,
+424310,4641,false,true,
+424340,4641,false,true,
+424350,4641,false,true,
+424410,4630,false,true,
+424420,4630,false,true,
+424430,4630,false,true,
+424440,4620,true,true,live poultry
+424440,4630,true,true,except live poultry
+424450,4630,false,true,
+424460,4630,false,true,
+424470,4630,false,true,
+424480,4630,false,true,
+424490,4630,true,true,except flavoring extracts
+424490,4669,true,true,flavoring extracts
+424510,4620,false,true,
+424520,4620,false,true,
+424590,4620,true,true,"except cacao beans and raw, unrefined sugar"
+424590,4630,true,true,"cacao beans and raw, unrefined sugar"
+424610,4669,false,true,
+424690,4649,true,true,cleaning and polishing preparations
+424690,4663,true,true,turpentine
+424690,4669,true,true,except cleaning and polishing preparations and turpentine
+424710,4661,false,true,
+424720,4661,false,true,
+424810,4630,false,true,
+424820,4630,false,true,
+424910,4620,true,true,"except fertilizers, pesticides and agricultural chemicals"
+424910,4669,true,true,"fertilizers, pesticides, agricultural chemicals"
+424920,4649,false,true,
+424930,4620,false,true,
+424940,4630,false,true,
+424950,4663,true,true,except pigments for paint
+424950,4669,true,true,pigments for paint
+424990,4620,true,true,"dressed furs and skins, pet animals, bait, artificial and live Christmas trees, and oilseed cake"
+424990,4630,true,true,ice for food purposes
+424990,4641,true,true,"yarn, textile bags, and felt"
+424990,4649,true,true,"leather goods (except belting, gloves, handbags, travel bags, and footwear)"
+424990,4661,true,true,charcoal
+424990,4669,true,true,"crude rubber, plastics foam, inedible animal and vegetable oils, plant food, etc.; sawdust and wood pulp"
+424990,4690,true,true,"general merchandise, nondurable"
+425120,4510,true,true,motor vehicle wholesale agents and brokers
+425120,4530,true,true,motor vehicle parts wholesale agents and brokers
+425120,4540,true,true,motorcycle and motorcycle parts wholesale agents and brokers
+425120,4610,true,false,"except wholesale agents and brokers for motor vehicles, motorcycles, and parts"
+441110,4510,false,true,
+441120,4510,false,true,
+441210,4510,true,true,except RV parts and accessories retailers
+441210,4530,true,true,"RV parts and accessories retailers, new and used"
+441222,3315,true,true,"retail and repair of new boats combined, repair as primary source of receipts"
+441222,4763,true,true,"except retail and repair of new boats combined, repair as primary source of receipts"
+441227,4510,true,true,"except aircraft and motorcycle dealers, new and used"
+441227,4540,true,true,"motorcycle dealers, new and used"
+441227,4773,true,true,"aircraft dealers, new and used"
+441330,4530,true,true,except auto audio equipment retailers
+441330,4742,true,true,auto audio equipment stores
+441330,4789,true,true,auto audio equipment stands (market type)
+441330,4791,true,true,auto audio equipment exclusively sold via Internet or mail-order houses
+441330,4799,true,true,"retail of auto audio equipment not in stores, stalls or markets and not exclusively sold via Internet or mail-order houses"
+441340,4530,true,true,"except motorcycle tire dealers, new and used"
+441340,4540,true,true,"motorcycle tire dealers, new and used"
+444110,4752,false,true,
+444120,4752,true,true,except wallpaper retailers
+444120,4753,true,true,wallpaper retailers
+444140,4752,true,true,hardware stores
+444140,4789,true,true,hardware stands (market type)
+444140,4791,true,true,exclusively sold via Internet or mail-order houses
+444140,4799,true,true,"not in stores, stalls or markets and not exclusively sold via Internet or mail-order houses"
+444180,4752,true,true,other building material (except lighting fixture) stores
+444180,4759,true,true,lighting fixture stores
+444180,4789,true,true,other building material stands (market type)
+444180,4791,true,true,exclusively sold via Internet or mail-order houses
+444180,4799,true,true,"not in stores, stalls or markets and not exclusively sold via Internet or mail-order houses"
+444230,4752,true,true,outdoor power equipment stores (except retailing outdoor equipment with primary repair receipts)
+444230,4789,true,true,outdoor power equipment stands (market type)
+444230,4791,true,true,exclusively sold via Internet or mail-order houses
+444230,4799,true,true,"not in stores, stalls or markets and not exclusively sold via Internet or mail-order houses"
+444230,9522,true,true,"retail and repair of new outdoor power equipment combined, repair as primary source of receipts"
+444240,4773,true,true,nurseries and garden and farm supply stores
+444240,4789,true,true,"nursery, garden, and farm supply stands (market type)"
+444240,4791,true,true,exclusively sold via Internet or mail-order houses
+444240,4799,true,true,"not in stores, stalls or markets and not exclusively sold via Internet or mail-order houses"
+445110,4711,false,true,
+445131,4711,true,true,convenience stores
+445131,4781,true,true,limited-line grocery stands (market type)
+445131,4791,true,true,exclusively sold via Internet or mail-order houses
+445131,4799,true,true,"not in stores, stalls or markets and not exclusively sold via Internet or mail-order houses"
+445132,4799,false,true,
+445230,4721,false,true,
+445240,4721,true,true,meat stores
+445240,4781,true,true,meat stands (market type)
+445240,4791,true,true,exclusively sold via Internet or mail-order houses
+445240,4799,true,true,"not in stores, stalls or markets and not exclusively sold via Internet or mail-order houses"
+445250,4721,true,true,fish and seafood stores
+445250,4781,true,true,fish and seafood stands (market type)
+445250,4791,true,true,exclusively sold via Internet or mail-order houses
+445250,4799,true,true,"not in stores, stalls or markets and not exclusively sold via Internet or mail-order houses"
+445291,4721,false,true,
+445292,4721,false,true,
+445298,4721,true,true,all other specialty food stores (except bottled water and soft drink stores)
+445298,4722,true,true,bottled water and bottled soft drink stores
+445298,4781,true,true,all other specialty food and beverage stands (market type)
+445298,4791,true,true,exclusively sold via Internet or mail-order houses
+445298,4799,true,true,"not in stores, stalls or markets and not exclusively sold via Internet or mail-order houses"
+445320,4722,true,true,"beer, wine, and liquor stores"
+445320,4781,true,true,"beer, wine, and liquor stands (market type)"
+445320,4791,true,true,exclusively sold via Internet or mail-order houses
+445320,4799,true,true,"not in stores, stalls or markets and not exclusively sold via Internet or mail-order houses"
+449110,4759,true,true,furniture stores
+449110,4789,true,true,furniture stands (market type)
+449110,4791,true,true,exclusively sold via Internet or mail-order houses
+449110,4799,true,true,"not in stores, stalls or markets and not exclusively sold via Internet or mail-order houses"
+449121,4753,true,true,floor covering stores
+449121,4789,true,true,floor covering stands (market type)
+449121,4791,true,true,exclusively sold via Internet or mail-order houses
+449121,4799,true,true,"not in stores, stalls or markets and not exclusively sold via Internet or mail-order houses"
+449122,4753,true,true,window treatment stores (except blind and shade stores with primary repair receipts)
+449122,4789,true,true,window treatment stands (market type)
+449122,4791,true,true,exclusively sold via Internet or mail-order houses
+449122,4799,true,true,"not in stores, stalls or markets and not exclusively sold via Internet or mail-order houses"
+449122,9524,true,true,"retail and repair of new blinds and shades combined, repair as primary source of receipts"
+449129,4759,true,true,all other home furnishing stores (except custom picture frame stores)
+449129,4773,true,true,custom picture frame stores
+449129,4789,true,true,all other home furnishings stands (market type)
+449129,4791,true,true,exclusively sold via Internet or mail-order houses
+449129,4799,true,true,"not in stores, stalls or markets and not exclusively sold via Internet or mail-order houses"
+449210,3313,true,true,"retail and repair of new commercial photographic equipment combined, repair as primary source of receipts"
+449210,4741,true,false,"computer, software, and telecommunications equipment stores"
+449210,4742,true,true,consumer audio and video equipment stores
+449210,4759,true,true,household appliance stores (except retailing appliances with primary repair receipts)
+449210,4762,true,false,prerecorded music and video stores
+449210,4773,true,true,camera and photographic supplies stores (except retailing cameras with primary repair receipts)
+449210,4789,true,true,household appliance and consumer electronics stands (market type)
+449210,4791,true,true,exclusively sold via Internet or mail-order houses
+449210,4799,true,true,"not in stores, stalls or markets and not exclusively sold via Internet or mail-order houses"
+449210,9521,true,true,"retail and repair of new consumer electronics combined, repair as primary source of receipts"
+449210,9522,true,true,"retail and repair of new household appliances combined, repair as primary source of receipts"
+455110,4719,true,true,department stores
+455110,4791,true,true,exclusively sold via Internet or mail-order houses
+455211,4711,true,true,warehouse clubs and supercenters (stores) with grocery or beverage lines predominant
+455211,4719,true,true,warehouse clubs and supercenters (stores) with lines other than grocery or beverage predominant
+455211,4791,true,true,exclusively sold via Internet or mail-order houses
+455219,4530,true,true,auto and home stores
+455219,4719,true,true,general merchandise stores (except auto and home stores) and new general merchandise auction houses
+455219,4789,true,true,general merchandise stands (market type)
+455219,4791,true,true,exclusively sold via Internet or mail-order houses
+455219,4799,true,true,"not in stores, stalls or markets and not exclusively sold via Internet or mail-order houses"
+456110,4772,true,true,pharmacies and drug stores
+456110,4789,true,true,nonprescription drug and medicine stands (market type)
+456110,4791,true,true,exclusively sold via Internet or mail-order houses
+456110,4799,true,true,"not in stores, stalls or markets and not exclusively sold via Internet or mail-order houses"
+456120,4772,true,true,"cosmetics, beauty supplies, and perfume stores"
+456120,4789,true,true,"cosmetics, beauty supplies, and perfume stands (market type)"
+456120,4791,true,true,exclusively sold via Internet or mail-order houses
+456120,4799,true,true,"not in stores, stalls or markets and not exclusively sold via Internet or mail-order houses"
+456130,4773,true,true,optical goods stores
+456130,4789,true,true,optical goods stands (market type)
+456130,4791,true,true,exclusively sold via Internet or mail-order houses
+456130,4799,true,true,"not in stores, stalls or markets and not exclusively sold via Internet or mail-order houses"
+456191,4721,true,true,food (health) supplement stores
+456191,4781,true,false,food (health) supplement stands (market type)
+456191,4791,true,true,exclusively sold via Internet or mail-order houses
+456191,4799,true,true,"not in stores, stalls or markets and not exclusively sold via Internet or mail-order houses"
+456199,4772,true,true,all other health and personal care stores
+456199,4789,true,true,all other health and personal care stands (market type)
+456199,4791,true,true,exclusively sold via Internet or mail-order houses
+456199,4799,true,true,"not in stores, stalls or markets and not exclusively sold via Internet or mail-order houses"
+457110,4711,true,true,"gas stations with convenience stores, primarily selling food or beverages"
+457110,4730,true,true,except gas stations with convenience stores primarily selling food or beverages
+457120,4730,false,true,
+457210,4799,false,true,
+458110,4771,true,true,clothing and clothing accessories stores (except wig and hairpiece stores)
+458110,4773,true,true,wig and hairpiece stores
+458110,4782,true,true,new clothing and clothing accessories stands (market type)
+458110,4791,true,true,exclusively sold via Internet or mail-order houses
+458110,4799,true,true,"not in stores, stalls or markets and not exclusively sold via Internet or mail-order houses"
+458210,4771,true,true,shoe stores
+458210,4782,true,true,new shoe stands (market type)
+458210,4791,true,true,exclusively sold via Internet or mail-order houses
+458210,4799,true,true,"not in stores, stalls or markets and not exclusively sold via Internet or mail-order houses"
+458310,4773,true,true,jewelry stores (except retailing jewelry with primary repair receipts)
+458310,4789,true,true,jewelry stands (market type)
+458310,4791,true,true,exclusively sold via Internet or mail-order houses
+458310,4799,true,true,"not in stores, stalls or markets and not exclusively sold via Internet or mail-order houses"
+458310,9529,true,true,"retail and repair of new jewelry, clocks, and watches combined, repair as primary source of receipts"
+458320,4771,true,true,luggage and leather goods stores (except retailing luggage and leather goods with primary repair receipts)
+458320,4789,true,true,luggage and leather goods stands (market type)
+458320,4791,true,true,exclusively sold via Internet or mail-order houses
+458320,4799,true,true,"not in stores, stalls or markets and not exclusively sold via Internet or mail-order houses"
+458320,9523,true,true,"retail and repair of new luggage and leather goods combined, repair as primary source of receipts"
+459110,4763,true,true,sporting goods stores (except gun shops and retailing sporting goods with primary repair receipts)
+459110,4773,true,true,gun shops
+459110,4789,true,true,sporting goods stands (market type)
+459110,4791,true,true,exclusively sold via Internet or mail-order houses
+459110,4799,true,true,"not in stores, stalls or markets and not exclusively sold via Internet or mail-order houses"
+459110,9529,true,true,"retail and repair of new sporting goods combined, repair as primary source of receipts"
+459120,4764,true,false,"hobby, toy, and game stores"
+459120,4789,true,true,"hobby, toy, and game stands (market type)"
+459120,4791,true,true,exclusively sold via Internet or mail-order houses
+459120,4799,true,true,"not in stores, stalls or markets and not exclusively sold via Internet or mail-order houses"
+459130,4751,true,false,"sewing, needlework, and piece goods stores"
+459130,4782,true,true,new textiles stands (market type)
+459130,4789,true,true,new sewing supplies and needlework accessories stands (market type)
+459130,4791,true,true,exclusively sold via Internet or mail-order houses
+459130,4799,true,true,"not in stores, stalls or markets and not exclusively sold via Internet or mail-order houses"
+459140,4759,true,true,musical instrument and supplies stores (except retailing musical instruments with primary repair receipts)
+459140,4789,true,true,musical instrument and supplies stands (market type)
+459140,4791,true,true,exclusively sold via Internet or mail-order houses
+459140,4799,true,true,"not in stores, stalls or markets and not exclusively sold via Internet or mail-order houses"
+459140,9529,true,true,"retail and repair of new musical instruments combined, repair as primary source of receipts"
+459210,4761,true,true,book stores and news dealers
+459210,4789,true,true,book and news stands (market type)
+459210,4791,true,true,exclusively sold via Internet or mail-order houses
+459210,4799,true,true,"not in stores, stalls or markets and not exclusively sold via Internet or mail-order houses"
+459310,4773,true,true,flower shops
+459310,4789,true,true,"cut flowers, floral arrangements, and similar stands (market type)"
+459310,4791,true,true,exclusively sold via Internet or mail-order houses
+459310,4799,true,true,"not in stores, stalls or markets and not exclusively sold via Internet or mail-order houses"
+459410,4761,true,true,office supplies and stationery stores
+459410,4789,true,true,office supplies and stationery stands (market type)
+459410,4791,true,true,exclusively sold via Internet or mail-order houses
+459410,4799,true,true,"not in stores, stalls or markets and not exclusively sold via Internet or mail-order houses"
+459420,4773,true,true,"gift, novelty, and souvenir stores"
+459420,4789,true,true,"gift, novelty, and souvenir stands (market type)"
+459420,4791,true,true,exclusively sold via Internet or mail-order houses
+459420,4799,true,true,"not in stores, stalls or markets and not exclusively sold via Internet or mail-order houses"
+459510,4774,true,false,used merchandise stores and used merchandise auction houses
+459510,4782,true,true,"used textiles, clothing, and footwear stands (market type)"
+459510,4789,true,true,"used merchandise (except textiles, clothing, and footwear) stands (market type)"
+459510,4791,true,true,exclusively sold via Internet or mail-order houses
+459510,4799,true,true,"not in stores, stalls or markets and not exclusively sold via Internet or mail-order houses"
+459910,4773,true,true,pet and pet supplies stores
+459910,4789,true,true,pet and pet supplies stands (market type)
+459910,4791,true,true,exclusively sold via Internet or mail-order houses
+459910,4799,true,true,"not in stores, stalls or markets and not exclusively sold via Internet or mail-order houses"
+459920,4773,true,true,art galleries and art auction houses
+459920,4789,true,true,art stands (market type)
+459920,4791,true,true,exclusively sold via Internet or mail-order houses
+459920,4799,true,true,"not in stores, stalls or markets and not exclusively sold via Internet or mail-order houses"
+459930,4773,false,true,
+459991,4723,true,false,"tobacco, electronic cigarette, and other smoking supplies stores"
+459991,4781,true,true,"tobacco, electronic cigarette, and other smoking supplies stands (market type)"
+459991,4791,true,true,exclusively sold via Internet or mail-order houses
+459991,4799,true,true,"not in stores, stalls or markets and not exclusively sold via Internet or mail-order houses"
+459999,4752,true,true,sauna and hot tub stores
+459999,4759,true,true,home security equipment stores and candle stores
+459999,4773,true,true,"all other miscellaneous retail stores (except sauna and hot tub stores, candle stores, and home security stores)"
+459999,4789,true,true,all other miscellaneous retail stands (market type)
+459999,4791,true,true,exclusively sold via Internet or mail-order houses
+459999,4799,true,true,"not in stores, stalls or markets and not exclusively sold via Internet or mail-order houses"
+481111,5110,false,true,
+481112,5120,false,true,
+481211,5110,false,true,
+481212,5120,false,true,
+481219,5110,false,true,
+482111,4911,true,true,interurban passenger rail transportation
+482111,4912,true,true,except interurban passenger rail transportation
+482112,4912,false,true,
+483111,5012,false,true,
+483112,5011,false,true,
+483113,5012,false,true,
+483114,5011,false,true,
+483211,5022,false,false,
+483212,5021,false,true,
+484110,4923,false,true,
+484121,4923,false,true,
+484122,4923,false,true,
+484210,4923,false,true,
+484220,4923,false,true,
+484230,4923,false,true,
+485111,4921,false,true,
+485112,4921,false,true,
+485113,4921,false,true,
+485119,4921,false,true,
+485210,4922,false,true,
+485310,4922,true,true,except taxi dispatch services and ridesharing arrangement services
+485310,5221,true,true,taxi dispatch services and ridesharing arrangement services
+485320,4922,false,true,
+485410,4922,false,true,
+485510,4922,false,true,
+485991,4922,false,true,
+485999,4922,false,true,
+486110,4930,false,true,
+486210,4930,false,true,
+486910,4930,false,true,
+486990,4930,false,true,
+487110,4911,true,true,operation of scenic and sightseeing railroads
+487110,4922,true,true,except operation of scenic and sightseeing railroads
+487210,5011,true,true,except inland sightseeing by water and inland charter fishing boats
+487210,5021,true,true,inland water sightseeing transportation and inland charter fishing boats
+487990,4922,true,true,"except air sightseeing transport (helicopter, hot air balloon, etc.)"
+487990,5110,true,true,"sightseeing air transportation (helicopter, hot air balloon, etc.), nonscheduled sightseeing transportation"
+488111,5223,false,true,
+488119,5223,true,true,except contract baggage handling and sweeping runways
+488119,5224,true,true,baggage or cargo handling on a contract basis at airports
+488119,8129,true,true,cleaning and sweeping airport runways
+488190,3315,true,true,"except non-repair services, such as aircraft testing services"
+488190,5223,true,true,"other services, such as aircraft testing services"
+488210,3315,true,true,repair of locomotives and railroad cars (except factory rebuilding or factory conversion)
+488210,5221,true,true,"except locomotive and railroad car repair, contract loading and unloading of rail cars, and freight car cleaning services"
+488210,5224,true,true,"loading and unloading rail cars, contract basis at rail yards"
+488210,8129,true,true,freight car cleaning services
+488310,5222,false,true,
+488320,5224,true,true,except ship hold cleaning services
+488320,8129,true,true,ship hold cleaning services
+488330,5222,false,true,
+488390,3315,true,true,"ship scaling not done in shipyards, repairs and routine maintenance performed by floating dry-docks"
+488390,3830,true,true,ship breaking or dismantling done on a floating dry dock
+488390,5229,true,true,"except floating dry dock repair and maintenance services, and ship breaking or dismantling on a floating dry dock"
+488410,5221,false,true,
+488490,5221,true,true,"except loading and unloading trucks, road cargo surveyors, street sweeping and snow removal"
+488490,5224,true,true,loading and unloading trucks at terminals
+488490,5229,true,true,cargo surveyors-truck transportation
+488490,8129,true,true,"street sweeping and snow removal on highways, bridges, roads, etc."
+488510,5229,false,true,
+488991,5229,false,true,
+488999,0910,true,true,liquefaction of natural gas at the mine site on a contract or fee basis for purpose of transport
+488999,5221,true,true,"except liquefaction of natural gas at the mine site on a contract or fee basis for purpose of transport, nongovernment space flight centers, and arrangement of carpools and van pools"
+488999,5223,true,true,nongovernment space flight operations centers not providing space transportation
+488999,5229,true,true,arrangement of carpools and van pools
+491110,5310,false,false,
+492110,5320,false,true,
+492210,5320,false,true,
+493110,5210,false,true,
+493120,5210,false,true,
+493130,5210,false,true,
+493190,5210,false,true,
+512110,5911,false,false,
+512120,5913,false,true,
+512131,5914,false,true,
+512132,5914,false,true,
+512191,5912,false,true,
+512199,5912,true,true,except motion picture booking agencies
+512199,5913,true,true,motion picture booking agencies
+512230,5920,false,true,
+512240,5920,false,true,
+512250,5920,false,true,
+512290,5920,false,true,
+513110,5813,false,true,
+513120,5813,false,true,
+513130,5811,false,true,
+513140,5812,false,false,
+513191,5819,false,true,
+513199,5811,true,true,yearbook publishers
+513199,5819,true,true,except yearbook publishers
+513210,5820,false,false,
+516110,6010,true,true,except transmission only
+516110,6120,true,true,transmission only
+516120,6020,true,true,except transmission only
+516120,6120,true,true,transmission only
+516210,6010,true,true,radio networks and Internet radio broadcasting (except transmission only)
+516210,6020,true,true,"television networks, cable, other subscription programming, and Internet video broadcasting (except transmission only)"
+516210,6110,true,true,cable television transmission only
+516210,6120,true,true,wireless transmission only
+516210,6391,true,false,news syndicates
+517111,6110,true,true,except direct-to-home satellite television service
+517111,6130,true,true,direct-to-home satellite television service
+517112,6120,false,true,
+517121,6190,false,true,
+517122,6120,true,true,agents for wireless telecommunications carriers
+517122,6190,true,true,agents for wireless telecommunications resellers
+517410,6130,true,true,except satellite telecommunications resellers
+517410,6190,true,true,satellite telecommunications resellers
+517810,6190,false,true,
+518210,6311,true,false,except microfilming services
+518210,7420,true,true,microfilming services
+519210,9101,false,true,
+519290,6312,true,false,web search portals
+519290,6399,true,false,except stock photo libraries and web search portals
+519290,9101,true,true,stock photo libraries
+521110,6411,false,true,
+522110,6419,false,true,
+522130,6419,false,true,
+522180,6419,false,true,
+522210,6492,false,true,
+522220,6491,true,false,establishments providing a combination of sales financing and finance leasing (finance leasing primary).
+522220,6492,true,true,except units providing a combination of sales financing and financial leasing with financial leasing primary
+522291,6492,false,true,
+522292,6492,false,true,
+522299,6411,true,true,national office supervising credit unions (similar to oversight of banks by Central Bank)
+522299,6492,true,true,"except credit union oversight, secondary market financing, and factoring accounts receivable"
+522299,6499,true,true,secondary market financing and factoring accounts receivable
+522310,6619,false,true,
+522320,6619,false,true,
+522390,6419,false,true,
+523150,6499,true,true,except securities brokerages
+523150,6612,true,true,securities brokerages
+523160,6499,true,true,except foreign currency exchanges and commodity contracts brokerages
+523160,6612,true,true,foreign currency exchanges (selling currency to the public) and commodity contracts brokerages
+523210,6611,false,false,
+523910,6499,true,true,except buying and selling real estate as a trading stock
+523910,6810,true,true,buying and selling of real estate as a trading stock of the seller
+523940,6619,true,true,investment advice
+523940,6630,true,false,portfolio management
+523991,6619,false,true,
+523999,6612,true,true,gas and oil lease brokers offices
+523999,6619,true,true,except gas and oil lease brokers offices
+524113,6511,false,false,
+524114,6512,false,true,
+524126,6512,false,true,
+524127,6512,false,true,
+524128,6512,false,true,
+524130,6520,false,false,
+524210,6622,false,false,
+524291,6621,false,false,
+524292,6629,false,true,
+524298,6629,false,true,
+525110,6530,false,false,
+525120,6430,false,true,
+525190,6430,false,true,
+525910,6430,false,true,
+525920,6430,false,true,
+525990,6430,false,true,
+531110,6810,false,true,
+531120,6810,false,true,
+531130,6810,false,true,
+531190,6810,false,true,
+531210,6820,false,true,
+531311,6820,false,true,
+531312,6820,false,true,
+531320,6820,false,true,
+531390,6820,false,true,
+532111,7710,false,true,
+532112,7710,false,true,
+532120,7710,true,true,except rental and leasing of RVs
+532120,7730,true,true,rental and leasing of RVs
+532210,7729,false,true,
+532281,7729,false,true,
+532282,7722,false,false,
+532283,7729,false,true,
+532284,7721,true,false,except rental of motorcycles
+532284,7730,true,true,rental of motorcycles
+532289,7729,false,true,
+532310,7729,true,true,renting a range of commercial and household equipment including do-it-yourself equipment (primarily household)
+532310,7730,true,true,except general rental centers primarily renting personal or household goods
+532411,7730,false,true,
+532412,7730,false,true,
+532420,7730,false,true,
+532490,7730,false,true,
+533110,7740,false,false,
+541110,6910,false,true,
+541120,6910,false,true,null set in US: legal activities carried out by notaries
+541191,6910,false,true,
+541199,6910,false,true,
+541211,6920,false,true,
+541213,6920,false,true,
+541214,6920,false,true,
+541219,6920,false,true,
+541310,7110,false,true,
+541320,7110,false,true,
+541330,7110,false,true,
+541340,7110,false,true,
+541350,7110,false,true,
+541360,7110,false,true,
+541370,7110,false,true,
+541380,7120,false,true,
+541410,7410,false,true,
+541420,7410,false,true,
+541430,7410,false,true,
+541490,7410,false,true,
+541511,6201,false,false,
+541512,6202,false,true,
+541513,6202,false,true,
+541519,6209,false,false,
+541611,7020,false,true,
+541612,6629,true,true,actuarial consulting services
+541612,7020,true,true,except actuarial consulting services
+541613,7020,false,true,
+541614,7020,true,true,except freight rate auditors and consultants
+541614,7490,true,true,freight rate auditors and consultants
+541618,7490,false,true,
+541620,7490,false,true,
+541690,7490,false,true,
+541713,7210,false,true,
+541714,7210,false,true,
+541715,7210,false,true,
+541720,7220,false,false,
+541810,7310,false,true,
+541820,7020,false,true,
+541830,7310,false,true,
+541840,7310,false,true,
+541850,7310,false,true,
+541860,7310,false,true,
+541870,7310,false,true,
+541890,7310,false,true,
+541910,7320,false,false,
+541921,7420,false,true,
+541922,7420,false,true,
+541930,7490,false,true,
+541940,7500,false,true,
+541990,6910,true,true,arbitration and conciliation services not provided by lawyers or paralegals
+541990,7490,true,true,"except arbitration and conciliation services, handwriting analysis and consumer credit and debt counseling services"
+541990,8030,true,true,handwriting analysis services and expert services
+541990,8890,true,true,consumer credit and debt counseling services
+551111,6420,false,true,
+551112,6420,false,true,
+551114,7010,false,false,
+561110,8211,false,false,
+561210,8110,true,false,except private contract operation of prisons
+561210,8423,true,true,private contract operation of prisons
+561311,7810,false,true,
+561312,7810,false,true,
+561320,7820,false,false,
+561330,7830,false,false,
+561410,8219,false,true,
+561421,8220,false,true,
+561422,8220,false,true,
+561431,8219,false,true,
+561439,8219,false,true,
+561440,8291,true,true,except tax collection on a contract or fee basis
+561440,8411,true,true,tax collection on a contract or fee basis
+561450,8291,false,true,
+561491,8299,false,true,
+561492,8299,false,true,
+561499,8292,true,true,barcode attaching services (labeling services)
+561499,8299,true,true,except barcode attaching services (labeling services)
+561510,7911,false,false,
+561520,7912,false,false,
+561591,7990,false,true,
+561599,7990,false,true,
+561611,8010,true,true,"fingerprinting, polygraph services"
+561611,8030,true,true,except fingerprinting and polygraph services
+561612,8010,false,true,
+561613,8010,false,true,
+561621,8020,false,true,
+561622,8020,false,true,
+561710,8129,false,true,
+561720,8121,true,false,except cleaning transport equipment and window cleaning services
+561720,8129,true,true,"cleaning of transport equipment, window cleaning services"
+561730,8130,false,false,
+561740,9601,false,true,
+561790,4390,true,true,power washing and other exterior cleaning
+561790,8129,true,true,except power washing and other exterior cleaning
+561910,8292,false,true,
+561920,8230,false,false,
+561990,8299,true,true,except motor vehicle license issuing on a contract or fee basis and commercial fire fighting services
+561990,8413,true,true,vehicle license issuing on a contract or fee basis
+561990,8423,true,true,commercial fire fighting
+562111,3811,false,true,
+562112,3812,false,false,
+562119,3811,false,true,
+562211,3822,false,false,
+562212,3821,false,true,
+562213,3821,false,true,
+562219,3700,true,true,treatment and filtration of nonhazardous industrial waste water (not part of sewer system)
+562219,3821,true,true,except treatment and filtration of nonhazardous industrial waste water (not part of sewer system)
+562910,3900,false,false,
+562920,3830,false,true,
+562991,3700,false,true,
+562998,3700,false,true,
+611110,8510,true,true,"preschools, kindergartens, elementary schools, and associated school boards"
+611110,8521,true,false,"jr. high schools, high schools, and associated school boards"
+611110,8522,true,true,technical and vocational high schools
+611210,8530,false,true,
+611310,8530,false,true,
+611410,8522,false,true,
+611420,8549,false,true,
+611430,8549,false,true,
+611511,8522,false,true,
+611512,8522,true,true,"except flight training not resulting in type rating (certificate for 747, 757, etc.)"
+611512,8549,true,true,"flight training not resulting in type rating (certificate for 747, 757, etc.)"
+611513,8522,false,true,
+611519,8522,false,true,
+611610,8542,false,false,
+611620,8541,false,true,
+611630,8549,false,true,
+611691,8510,true,true,adult literacy programs
+611691,8549,true,true,except adult literacy programs
+611692,8549,false,true,
+611699,8541,true,true,yoga instruction and card game instruction (such as bridge)
+611699,8549,true,true,except yoga instruction and card game instruction
+611710,8550,false,false,
+621111,8620,false,true,
+621112,8620,false,true,
+621210,8620,false,true,
+621310,8690,false,true,
+621320,8690,false,true,
+621330,8690,false,true,
+621340,8690,false,true,
+621391,8690,false,true,
+621399,8690,false,true,
+621410,8620,true,true,except family planning and counseling provided by medical professionals (except doctors) and family planning social services
+621410,8690,true,true,"medical family planning centers, services by nurses and other medical professionals except doctors"
+621410,8890,true,true,"family planning counseling and services not provided by doctors, nurses, or other medical professionals"
+621420,8620,true,true,"except outpatient detoxification centers, drug addiction centers, mental health centers etc. without medical doctors providing services"
+621420,8690,true,true,"outpatient detoxification centers, drug addiction centers, mental health centers etc. without medical doctors providing services"
+621491,8620,false,true,
+621492,8690,false,true,
+621493,8620,false,true,
+621498,8620,true,true,"except nonmedical treatment facilities, biofeedback centers and sleep disorder centers"
+621498,8690,true,true,"nonmedical treatment facilities, biofeedback centers and sleep disorder centers"
+621511,8690,false,true,
+621512,8690,false,true,
+621610,8690,false,true,
+621910,8690,false,true,
+621991,8690,false,true,
+621999,8690,false,true,
+622110,8610,false,true,
+622210,8610,false,true,
+622310,8610,false,true,
+623110,8710,false,false,
+623210,8720,false,true,
+623220,8720,false,true,
+623311,8730,false,true,
+623312,8730,false,true,
+623990,8790,false,false,
+624110,8890,false,true,
+624120,8810,false,false,
+624190,8890,false,true,
+624210,8890,false,true,
+624221,8890,false,true,
+624229,8890,false,true,
+624230,8890,false,true,
+624310,8890,false,true,
+624410,8890,false,true,
+711110,9000,false,true,
+711120,9000,false,true,
+711130,9000,false,true,
+711190,9000,true,true,except carnivals
+711190,9329,true,true,carnivals
+711211,9312,false,true,
+711212,9311,false,true,
+711219,9319,false,true,
+711310,9000,true,true,arts facilities operators
+711310,9311,true,true,"except arts facilities operators, sports promoters with facilities and fair promoters with facilities"
+711310,9319,true,true,sports organizers and promoters with facilities
+711310,9329,true,true,"fair promoters and organizers with facilities, including agricultural fairs"
+711320,9000,true,true,arts events organizers without facilities
+711320,9319,true,true,"except arts events organizers without facilities, fair promoters and organizers without facilities and concert booking agencies"
+711320,9329,true,true,"concert booking agencies and fair promoters and organizers without facilities, including agricultural fairs"
+711410,7490,false,true,
+711510,3290,true,true,taxidermists (wildlife artists)
+711510,3319,true,true,restoration services for organs and similar instruments
+711510,7420,true,true,independent photojournalists
+711510,9000,true,true,"except independent photojournalists, restoration services for organs and similar antique instruments, and taxidermists"
+712110,9102,false,true,
+712120,9102,false,true,
+712130,9103,false,true,
+712190,9103,false,true,
+713110,9321,false,false,
+713120,9329,false,true,
+713210,9200,false,true,
+713290,9200,false,true,
+713910,9311,false,true,
+713920,4922,true,true,ski lift operators
+713920,9329,true,true,except independent ski lift operators
+713930,9329,false,true,
+713940,9311,false,true,
+713950,9311,false,true,
+713990,7990,true,true,tourist guide services
+713990,9312,true,true,"recreational sporting teams and clubs (such as little league), hunting guides"
+713990,9319,true,true,"driving ranges, skeet shooting facilities, billiard rooms, and other miscellaneous sporting facility operation"
+713990,9329,true,true,"except driving ranges, skeet shooting facilities, billiard rooms, recreational sporting teams and clubs, hunting guides, and tourist guide services"
+721110,5510,true,true,except separate operation of sleeping car services
+721110,5590,true,true,separate operation of sleeping car services
+721120,5510,true,true,casino hotels (hotel as plurality of revenue)
+721120,9200,true,true,except casino hotels with hotel activities as primary source of receipts
+721191,5510,false,true,
+721199,5510,false,true,
+721211,5520,false,true,
+721214,5520,false,true,
+721310,5590,false,true,
+722310,5629,false,false,
+722320,5621,false,false,
+722330,5610,true,true,except mobile beverage bars and carts
+722330,5630,true,true,mobile beverage bars and carts
+722410,5630,false,true,
+722511,5610,false,true,
+722513,5610,false,true,
+722514,5610,false,true,
+722515,5610,true,true,except nonalcoholic beverage bars
+722515,5630,true,true,nonalcoholic beverage bars
+811111,4520,false,true,
+811114,4520,false,true,
+811121,2920,true,true,"custom fabrication of trailer bodies in a shop rather than on a factory basis, custom conversion of vans in a shop rather than a factory"
+811121,4520,true,true,"except custom fabrication of trailer bodies in a shop rather than on a factory basis, custom conversion of vans in a shop rather than a factory"
+811122,4520,false,true,
+811191,4520,false,true,
+811192,4520,false,true,
+811198,4520,true,true,except motor vehicle emissions and safety inspection services
+811198,7120,true,true,automobile emissions inspection services and safety inspection services
+811210,3312,true,true,repair of office machinery (except computers and communication equipment) and weighing equipment
+811210,3313,true,true,"repair of electromedical equipment, optical equipment (except projectors, video cameras), commercial photographic equipment, GPS devices, and other electronic and precision equipment"
+811210,9511,true,false,repair of computers and computer peripheral equipment
+811210,9512,true,true,repair of cell phones and other communication equipment (except public address equipment and GPS devices)
+811210,9521,true,true,repair of public address equipment and consumer electronics (except cell phones)
+811310,3311,true,true,repair of fabricated metal products
+811310,3312,true,true,"except repair of fabricated metal products, pulse generators, electrical equipment, shopping carts, trailers, other equipment, such as fishing nets, fertilizer bags, plastics and rubber products, non-metallic mineral products, commercial timing mechanisms, repair of trailers, and cleaning of industrial machinery"
+811310,3313,true,true,repair of pulse generators
+811310,3314,true,false,repair of electrical equipment
+811310,3315,true,true,repair of shopping carts
+811310,3319,true,true,"repair of miscellaneous commercial and industrial equipment, such as fishing nets, fertilizer bags, plastics and rubber products, non-metallic mineral products, parking meters, and commercial timing mechanisms"
+811310,4520,true,true,repair of trailers
+811310,8129,true,true,cleaning industrial machinery
+811411,3312,true,true,"repair of power tools, hand-held type"
+811411,9522,true,true,except repair of hand-held power tools
+811412,9522,false,true,
+811420,9524,false,true,
+811430,9523,false,true,
+811490,3311,true,true,gun repair
+811490,3312,true,true,repair of bowling alley equipment
+811490,3315,true,true,pleasure boat repair and maintenance services and repair of animal drawn vehicles
+811490,3319,true,true,"repair of pinball machines, other coin- or card-operated game machines, and similar equipment"
+811490,4540,true,true,"general motorcycle repair shops, without retailing new motorcycles"
+811490,9522,true,true,outboard motor repair
+811490,9529,true,true,"except gun, bowling alley equipment, boat, animal drawn vehicles, coin- or card-operated games, motorcycle, and outboard motor repair"
+812111,9602,false,true,
+812112,9602,false,true,
+812113,9602,false,true,
+812191,9609,false,true,
+812199,9609,false,true,
+812210,9603,false,true,
+812220,9603,false,true,
+812310,9601,false,true,
+812320,9601,false,true,
+812331,9601,false,true,
+812332,9601,false,true,
+812910,9609,false,true,
+812921,7420,false,true,
+812922,7420,false,true,
+812930,5221,true,true,except valet parking services
+812930,9609,true,true,valet parking services
+812990,6190,true,true,pay telephone concession operators
+812990,9529,true,true,baby shoe bronzing
+812990,9609,true,true,except baby shoe bronzing and pay telephone concession operators
+813110,9491,false,false,
+813211,9499,false,true,
+813212,9499,false,true,
+813219,9499,false,true,
+813311,9499,false,true,
+813312,9499,false,true,
+813319,9499,false,true,
+813410,9499,false,true,
+813910,9411,false,false,
+813920,9412,false,false,
+813930,9420,false,false,
+813940,9492,false,false,
+813990,9319,true,true,sports leagues and regulating bodies
+813990,9499,true,true,except sports leagues and regulating bodies
+814110,9700,false,false,
+921110,8411,false,true,
+921120,8411,false,true,
+921130,8411,false,true,
+921140,8411,false,true,
+921150,8411,true,true,except tribal courts and tribal police
+921150,8423,true,true,tribal courts and tribal police
+921190,8411,false,true,
+922110,8423,false,true,
+922120,8423,false,true,
+922130,8423,false,true,
+922140,8423,false,true,
+922150,8423,false,true,
+922160,8423,false,true,
+922190,8411,true,true,justice statistics centers
+922190,8422,true,true,civil defense activities
+922190,8423,true,true,except civil defense activities and justice statistics centers
+923110,8411,true,true,education statistics centers
+923110,8412,true,true,except education statistics centers
+923120,8411,true,true,health statistics centers
+923120,8412,true,true,except health statistics centers
+923130,8412,true,true,administration of human resource programs
+923130,8430,true,false,"social security, workers compensation, unemployment insurance and similar social welfare programs"
+923140,8412,false,true,
+924110,8412,false,true,
+924120,8412,true,true,except agricultural conservation and stabilization program administration and fishery inspection and protection
+924120,8413,true,true,conservation and stabilization program administration
+924120,8423,true,true,fishery inspection and protection
+925110,8412,false,true,
+925120,8413,false,true,
+926110,7990,true,true,tourism development and promotion
+926110,8411,true,true,general government statistics centers
+926110,8412,true,true,administration of art and cultural programs
+926110,8413,true,true,"except tourism development, statistics centers, art and cultural programs, and foreign cultural activities"
+926110,8421,true,true,foreign cultural activities
+926120,8413,true,true,except coast guard activities
+926120,8423,true,true,coast guard activities (except academy)
+926130,8413,false,true,
+926140,8413,false,true,
+926150,8413,false,true,
+927110,5120,true,true,transportation of freight using government space vehicles and systems
+927110,8413,true,true,except space transportation of freight
+928110,8421,true,true,foreign military aid
+928110,8422,true,true,"except foreign military aid, military police, and military courts"
+928110,8423,true,true,military police and military courts
+928120,8421,true,true,except immigration and border police and extraterritorial bodies
+928120,8423,true,true,immigration and border police
+928120,9900,true,false,"UN, world bank, and similar"

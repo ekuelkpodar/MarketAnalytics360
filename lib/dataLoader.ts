@@ -1,8 +1,12 @@
-import industries from "../data/industries.json";
-import demographics from "../data/demographics.json";
-import macro from "../data/macro.json";
-import indicators from "../data/indicators.json";
-import risks from "../data/risks.json";
+import industriesRaw from "../data/industries.json";
+import demographicsRaw from "../data/demographics.json";
+import macroRaw from "../data/macro.json";
+import indicatorsRaw from "../data/indicators.json";
+import risksRaw from "../data/risks.json";
+import trendsRaw from "../data/trends.json";
+import scenariosRaw from "../data/scenarios.json";
+import playersRaw from "../data/players.json";
+import valueChainsRaw from "../data/valueChains.json";
 import {
   DemographicsProfile,
   IndicatorSet,
@@ -12,126 +16,77 @@ import {
   Region,
   RiskOpportunityProfile
 } from "./domainTypes";
+import { PlayerProfile, Scenario, Trend, ValueChainMap } from "./advancedTypes";
+import {
+  demographicsSchema,
+  indicatorSetSchema,
+  industrySchema,
+  macroSchema,
+  parseDataset,
+  playerProfileSchema,
+  riskProfileSchema,
+  scenarioSchema,
+  trendSchema,
+  valueChainMapSchema
+} from "./schemas";
 
-type AnyRecord = Record<string, unknown>;
+// Every dataset is validated once at load. A malformed file fails the build and the tests
+// instead of rendering a half-broken panel.
+const industries: Industry[] = parseDataset("industries", industrySchema, industriesRaw);
+const demographics: DemographicsProfile[] = parseDataset("demographics", demographicsSchema, demographicsRaw);
+const macro: MacroEnvironment[] = parseDataset("macro", macroSchema, macroRaw);
+const indicators: IndicatorSet[] = parseDataset("indicators", indicatorSetSchema, indicatorsRaw);
+const risks: RiskOpportunityProfile[] = parseDataset("risks", riskProfileSchema, risksRaw);
+const trends: Trend[] = parseDataset("trends", trendSchema, trendsRaw);
+const scenarios: Scenario[] = parseDataset("scenarios", scenarioSchema, scenariosRaw);
+const players: PlayerProfile[] = parseDataset("players", playerProfileSchema, playersRaw);
+const valueChains: ValueChainMap[] = parseDataset("valueChains", valueChainMapSchema, valueChainsRaw);
 
 export function getIndustriesList(): Industry[] {
-  return industries as Industry[];
+  return industries;
 }
 
-export function getIndustryData(industryId: string): IndustryDataBundle {
-  const industry =
-    (industries as Industry[]).find((i) => i.id === industryId) ??
-    (industries as Industry[])[0];
+/**
+ * Returns what is actually on file for an industry. Sections with no data are `null`;
+ * nothing is filled in with generic placeholder values.
+ */
+export function getIndustryData(industryId: string): IndustryDataBundle | undefined {
+  const industry = industries.find((i) => i.id === industryId);
+  if (!industry) return undefined;
 
   return {
     industry,
-    demographics:
-      (demographics as DemographicsProfile[]).find((d) => d.industryId === industryId) ??
-      buildDemographicFallback(industry),
-    macro:
-      (macro as MacroEnvironment[]).find((m) => m.industryId === industryId) ??
-      buildMacroFallback(industry),
-    indicators:
-      (indicators as IndicatorSet[]).find((m) => m.industryId === industryId) ??
-      buildIndicatorFallback(industry),
-    riskProfile:
-      (risks as RiskOpportunityProfile[]).find((r) => r.industryId === industryId) ??
-      buildRiskFallback(industry)
+    demographics: demographics.find((d) => d.industryId === industryId) ?? null,
+    macro: macro.find((m) => m.industryId === industryId) ?? null,
+    indicators: indicators.find((m) => m.industryId === industryId) ?? null,
+    riskProfile: risks.find((r) => r.industryId === industryId) ?? null
   };
 }
 
-function buildDemographicFallback(industry: Industry): DemographicsProfile {
-  return {
-    industryId: industry.id,
-    customerSegments: [
-      { name: "Mass market consumers", type: "B2C", share: 50 },
-      { name: "Enterprises/SMBs", type: "B2B", share: 40 },
-      { name: "Public sector", type: "Government", share: 10 }
-    ],
-    regions: [
-      { name: "North America", importance: "High" },
-      { name: "Europe", importance: "High" },
-      { name: "Asia-Pacific", importance: "High" }
-    ],
-    notes: "Fallback demographic profile; replace with domain data."
-  };
+export const BUNDLE_SECTIONS = ["demographics", "macro", "indicators", "riskProfile"] as const;
+export type BundleSection = (typeof BUNDLE_SECTIONS)[number];
+
+/** Which optional sections are missing for an industry. */
+export function missingSections(bundle: IndustryDataBundle): BundleSection[] {
+  return BUNDLE_SECTIONS.filter((key) => bundle[key] === null);
 }
 
-function buildMacroFallback(industry: Industry): MacroEnvironment {
-  return {
-    industryId: industry.id,
-    political: ["Stable policy backdrop, watch trade rules"],
-    economic: ["Moderately cyclical, sensitive to credit and GDP"],
-    social: ["Evolving consumer preferences and digital adoption"],
-    technological: ["Automation and analytics adoption rising"],
-    environmental: ["Pressure to decarbonize and improve efficiency"],
-    legal: ["Standard compliance, IP, and liability exposure"],
-    macroRisks: [
-      { name: "Demand slowdown", severity: 6 },
-      { name: "Input cost volatility", severity: 5 }
-    ]
-  };
+export function getTrends(): Trend[] {
+  return trends;
 }
 
-function buildIndicatorFallback(industry: Industry): IndicatorSet {
-  return {
-    industryId: industry.id,
-    leadingIndicators: [
-      {
-        name: "New orders",
-        description: "Forward bookings across major segments",
-        rationale: "Signals demand before revenue",
-        category: "Demand"
-      },
-      {
-        name: "Capex intentions",
-        description: "Planned investments by customers",
-        rationale: "Precedes deployment and revenue",
-        category: "Financial"
-      }
-    ],
-    laggingIndicators: [
-      {
-        name: "Revenue growth",
-        description: "Reported sales across units",
-        rationale: "Reflects past demand",
-        category: "Financial"
-      },
-      {
-        name: "Employment levels",
-        description: "Headcount across the industry",
-        rationale: "Adjusts after activity changes",
-        category: "Supply"
-      }
-    ]
-  };
+export function getScenarios(): Scenario[] {
+  return scenarios;
 }
 
-function buildRiskFallback(industry: Industry): RiskOpportunityProfile {
-  return {
-    industryId: industry.id,
-    risks: [
-      { item: "Demand shocks", impact: "High" },
-      { item: "Supply chain disruption", impact: "Medium" }
-    ],
-    opportunities: [
-      "Digital efficiencies",
-      "New customer segments",
-      "Product mix shift"
-    ],
-    structuralTrends: ["Technology adoption", "Regulatory evolution"],
-    competitiveIntensity: { level: "Medium", notes: "Fragmented incumbents" }
-  };
+export function getPlayersByIndustry(industryId: string): PlayerProfile | undefined {
+  return players.find((p) => p.industryId === industryId);
+}
+
+export function getValueChainMap(industryId: string): ValueChainMap | undefined {
+  return valueChains.find((v) => v.industryId === industryId);
 }
 
 export function listRegions(): Region[] {
-  return [
-    "Global",
-    "North America",
-    "Europe",
-    "Asia-Pacific",
-    "Latin America",
-    "Africa"
-  ];
+  return ["Global", "North America", "Europe", "Asia-Pacific", "Latin America", "Africa"];
 }

@@ -1,0 +1,552 @@
+{
+  "sources": [
+    {
+      "id": "census-naics",
+      "name": "North American Industry Classification System (NAICS)",
+      "publisher": "U.S. Census Bureau",
+      "url": "https://www.census.gov/naics/",
+      "accessMethod": "Bulk file download",
+      "requiresKey": false,
+      "cost": "Free",
+      "coverage": "United States industry classification, 2-digit sectors to 6-digit industries, 2017 and 2022 editions with the concordance between them",
+      "license": "U.S. government work",
+      "redistribution": "allowed",
+      "attribution": "U.S. Census Bureau, NAICS",
+      "notes": "Stored in data/taxonomy/: naics_2022.csv and naics_2017.csv (the published 2-6 digit code lists) and naics_2017_to_2022.csv (the published full concordance at 6 digits). Links above 6 digits are derived from the concordance by the pipeline.",
+      "status": "active"
+    },
+    {
+      "id": "bls",
+      "name": "Bureau of Labor Statistics",
+      "publisher": "U.S. Bureau of Labor Statistics",
+      "url": "https://www.bls.gov/",
+      "accessMethod": "QCEW open data CSV files; public data API v2 (JSON)",
+      "requiresKey": false,
+      "cost": "Free",
+      "coverage": "United States employment, wages, prices and productivity",
+      "license": "U.S. government work; BLS asks to be cited as the source",
+      "redistribution": "allowed",
+      "attribution": "U.S. Bureau of Labor Statistics",
+      "notes": "The public API allows 25 queries a day and 10 years per query without a registration key. A free key (BLS_API_KEY) raises both limits. BLS states that it cannot vouch for data or analyses derived from its data after retrieval.",
+      "status": "active"
+    },
+    {
+      "id": "fred",
+      "name": "FRED and ALFRED",
+      "publisher": "Federal Reserve Bank of St. Louis",
+      "url": "https://fred.stlouisfed.org/",
+      "accessMethod": "REST API (JSON)",
+      "requiresKey": true,
+      "cost": "Free",
+      "coverage": "Economic time series from many publishers, with historical vintages (ALFRED)",
+      "license": "FRED API terms of use; individual series can be owned by third parties",
+      "redistribution": "review",
+      "attribution": "Federal Reserve Bank of St. Louis, FRED, plus the original publisher of each series",
+      "notes": "Requires FRED_API_KEY. Review the API terms and each series' copyright notice before showing values to customers. The ingestion job is implemented but has not been run against the live API.",
+      "status": "planned"
+    },
+    {
+      "id": "bea",
+      "name": "Bureau of Economic Analysis",
+      "publisher": "U.S. Bureau of Economic Analysis",
+      "url": "https://www.bea.gov/",
+      "accessMethod": "REST API (JSON)",
+      "requiresKey": true,
+      "cost": "Free",
+      "coverage": "United States GDP, GDP by industry, input-output accounts, and BEA's industry classification",
+      "license": "U.S. government work",
+      "redistribution": "allowed",
+      "attribution": "U.S. Bureau of Economic Analysis",
+      "notes": "Requires BEA_API_KEY (free) for data. The ingestion job is implemented but has not been run against the live API. BEA industry codes are based on NAICS but are not NAICS codes; data/taxonomy/bea_industries.csv and bea_naics_2017.csv hold BEA's own table of industry codes and their 2017 NAICS codes, taken from the 'NAICS Codes' sheet of its 2017 detail-level Use table workbook (no key needed).",
+      "status": "planned"
+    },
+    {
+      "id": "census-econ",
+      "name": "Census economic data (County Business Patterns, Economic Census)",
+      "publisher": "U.S. Census Bureau",
+      "url": "https://www.census.gov/data/developers.html",
+      "accessMethod": "REST API (JSON)",
+      "requiresKey": true,
+      "cost": "Free",
+      "coverage": "United States establishment counts, employment and payroll by industry and geography",
+      "license": "U.S. government work",
+      "redistribution": "allowed",
+      "attribution": "U.S. Census Bureau",
+      "notes": "Requires CENSUS_API_KEY (free); data requests without a key are refused. The County Business Patterns job is implemented but has not been run against the live API. Census adds noise to published employment and payroll values and withholds cells that would disclose a single business.",
+      "status": "planned"
+    },
+    {
+      "id": "world-bank",
+      "name": "World Bank Open Data",
+      "publisher": "World Bank",
+      "url": "https://data.worldbank.org/",
+      "accessMethod": "Indicators API (JSON); commodity price workbook",
+      "requiresKey": false,
+      "cost": "Free",
+      "coverage": "Country list and groups; World Development Indicators for about 215 economies; monthly commodity prices",
+      "license": "Creative Commons Attribution 4.0 (CC BY 4.0) for most indicators; some carry third-party terms",
+      "redistribution": "allowed",
+      "attribution": "World Bank",
+      "notes": "Many indicators are compiled from national sources and other agencies; the unemployment rate used here is a modelled ILO estimate. Check an indicator's own license note before redistributing it.",
+      "status": "active"
+    },
+    {
+      "id": "imf",
+      "name": "IMF World Economic Outlook",
+      "publisher": "International Monetary Fund",
+      "url": "https://www.imf.org/en/Publications/WEO",
+      "accessMethod": "DataMapper API (JSON)",
+      "requiresKey": false,
+      "cost": "Free",
+      "coverage": "Estimates and five-year projections of growth, inflation, unemployment, external balance and government debt by country",
+      "license": "IMF copyright and usage terms",
+      "redistribution": "review",
+      "attribution": "International Monetary Fund, World Economic Outlook",
+      "notes": "Published twice a year with interim updates. Review the IMF's terms before showing values to customers. Projections are the IMF's and are labeled as forecasts.",
+      "status": "active"
+    },
+    {
+      "id": "bis",
+      "name": "BIS statistics",
+      "publisher": "Bank for International Settlements",
+      "url": "https://data.bis.org/",
+      "accessMethod": "SDMX REST API (CSV)",
+      "requiresKey": false,
+      "cost": "Free",
+      "coverage": "Central bank policy rates and bilateral exchange rates against the US dollar",
+      "license": "BIS terms of use; free to use with attribution",
+      "redistribution": "review",
+      "attribution": "Bank for International Settlements",
+      "notes": "Review the BIS terms of use before redistributing.",
+      "status": "active"
+    },
+    {
+      "id": "unsd",
+      "name": "ISIC Rev. 4",
+      "publisher": "United Nations Statistics Division",
+      "url": "https://unstats.un.org/unsd/classifications/Econ/isic",
+      "accessMethod": "Structure file download",
+      "requiresKey": false,
+      "cost": "Free",
+      "coverage": "International Standard Industrial Classification of All Economic Activities, Revision 4",
+      "license": "United Nations copyright; free for non-commercial use with attribution",
+      "redistribution": "review",
+      "attribution": "United Nations Statistics Division, ISIC Rev. 4",
+      "notes": "Stored in data/taxonomy/isic_rev4.csv. The link from NAICS 2022 (naics_2022_to_isic_4.csv) is the U.S. Census Bureau's concordance.",
+      "status": "active"
+    },
+    {
+      "id": "oecd",
+      "name": "OECD Data Explorer",
+      "publisher": "Organisation for Economic Co-operation and Development",
+      "url": "https://data-explorer.oecd.org/",
+      "accessMethod": "SDMX REST API (CSV)",
+      "requiresKey": false,
+      "cost": "Free",
+      "coverage": "Quarterly national accounts, monthly labor and production statistics and leading indicators for OECD members and partner economies",
+      "license": "OECD terms and conditions; most data under CC BY 4.0",
+      "redistribution": "review",
+      "attribution": "OECD",
+      "notes": "Review the terms of the individual dataset before redistributing.",
+      "status": "active"
+    },
+    {
+      "id": "eurostat",
+      "name": "Eurostat",
+      "publisher": "European Commission, Eurostat",
+      "url": "https://ec.europa.eu/eurostat",
+      "accessMethod": "Statistics API (JSON-stat)",
+      "requiresKey": false,
+      "cost": "Free",
+      "coverage": "National accounts by industry for EU members and some neighbors",
+      "license": "Free reuse with attribution (Commission Decision 2011/833/EU)",
+      "redistribution": "allowed",
+      "attribution": "Eurostat",
+      "notes": "Industries follow NACE Rev. 2, which matches ISIC Rev. 4 at the section and division level.",
+      "status": "active"
+    },
+    {
+      "id": "ilo",
+      "name": "ILOSTAT",
+      "publisher": "International Labour Organization",
+      "url": "https://ilostat.ilo.org/",
+      "accessMethod": "Data API (CSV)",
+      "requiresKey": false,
+      "cost": "Free",
+      "coverage": "Employment by economic activity for most countries",
+      "license": "Free to use with attribution",
+      "redistribution": "review",
+      "attribution": "ILOSTAT",
+      "notes": "Figures come from national labor force surveys of differing quality and frequency.",
+      "status": "active"
+    },
+    {
+      "id": "wits",
+      "name": "World Integrated Trade Solution",
+      "publisher": "World Bank, with UNCTAD, UN Statistics Division, WTO and ITC",
+      "url": "https://wits.worldbank.org/",
+      "accessMethod": "TradeStats API (SDMX-JSON)",
+      "requiresKey": false,
+      "cost": "Free",
+      "coverage": "Annual goods trade by partner and by product group, from UN Comtrade",
+      "license": "World Bank terms; underlying data from UN Comtrade",
+      "redistribution": "review",
+      "attribution": "World Bank WITS, based on UN Comtrade",
+      "notes": "Goods only; services trade is not included. Exports reported by one country rarely equal the imports its partner reports.",
+      "status": "active"
+    }
+  ],
+  "datasets": [
+    {
+      "id": "naics-2022",
+      "sourceId": "census-naics",
+      "name": "NAICS 2022 codes and titles",
+      "description": "The 2022 NAICS structure: 2,125 codes from sector to 6-digit industry.",
+      "refreshCadence": "Every five years (next revision 2027)",
+      "staleAfterDays": 1900,
+      "methodologyUrl": "https://www.census.gov/naics/"
+    },
+    {
+      "id": "naics-2017",
+      "sourceId": "census-naics",
+      "name": "NAICS 2017 codes and titles",
+      "description": "The 2017 NAICS structure: 2,196 codes from sector to 6-digit industry. Kept because some publishers still code recent data in NAICS 2017.",
+      "refreshCadence": "Fixed; superseded by NAICS 2022",
+      "staleAfterDays": 36500,
+      "methodologyUrl": "https://www.census.gov/naics/"
+    },
+    {
+      "id": "naics-2017-2022-concordance",
+      "sourceId": "census-naics",
+      "name": "NAICS 2017 to 2022 concordance",
+      "description": "Which 2017 industries correspond to which 2022 industries: 1,150 links at 6 digits, extended to every level, each marked equivalent or partial.",
+      "refreshCadence": "Fixed",
+      "staleAfterDays": 36500,
+      "methodologyUrl": "https://www.census.gov/naics/"
+    },
+    {
+      "id": "bls-qcew",
+      "sourceId": "bls",
+      "name": "Quarterly Census of Employment and Wages",
+      "description": "Employment, establishment counts and wages by NAICS industry and ownership, from unemployment insurance records. National level.",
+      "refreshCadence": "Quarterly, about five to six months after the quarter ends; earlier quarters are revised",
+      "staleAfterDays": 100,
+      "methodologyUrl": "https://www.bls.gov/cew/"
+    },
+    {
+      "id": "bls-timeseries",
+      "sourceId": "bls",
+      "name": "BLS headline series (CPI, payrolls, unemployment, earnings)",
+      "description": "National macro indicators from the Current Employment Statistics, Current Population Survey and Consumer Price Index programs.",
+      "refreshCadence": "Monthly",
+      "staleAfterDays": 45,
+      "methodologyUrl": "https://www.bls.gov/developers/"
+    },
+    {
+      "id": "fred-macro",
+      "sourceId": "fred",
+      "name": "FRED macro series with ALFRED vintages",
+      "description": "Core macro indicators with every published revision.",
+      "refreshCadence": "Varies by series (daily to quarterly)",
+      "staleAfterDays": 45,
+      "methodologyUrl": "https://fred.stlouisfed.org/docs/api/fred/"
+    },
+    {
+      "id": "census-cbp",
+      "sourceId": "census-econ",
+      "name": "County Business Patterns",
+      "description": "Establishments, mid-March employment and annual payroll by NAICS industry, from the Census Business Register. National level. Each year is coded in the NAICS vintage Census used for it, which can be older than NAICS 2022.",
+      "refreshCadence": "Annual, about 18 months after the reference year",
+      "staleAfterDays": 400,
+      "methodologyUrl": "https://www.census.gov/programs-surveys/cbp/technical-documentation/methodology.html"
+    },
+    {
+      "id": "bea-gdp-by-industry",
+      "sourceId": "bea",
+      "name": "GDP by industry: value added",
+      "description": "Annual value added by industry in current dollars, national level, by BEA industry code.",
+      "refreshCadence": "Quarterly releases; annual estimates are revised each September",
+      "staleAfterDays": 120,
+      "methodologyUrl": "https://www.bea.gov/data/gdp/gdp-industry"
+    },
+    {
+      "id": "bea-naics-crosswalk",
+      "sourceId": "bea",
+      "name": "BEA industry codes and their NAICS codes",
+      "description": "BEA's four levels of industry codes (582 codes) and the 2017 NAICS codes of each detail industry. Links to every NAICS level, and to NAICS 2022, are derived and marked equivalent, broader, narrower or overlap.",
+      "refreshCadence": "Revised with BEA's comprehensive updates, about every five years",
+      "staleAfterDays": 1900,
+      "methodologyUrl": "https://www.bea.gov/data/industries/input-output-accounts-data"
+    },
+    {
+      "id": "wb-countries",
+      "sourceId": "world-bank",
+      "name": "Countries and country groups",
+      "description": "Economies with region and income group, plus the World Bank's regional and income aggregates.",
+      "refreshCadence": "Income groups are revised each July",
+      "staleAfterDays": 400,
+      "methodologyUrl": "https://datahelpdesk.worldbank.org/knowledgebase/articles/906519"
+    },
+    {
+      "id": "wb-wdi",
+      "sourceId": "world-bank",
+      "name": "World Development Indicators",
+      "description": "Annual country indicators: growth, prices, labor, external accounts and the structure of output.",
+      "refreshCadence": "Updated several times a year; most indicators lag by one to two years",
+      "staleAfterDays": 120,
+      "methodologyUrl": "https://datatopics.worldbank.org/world-development-indicators/"
+    },
+    {
+      "id": "wb-commodities",
+      "sourceId": "world-bank",
+      "name": "Commodity prices (Pink Sheet)",
+      "description": "Monthly world prices of energy, metals, agricultural goods and fertilizers in nominal US dollars.",
+      "refreshCadence": "Monthly",
+      "staleAfterDays": 45,
+      "methodologyUrl": "https://www.worldbank.org/en/research/commodity-markets"
+    },
+    {
+      "id": "imf-weo",
+      "sourceId": "imf",
+      "name": "World Economic Outlook",
+      "description": "IMF estimates and projections by country. Years from the publication year onward are projections.",
+      "refreshCadence": "April and October, with interim updates",
+      "staleAfterDays": 200,
+      "methodologyUrl": "https://www.imf.org/en/Publications/WEO"
+    },
+    {
+      "id": "bis-policy-rates",
+      "sourceId": "bis",
+      "name": "Central bank policy rates",
+      "description": "End-of-month policy rates for about 40 central banks.",
+      "refreshCadence": "Weekly",
+      "staleAfterDays": 45,
+      "methodologyUrl": "https://data.bis.org/topics/CBPOL"
+    },
+    {
+      "id": "bis-fx",
+      "sourceId": "bis",
+      "name": "Exchange rates against the US dollar",
+      "description": "Monthly average exchange rates, local currency per US dollar.",
+      "refreshCadence": "Weekly",
+      "staleAfterDays": 45,
+      "methodologyUrl": "https://data.bis.org/topics/XRU"
+    },
+    {
+      "id": "isic-rev4",
+      "sourceId": "unsd",
+      "name": "ISIC Rev. 4 and its link to NAICS 2022",
+      "description": "766 ISIC codes and the Census concordance from each 6-digit NAICS 2022 industry.",
+      "refreshCadence": "Fixed; ISIC Rev. 5 is being introduced",
+      "staleAfterDays": 3650,
+      "methodologyUrl": "https://unstats.un.org/unsd/classifications/Econ/isic"
+    },
+    {
+      "id": "bea-io-use",
+      "sourceId": "bea",
+      "name": "Input-output accounts: detailed use table",
+      "description": "What each of about 400 industries buys from each commodity, and where each commodity goes, for the 2017 benchmark year, in millions of dollars.",
+      "refreshCadence": "Benchmark tables about every five years",
+      "staleAfterDays": 1900,
+      "methodologyUrl": "https://www.bea.gov/data/industries/input-output-accounts-data"
+    },
+    {
+      "id": "bis-cpi",
+      "sourceId": "bis",
+      "name": "Consumer prices",
+      "description": "Monthly consumer price inflation, year on year, for about 60 economies.",
+      "refreshCadence": "Monthly",
+      "staleAfterDays": 45,
+      "methodologyUrl": "https://data.bis.org/topics/CPI"
+    },
+    {
+      "id": "bis-reer",
+      "sourceId": "bis",
+      "name": "Effective exchange rates",
+      "description": "Monthly real effective exchange rates against a broad basket of 64 economies.",
+      "refreshCadence": "Monthly",
+      "staleAfterDays": 45,
+      "methodologyUrl": "https://data.bis.org/topics/EER"
+    },
+    {
+      "id": "bis-property",
+      "sourceId": "bis",
+      "name": "Residential property prices",
+      "description": "Quarterly house prices adjusted for consumer price inflation.",
+      "refreshCadence": "Quarterly",
+      "staleAfterDays": 120,
+      "methodologyUrl": "https://data.bis.org/topics/RPP"
+    },
+    {
+      "id": "bis-credit",
+      "sourceId": "bis",
+      "name": "Credit to the non-financial sector",
+      "description": "Quarterly credit to households and non-financial companies as a share of GDP.",
+      "refreshCadence": "Quarterly",
+      "staleAfterDays": 120,
+      "methodologyUrl": "https://data.bis.org/topics/TOTAL_CREDIT"
+    },
+    {
+      "id": "oecd-qna",
+      "sourceId": "oecd",
+      "name": "Quarterly national accounts",
+      "description": "Quarter-on-quarter growth of real GDP.",
+      "refreshCadence": "Quarterly, with frequent revisions",
+      "staleAfterDays": 60,
+      "methodologyUrl": "https://www.oecd.org/en/data/datasets/oecd-DE.html"
+    },
+    {
+      "id": "oecd-cli",
+      "sourceId": "oecd",
+      "name": "Composite leading indicators",
+      "description": "Monthly indicators designed to signal turning points in economic activity.",
+      "refreshCadence": "Monthly",
+      "staleAfterDays": 60,
+      "methodologyUrl": "https://www.oecd.org/en/data/insights/statistical-releases.html"
+    },
+    {
+      "id": "oecd-unemployment",
+      "sourceId": "oecd",
+      "name": "Monthly unemployment rates",
+      "description": "Seasonally adjusted unemployment rates from labor force surveys.",
+      "refreshCadence": "Monthly",
+      "staleAfterDays": 60,
+      "methodologyUrl": "https://www.oecd.org/en/data/indicators/unemployment-rate.html"
+    },
+    {
+      "id": "oecd-industrial-production",
+      "sourceId": "oecd",
+      "name": "Industrial production",
+      "description": "Monthly volume index of production in industry excluding construction.",
+      "refreshCadence": "Monthly",
+      "staleAfterDays": 60,
+      "methodologyUrl": "https://www.oecd.org/en/data/indicators/industrial-production.html"
+    },
+    {
+      "id": "eurostat-industry",
+      "sourceId": "eurostat",
+      "name": "Value added and employment by industry",
+      "description": "Annual gross value added and employment by NACE Rev. 2 industry (64 branches) for European countries.",
+      "refreshCadence": "Updated through the year as countries report",
+      "staleAfterDays": 120,
+      "methodologyUrl": "https://ec.europa.eu/eurostat/cache/metadata/en/nama10_esms.htm"
+    },
+    {
+      "id": "ilo-employment-industry",
+      "sourceId": "ilo",
+      "name": "Employment by economic activity",
+      "description": "Annual employment by ISIC Rev. 4 section, from national labor force surveys.",
+      "refreshCadence": "Updated as countries report",
+      "staleAfterDays": 200,
+      "methodologyUrl": "https://ilostat.ilo.org/methods/concepts-and-definitions/description-employment-by-economic-activity/"
+    },
+    {
+      "id": "wits-trade",
+      "sourceId": "wits",
+      "name": "Goods trade by partner and product group",
+      "description": "Annual exports and imports of goods for each reporting country, by partner and by broad product group, in US dollars.",
+      "refreshCadence": "Annual, as countries report to UN Comtrade",
+      "staleAfterDays": 400,
+      "methodologyUrl": "https://wits.worldbank.org/wits/wits/witshelp/Content/Data_Retrieval/P/Intro/C2.Types_of_Tables.htm"
+    },
+    {
+      "id": "oecd-bond-yields",
+      "sourceId": "oecd",
+      "name": "Long-term interest rates",
+      "description": "Monthly yields on ten-year government bonds.",
+      "refreshCadence": "Monthly",
+      "staleAfterDays": 60,
+      "methodologyUrl": "https://www.oecd.org/en/data/indicators/long-term-interest-rates.html"
+    },
+    {
+      "id": "oecd-short-rates",
+      "sourceId": "oecd",
+      "name": "Short-term interest rates",
+      "description": "Monthly three-month interbank rates.",
+      "refreshCadence": "Monthly",
+      "staleAfterDays": 60,
+      "methodologyUrl": "https://www.oecd.org/en/data/indicators/short-term-interest-rates.html"
+    },
+    {
+      "id": "oecd-share-prices",
+      "sourceId": "oecd",
+      "name": "Share prices",
+      "description": "Monthly national share price indices, 2015 = 100.",
+      "refreshCadence": "Monthly",
+      "staleAfterDays": 60,
+      "methodologyUrl": "https://www.oecd.org/en/data/indicators/share-prices.html"
+    },
+    {
+      "id": "bis-debt-service",
+      "sourceId": "bis",
+      "name": "Debt service ratios",
+      "description": "Quarterly share of income that households and companies spend on interest and repayments.",
+      "refreshCadence": "Quarterly",
+      "staleAfterDays": 120,
+      "methodologyUrl": "https://data.bis.org/topics/DSR"
+    },
+    {
+      "id": "bis-cross-border-claims",
+      "sourceId": "bis",
+      "name": "Locational banking statistics",
+      "description": "Quarterly cross-border claims of banks in reporting countries on residents of each country.",
+      "refreshCadence": "Quarterly",
+      "staleAfterDays": 150,
+      "methodologyUrl": "https://data.bis.org/topics/LBS"
+    },
+    {
+      "id": "bis-credit-households",
+      "sourceId": "bis",
+      "name": "Credit to households",
+      "description": "Quarterly household borrowing as a share of GDP.",
+      "refreshCadence": "Quarterly",
+      "staleAfterDays": 120,
+      "methodologyUrl": "https://data.bis.org/topics/TOTAL_CREDIT"
+    },
+    {
+      "id": "bis-credit-companies",
+      "sourceId": "bis",
+      "name": "Credit to non-financial companies",
+      "description": "Quarterly corporate borrowing as a share of GDP.",
+      "refreshCadence": "Quarterly",
+      "staleAfterDays": 120,
+      "methodologyUrl": "https://data.bis.org/topics/TOTAL_CREDIT"
+    },
+    {
+      "id": "bis-credit-government",
+      "sourceId": "bis",
+      "name": "Credit to general government",
+      "description": "Quarterly government debt at nominal value as a share of GDP.",
+      "refreshCadence": "Quarterly",
+      "staleAfterDays": 120,
+      "methodologyUrl": "https://data.bis.org/topics/TOTAL_CREDIT"
+    },
+    {
+      "id": "oecd-eo-growth",
+      "sourceId": "oecd",
+      "name": "Economic Outlook: GDP growth",
+      "description": "OECD estimates and projections. Years from the publication year onward are projections.",
+      "refreshCadence": "June and December, with interim updates",
+      "staleAfterDays": 200,
+      "methodologyUrl": "https://www.oecd.org/en/topics/economic-outlook.html"
+    },
+    {
+      "id": "oecd-eo-inflation",
+      "sourceId": "oecd",
+      "name": "Economic Outlook: inflation",
+      "description": "OECD estimates and projections. Years from the publication year onward are projections.",
+      "refreshCadence": "June and December, with interim updates",
+      "staleAfterDays": 200,
+      "methodologyUrl": "https://www.oecd.org/en/topics/economic-outlook.html"
+    },
+    {
+      "id": "oecd-eo-unemployment",
+      "sourceId": "oecd",
+      "name": "Economic Outlook: unemployment",
+      "description": "OECD estimates and projections. Years from the publication year onward are projections.",
+      "refreshCadence": "June and December, with interim updates",
+      "staleAfterDays": 200,
+      "methodologyUrl": "https://www.oecd.org/en/topics/economic-outlook.html"
+    }
+  ]
+}

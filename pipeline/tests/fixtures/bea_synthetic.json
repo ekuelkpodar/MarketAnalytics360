@@ -1,0 +1,85 @@
+{
+ "_note": "SYNTHETIC values for tests only. Not BEA data: no API key was available to capture a real extract. The layout follows the BEA API user guide.",
+ "tables": {
+  "BEAAPI": {
+   "Results": {
+    "ParamValue": [
+     {
+      "Key": "1",
+      "Desc": "Value Added by Industry (A) (Q)"
+     }
+    ]
+   }
+  }
+ },
+ "data": {
+  "BEAAPI": {
+   "Results": [
+    {
+     "Data": [
+      {
+       "TableID": "1",
+       "Frequency": "A",
+       "Year": "2022",
+       "Quarter": "2022",
+       "Industry": "GDP",
+       "IndustrYDescription": "Gross domestic product",
+       "DataValue": "25,000.0",
+       "NoteRef": "1"
+      },
+      {
+       "TableID": "1",
+       "Frequency": "A",
+       "Year": "2023",
+       "Quarter": "2023",
+       "Industry": "GDP",
+       "IndustrYDescription": "Gross domestic product",
+       "DataValue": "26,000.0",
+       "NoteRef": "1"
+      },
+      {
+       "TableID": "1",
+       "Frequency": "A",
+       "Year": "2022",
+       "Quarter": "2022",
+       "Industry": "3361MV",
+       "IndustrYDescription": "Motor vehicles, bodies and trailers, and parts",
+       "DataValue": "160.0",
+       "NoteRef": "1"
+      },
+      {
+       "TableID": "1",
+       "Frequency": "A",
+       "Year": "2023",
+       "Quarter": "2023",
+       "Industry": "3361MV",
+       "IndustrYDescription": "Motor vehicles, bodies and trailers, and parts",
+       "DataValue": "168.0",
+       "NoteRef": "1"
+      },
+      {
+       "TableID": "1",
+       "Frequency": "A",
+       "Year": "2022",
+       "Quarter": "2022",
+       "Industry": "211",
+       "IndustrYDescription": "Oil and gas extraction",
+       "DataValue": "300.0",
+       "NoteRef": "1"
+      },
+      {
+       "TableID": "1",
+       "Frequency": "A",
+       "Year": "2023",
+       "Quarter": "2023",
+       "Industry": "211",
+       "IndustrYDescription": "Oil and gas extraction",
+       "DataValue": "270.0",
+       "NoteRef": "1"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

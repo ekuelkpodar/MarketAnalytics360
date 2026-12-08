@@ -1,0 +1,422 @@
+code,title,kind,total_output,total_intermediate,value_added,compensation
+1111A0,Oilseed farming,industry,38216,20547,17670,1062
+1111B0,Grain farming,industry,67413,48075,19338,3149
+111200,Vegetable and melon farming,industry,18806,10655,8151,2497
+111300,Fruit and tree nut farming,industry,29958,11723,18235,5182
+111400,"Greenhouse, nursery, and floriculture production",industry,19868,9635,10233,5456
+111900,Other crop farming,industry,27160,17494,9665,4823
+112120,Dairy cattle and milk production,industry,38538,28922,9616,2179
+1121A0,"Beef cattle ranching and farming, including feedlots and dual-purpose ranching and farming",industry,88052,60750,27302,1231
+112300,Poultry and egg production,industry,44568,38756,5812,2521
+112A00,"Animal production, except cattle and poultry and eggs",industry,33065,10239,22827,2761
+113000,Forestry and logging,industry,18766,8139,10628,8288
+114000,"Fishing, hunting and trapping",industry,8480,2043,6436,895
+115000,Support activities for agriculture and forestry,industry,25650,5093,20557,16148
+211000,Oil and gas extraction,industry,245652,92883,152768,29293
+212100,Coal mining,industry,35823,17700,18123,5561
+212230,"Copper, nickel, lead, and zinc mining",industry,13355,6540,6815,1562
+2122A0,"Iron, gold, silver, and other metal ore mining",industry,15624,9136,6489,2866
+212310,Stone mining and quarrying,industry,16462,7490,8971,3221
+2123A0,Other nonmetallic mineral mining and quarrying,industry,18208,8720,9488,4414
+213111,Drilling oil and gas wells,industry,26962,13877,13085,6659
+21311A,Other support activities for mining,industry,79752,39126,40626,23306
+221100,"Electric power generation, transmission, and distribution",industry,365849,130971,234877,60608
+221200,Natural gas distribution,industry,64126,24038,40088,16820
+221300,"Water, sewage and other systems",industry,14813,5398,9414,4150
+230301,Nonresidential maintenance and repair,industry,200524,98982,101542,61068
+230302,Residential maintenance and repair,industry,80273,36118,44155,27928
+233210,Health care structures,industry,45025,15711,29314,20279
+233230,Manufacturing structures,industry,63523,27220,36302,23542
+233240,Power and communication structures,industry,102085,32647,69439,38811
+233262,Educational and vocational structures,industry,94786,41235,53551,34543
+2332A0,Office and commercial structures,industry,160242,79023,81219,54088
+2332C0,Transportation structures and highways and streets,industry,135588,63781,71807,44513
+2332D0,Other nonresidential structures,industry,114163,48243,65920,42882
+233411,Single-family residential structures,industry,254640,118749,135891,94603
+233412,Multifamily residential structures,industry,75093,34123,40970,25691
+2334A0,Other residential structures,industry,250167,141915,108252,52475
+311111,Dog and cat food manufacturing,industry,23248,16958,6290,2252
+311119,Other animal food manufacturing,industry,31524,26923,4602,2497
+311210,Flour milling and malt manufacturing,industry,16381,12912,3468,1576
+311221,Wet corn milling,industry,9737,7503,2234,1565
+311224,Soybean and other oilseed processing,industry,32660,29303,3357,716
+311225,Fats and oils refining and blending,industry,9471,8064,1407,538
+311230,Breakfast cereal manufacturing,industry,10140,7148,2992,1262
+311300,Sugar and confectionery product manufacturing,industry,37006,27224,9781,4924
+311410,Frozen food manufacturing,industry,32474,23190,9284,5260
+311420,"Fruit and vegetable canning, pickling, and drying",industry,33515,25513,8003,4977
+311513,Cheese manufacturing,industry,47785,39784,8001,3433
+311514,"Dry, condensed, and evaporated dairy product manufacturing",industry,23871,16624,7247,2428
+31151A,Fluid milk and butter manufacturing,industry,43719,35245,8474,4483
+311520,Ice cream and frozen dessert manufacturing,industry,7772,5797,1975,1312
+311615,Poultry processing,industry,67560,49784,17776,9788
+31161A,"Animal (except poultry) slaughtering, rendering, and processing",industry,148627,123898,24729,15290
+311700,Seafood product preparation and packaging,industry,13818,10766,3052,2049
+311810,Bread and bakery product manufacturing,industry,43112,28176,14935,10867
+3118A0,"Cookie, cracker, pasta, and tortilla manufacturing",industry,26376,17962,8414,4624
+311910,Snack food manufacturing,industry,38776,25905,12871,3548
+311920,Coffee and tea manufacturing,industry,13770,10425,3345,1465
+311930,Flavoring syrup and concentrate manufacturing,industry,11788,5905,5883,2398
+311940,Seasoning and dressing manufacturing,industry,21727,14974,6753,3198
+311990,All other food manufacturing,industry,29809,22783,7026,4562
+312110,Soft drink and ice manufacturing,industry,44863,31568,13294,7570
+312120,Breweries,industry,29556,17524,12032,4290
+312130,Wineries,industry,21184,12792,8392,3727
+312140,Distilleries,industry,12167,7416,4751,1208
+312200,Tobacco manufacturing,industry,47425,15789,31636,1673
+313100,"Fiber, yarn, and thread mills",industry,7085,5454,1631,1394
+313200,Fabric mills,industry,13273,8881,4391,3137
+313300,Textile and fabric finishing and fabric coating mills,industry,7035,4824,2211,1823
+314110,Carpet and rug mills,industry,9751,6186,3566,1884
+314120,Curtain and linen mills,industry,3506,2225,1281,941
+314900,Other textile product mills,industry,9064,4848,4216,3122
+315000,Apparel manufacturing,industry,10867,3668,7199,6329
+316000,Leather and allied product manufacturing,industry,4829,2594,2235,1556
+321100,Sawmills and wood preservation,industry,32968,23712,9256,5479
+321200,"Veneer, plywood, and engineered wood product manufacturing",industry,24547,15793,8754,4885
+321910,Millwork,industry,25614,16379,9235,5811
+3219A0,All other wood product manufacturing,industry,25206,16883,8323,6087
+322110,Pulp mills,industry,6825,4828,1996,546
+322120,Paper mills,industry,37741,25038,12703,6588
+322130,Paperboard mills,industry,32834,22022,10812,3313
+322210,Paperboard container manufacturing,industry,64649,48072,16577,11028
+322220,Paper bag and coated and treated paper manufacturing,industry,21459,14600,6859,4281
+322230,Stationery product manufacturing,industry,5687,4347,1340,1063
+322291,Sanitary paper product manufacturing,industry,11382,7583,3798,2476
+322299,All other converted paper product manufacturing,industry,4603,2911,1692,1091
+323110,Printing,industry,80677,41981,38696,24702
+323120,Support activities for printing,industry,3196,1340,1856,1531
+324110,Petroleum refineries,industry,494281,397458,96823,14705
+324121,Asphalt paving mixture and block manufacturing,industry,13203,10304,2898,1601
+324122,Asphalt shingle and coating materials manufacturing,industry,10833,6893,3940,1314
+324190,Other petroleum and coal products manufacturing,industry,20000,13483,6517,1810
+325110,Petrochemical manufacturing,industry,54183,31466,22717,4508
+325120,Industrial gas manufacturing,industry,9594,6077,3518,2454
+325130,Synthetic dye and pigment manufacturing,industry,6970,4431,2539,1359
+325180,Other basic inorganic chemical manufacturing,industry,31485,17113,14372,4986
+325190,Other basic organic chemical manufacturing,industry,116273,85424,30849,6309
+325211,Plastics material and resin manufacturing,industry,88646,66124,22522,7285
+3252A0,Synthetic rubber and artificial and synthetic fibers and filaments manufacturing,industry,15134,10003,5130,3752
+325310,Fertilizer manufacturing,industry,17141,9686,7455,2291
+325320,Pesticide and other agricultural chemical manufacturing,industry,14900,9047,5853,1607
+325411,Medicinal and botanical manufacturing,industry,15008,7585,7423,3941
+325412,Pharmaceutical preparation manufacturing,industry,182277,71951,110326,31768
+325413,In-vitro diagnostic substance manufacturing,industry,17621,8183,9439,3391
+325414,Biological product (except diagnostic) manufacturing,industry,35766,13945,21821,4648
+325510,Paint and coating manufacturing,industry,27818,17278,10540,3705
+325520,Adhesive manufacturing,industry,15038,8934,6104,2209
+325610,Soap and cleaning compound manufacturing,industry,39545,19559,19987,5616
+325620,Toilet preparation manufacturing,industry,43002,20144,22858,4343
+325910,Printing ink manufacturing,industry,4276,2939,1337,753
+3259A0,All other chemical product and preparation manufacturing,industry,42866,27676,15190,6756
+326110,Plastics packaging materials and unlaminated film and sheet manufacturing,industry,39196,27720,11476,6831
+326120,"Plastics pipe, pipe fitting, and unlaminated profile shape manufacturing",industry,18797,12198,6599,3541
+326130,"Laminated plastics plate, sheet (except packaging), and shape manufacturing",industry,4465,2612,1853,1372
+326140,Polystyrene foam product manufacturing,industry,9865,7152,2713,1959
+326150,Urethane and other foam product (except polystyrene) manufacturing,industry,10931,7631,3300,2214
+326160,Plastics bottle manufacturing,industry,11131,7802,3329,2279
+326190,Other plastics product manufacturing,industry,99611,67072,32539,19074
+326210,Tire manufacturing,industry,19736,13019,6716,4568
+326220,Rubber and plastics hoses and belting manufacturing,industry,5359,3253,2105,1635
+326290,Other rubber product manufacturing,industry,18257,12100,6157,3682
+327100,Clay product and refractory manufacturing,industry,8137,4131,4006,2719
+327200,Glass and glass product manufacturing,industry,26370,14406,11964,6235
+327310,Cement manufacturing,industry,8355,3796,4559,1426
+327320,Ready-mix concrete manufacturing,industry,31668,20217,11451,7003
+327330,"Concrete pipe, brick, and block manufacturing",industry,6424,3164,3261,1876
+327390,Other concrete product manufacturing,industry,12537,6440,6097,3575
+327400,Lime and gypsum product manufacturing,industry,8110,4076,4034,1290
+327910,Abrasive product manufacturing,industry,4835,1679,3157,776
+327991,Cut stone and stone product manufacturing,industry,5026,2790,2236,1699
+327992,Ground or treated mineral and earth manufacturing,industry,4361,2352,2009,571
+327993,Mineral wool manufacturing,industry,6293,3091,3202,1435
+327999,Miscellaneous nonmetallic mineral products,industry,5067,2691,2376,864
+331110,Iron and steel mills and ferroalloy manufacturing,industry,88108,66944,21164,9112
+331200,Steel product manufacturing from purchased steel,industry,22941,16165,6776,4560
+331313,Alumina refining and primary aluminum production,industry,2796,2119,676,489
+331314,Secondary smelting and alloying of aluminum,industry,5889,5098,791,378
+33131B,Aluminum product manufacturing from purchased aluminum,industry,26934,20420,6513,3665
+331410,Nonferrous metal (except aluminum) smelting and refining,industry,10252,7187,3064,798
+331420,"Copper rolling, drawing, extruding and alloying",industry,21923,17999,3923,2489
+331490,"Nonferrous metal (except copper and aluminum) rolling, drawing, extruding and alloying",industry,14050,9534,4516,2057
+331510,Ferrous metal foundries,industry,17089,10059,7030,4608
+331520,Nonferrous metal foundries,industry,12768,7582,5186,3607
+332114,Custom roll forming,industry,6790,4914,1876,675
+332119,"Metal crown, closure, and other metal stamping (except automotive)",industry,11231,6626,4605,3491
+33211A,"All other forging, stamping, and sintering",industry,12960,8434,4526,3145
+332200,Cutlery and handtool manufacturing,industry,9451,5053,4398,2858
+332310,Plate work and fabricated structural product manufacturing,industry,46725,30718,16007,11440
+332320,Ornamental and architectural metal products manufacturing,industry,43479,25612,17867,13208
+332410,Power boiler and heat exchanger manufacturing,industry,7144,4184,2960,1850
+332420,Metal tank (heavy gauge) manufacturing,industry,8392,4757,3634,2549
+332430,"Metal can, box, and other metal container (light gauge) manufacturing",industry,17955,11788,6167,3908
+332500,Hardware manufacturing,industry,8650,5665,2985,1987
+332600,Spring and wire product manufacturing,industry,9202,5403,3800,2849
+332710,Machine shops,industry,37941,18507,19433,16680
+332720,"Turned product and screw, nut, and bolt manufacturing",industry,29569,17627,11942,5736
+332800,"Coating, engraving, heat treating and allied activities",industry,25930,13458,12471,8249
+332913,Plumbing fixture fitting and trim manufacturing,industry,4851,3112,1739,836
+33291A,Valve and fittings other than plumbing,industry,26070,14318,11751,7179
+332991,Ball and roller bearing manufacturing,industry,6198,3137,3061,2122
+332996,Fabricated pipe and pipe fitting manufacturing,industry,6195,3159,3036,2316
+332999,Other fabricated metal manufacturing,industry,13875,8254,5621,4378
+33299A,"Ammunition, arms, ordnance, and accessories manufacturing",industry,13043,6781,6261,3885
+333111,Farm machinery and equipment manufacturing,industry,25067,15334,9733,5737
+333112,Lawn and garden equipment manufacturing,industry,7948,5180,2768,2002
+333120,Construction machinery manufacturing,industry,32486,20080,12405,6412
+333130,Mining and oil and gas field machinery manufacturing,industry,17586,11428,6158,5349
+333242,Semiconductor machinery manufacturing,industry,8827,3615,5213,4183
+33329A,Other industrial machinery manufacturing,industry,31444,19590,11854,7868
+333314,Optical instrument and lens manufacturing,industry,4912,2692,2220,2153
+333316,Photographic and photocopying equipment manufacturing,industry,1645,872,773,704
+333318,Other commercial and service industry machinery manufacturing,industry,19850,11856,7994,5428
+333413,Industrial and commercial fan and blower and air purification equipment manufacturing,industry,6028,3497,2531,2057
+333414,Heating equipment (except warm air furnaces) manufacturing,industry,4453,2574,1878,1003
+333415,"Air conditioning, refrigeration, and warm air heating equipment manufacturing",industry,33255,20287,12968,6400
+333511,Industrial mold manufacturing,industry,6595,3574,3021,2714
+333514,"Special tool, die, jig, and fixture manufacturing",industry,9465,4526,4939,4659
+333517,Machine tool manufacturing,industry,7891,4484,3407,3127
+33351B,"Cutting and machine tool accessory, rolling mill, and other metalworking machinery manufacturing",industry,8983,5365,3619,2869
+333611,Turbine and turbine generator set units manufacturing,industry,12997,7484,5513,2892
+333612,"Speed changer, industrial high-speed drive, and gear manufacturing",industry,3175,1864,1311,940
+333613,Mechanical power transmission equipment manufacturing,industry,4976,2768,2208,1025
+333618,Other engine equipment manufacturing,industry,25654,19556,6098,4853
+333912,Air and gas compressor manufacturing,industry,9160,5992,3167,1972
+333914,"Measuring, dispensing, and other pumping equipment manufacturing",industry,17513,10431,7082,2679
+333920,Material handling equipment manufacturing,industry,30348,18849,11499,6402
+333991,Power-driven handtool manufacturing,industry,3355,1905,1450,769
+333993,Packaging machinery manufacturing,industry,7006,4193,2813,1783
+333994,Industrial process furnace and oven manufacturing,industry,2653,1599,1053,793
+33399A,Other general purpose machinery manufacturing,industry,23115,13678,9436,4891
+33399B,Fluid power process machinery,industry,11651,7350,4301,3117
+334111,Electronic computer manufacturing,industry,19035,6143,12892,7655
+334112,Computer storage device manufacturing,industry,5298,1576,3722,2274
+334118,Computer terminals and other computer peripheral equipment manufacturing,industry,8751,3045,5706,3272
+334210,Telephone apparatus manufacturing,industry,7908,2771,5137,2971
+334220,Broadcast and wireless communications equipment,industry,29741,8916,20825,12673
+334290,Other communications equipment manufacturing,industry,5448,1699,3749,2233
+334300,Audio and video equipment manufacturing,industry,3111,1090,2021,1159
+334413,Semiconductor and related device manufacturing,industry,64183,15700,48484,26798
+334418,Printed circuit assembly (electronic assembly) manufacturing,industry,20012,6136,13876,8431
+33441A,Other electronic component manufacturing,industry,30058,9007,21051,16720
+334510,Electromedical and electrotherapeutic apparatus manufacturing,industry,33425,12034,21391,11072
+334511,"Search, detection, and navigation instruments manufacturing",industry,53861,14446,39415,23071
+334512,Automatic environmental control manufacturing,industry,3195,823,2371,1467
+334513,Industrial process variable instruments manufacturing,industry,11471,2796,8675,8013
+334514,Totalizing fluid meter and counting device manufacturing,industry,5904,2709,3196,1559
+334515,Electricity and signal testing instruments manufacturing,industry,12042,3903,8139,4816
+334516,Analytical laboratory instrument manufacturing,industry,15890,4730,11160,6764
+334517,Irradiation apparatus manufacturing,industry,9526,3164,6362,3723
+33451A,"Watch, clock, and other measuring and controlling device manufacturing",industry,13200,4393,8807,5166
+334610,Manufacturing and reproducing magnetic and optical media,industry,1867,482,1386,869
+335110,Electric lamp bulb and part manufacturing,industry,1500,636,864,803
+335120,Lighting fixture manufacturing,industry,11951,6317,5634,3406
+335210,Small electrical appliance manufacturing,industry,3595,1671,1923,1002
+335220,Major household appliance manufacturing,industry,19044,9828,9217,4761
+335311,"Power, distribution, and specialty transformer manufacturing",industry,5345,2408,2937,2472
+335312,Motor and generator manufacturing,industry,10290,6343,3947,3097
+335313,Switchgear and switchboard apparatus manufacturing,industry,12093,6644,5449,3309
+335314,Relay and industrial control manufacturing,industry,10666,5520,5146,4911
+335911,Storage battery manufacturing,industry,7502,4853,2649,1839
+335912,Primary battery manufacturing,industry,2423,634,1789,1086
+335920,Communication and energy wire and cable manufacturing,industry,11411,7503,3908,2330
+335930,Wiring device manufacturing,industry,14313,6470,7844,3960
+335991,Carbon and graphite product manufacturing,industry,3439,1564,1876,715
+335999,All other miscellaneous electrical equipment and component manufacturing,industry,10835,6237,4598,2767
+336111,Automobile manufacturing,industry,40000,28051,11949,6382
+336112,Light truck and utility vehicle manufacturing,industry,212846,157114,55732,14210
+336120,Heavy duty truck manufacturing,industry,26192,20600,5592,2619
+336211,Motor vehicle body manufacturing,industry,14892,10773,4119,3658
+336212,Truck trailer manufacturing,industry,11042,8164,2878,2103
+336213,Motor home manufacturing,industry,5565,4197,1368,1318
+336214,Travel trailer and camper manufacturing,industry,17704,11640,6064,2885
+336310,Motor vehicle gasoline engine and engine parts manufacturing,industry,39889,31083,8805,5110
+336320,Motor vehicle electrical and electronic equipment manufacturing,industry,24026,17682,6344,4364
+336350,Motor vehicle transmission and power train parts manufacturing,industry,41967,29474,12493,7132
+336360,Motor vehicle seating and interior trim manufacturing,industry,31795,23691,8104,4702
+336370,Motor vehicle metal stamping,industry,37909,26731,11179,6486
+336390,Other motor vehicle parts manufacturing,industry,65677,47759,17918,9975
+3363A0,"Motor vehicle steering, suspension component (except spring), and brake systems manufacturing",industry,27452,21086,6366,4394
+336411,Aircraft manufacturing,industry,149569,75146,74423,29130
+336412,Aircraft engine and engine parts manufacturing,industry,46666,28302,18364,9060
+336413,Other aircraft parts and auxiliary equipment manufacturing,industry,37139,19624,17515,9554
+336414,Guided missile and space vehicle manufacturing,industry,19803,9725,10078,9833
+33641A,Propulsion units and parts for space vehicles and guided missiles,industry,9506,7025,2481,1973
+336500,Railroad rolling stock manufacturing,industry,12800,9665,3135,1480
+336611,Ship building and repairing,industry,25522,13298,12224,10395
+336612,Boat building,industry,10467,7735,2732,2055
+336991,"Motorcycle, bicycle, and parts manufacturing",industry,7579,3869,3710,2188
+336992,"Military armored vehicle, tank, and tank component manufacturing",industry,7647,4256,3391,1840
+336999,All other transportation equipment manufacturing,industry,8768,6010,2758,1457
+337110,Wood kitchen cabinet and countertop manufacturing,industry,15060,8330,6730,6033
+337121,Upholstered household furniture manufacturing,industry,12304,8098,4206,2962
+337122,Nonupholstered wood household furniture manufacturing,industry,4086,2477,1610,1502
+337127,Institutional furniture manufacturing,industry,4910,2992,1919,1514
+33712N,Other household nonupholstered furniture,industry,3377,2402,975,638
+337215,"Showcase, partition, shelving, and locker manufacturing",industry,7293,4272,3021,2698
+33721A,Office furniture and custom architectural woodwork and millwork manufacturing,industry,19020,11911,7109,4556
+337900,Other furniture related product manufacturing,industry,10189,6904,3285,2055
+339112,Surgical and medical instrument manufacturing,industry,42948,15485,27463,15116
+339113,Surgical appliance and supplies manufacturing,industry,35082,14540,20542,11166
+339114,Dental equipment and supplies manufacturing,industry,4760,2267,2493,1477
+339115,Ophthalmic goods manufacturing,industry,6467,2465,4002,2289
+339116,Dental laboratories,industry,5671,2552,3119,2680
+339910,Jewelry and silverware manufacturing,industry,7951,5033,2918,1723
+339920,Sporting and athletic goods manufacturing,industry,10286,5504,4783,3403
+339930,"Doll, toy, and game manufacturing",industry,2016,713,1303,1139
+339940,Office supplies (except paper) manufacturing,industry,2851,1893,958,791
+339950,Sign manufacturing,industry,13727,7790,5937,5201
+339990,All other miscellaneous manufacturing,industry,26862,13999,12862,8819
+4200ID,Customs duties,industry,0,0,0,
+423100,Motor vehicle and motor vehicle parts and supplies,industry,132717,69921,62796,28670
+423400,Professional and commercial equipment and supplies,industry,201491,84999,116492,81746
+423600,Household appliances and electrical and electronic goods,industry,228747,118713,110034,45681
+423800,"Machinery, equipment, and supplies",industry,173715,76097,97618,63904
+423A00,Other durable goods merchant wholesalers,industry,270531,133509,137022,76780
+424200,Drugs and druggists’ sundries,industry,211954,107527,104428,43090
+424400,Grocery and related product wholesalers,industry,173300,80140,93160,55047
+424700,Petroleum and petroleum products,industry,61861,26450,35411,16763
+424A00,Other nondurable goods merchant wholesalers,industry,336977,159868,177109,97018
+425000,Wholesale electronic markets and agents and brokers,industry,51875,20508,31367,24242
+441000,Motor vehicle and parts dealers,industry,309788,119953,189835,118071
+444000,Building material and garden equipment and supplies dealers,industry,121484,38880,82604,52804
+445000,Food and beverage stores,industry,226985,87171,139814,96461
+446000,Health and personal care stores,industry,103096,37824,65272,50169
+447000,Gasoline stations,industry,93663,45675,47988,24942
+448000,Clothing and clothing accessories stores,industry,123876,70828,53047,37806
+452000,General merchandise stores,industry,195946,81822,114125,93086
+454000,Nonstore retailers,industry,276509,113633,162877,42272
+481000,Air transportation,industry,214601,107619,106983,57095
+482000,Rail transportation,industry,81045,35235,45810,21893
+483000,Water transportation,industry,54799,41020,13780,7144
+484000,Truck transportation,industry,366619,189187,177432,96307
+485000,Transit and ground passenger transportation,industry,77284,34893,42391,21954
+486000,Pipeline transportation,industry,47995,7067,40928,7617
+48A000,Scenic and sightseeing transportation and support activities for transportation,industry,141492,73182,68311,47282
+491000,Postal service,industry,69731,12702,57030,54249
+492000,Couriers and messengers,industry,96928,40528,56400,38870
+493000,Warehousing and storage,industry,123701,62718,60983,53892
+4B0000,All other retail,industry,185299,72234,113065,91257
+511110,Newspaper publishers,industry,26038,8175,17862,9580
+511120,Periodical Publishers,industry,27642,10613,17029,10016
+511130,Book publishers,industry,38494,20427,18067,5911
+5111A0,"Directory, mailing list, and other publishers",industry,10842,4469,6373,2805
+511200,Software publishers,industry,281109,105590,175519,71879
+512100,Motion picture and video industries,industry,129761,48433,81328,33679
+512200,Sound recording industries,industry,18217,4577,13639,1757
+515100,Radio and television broadcasting,industry,92801,52005,40796,17950
+515200,Cable and other subscription programming,industry,108040,47205,60835,10426
+517110,Wired telecommunications carriers,industry,330610,158076,172534,61328
+517210,Wireless telecommunications carriers (except satellite),industry,249104,119187,129917,12221
+517A00,"Satellite, telecommunications resellers, and all other telecommunications",industry,44156,23453,20703,10248
+518200,"Data processing, hosting, and related services",industry,175248,79853,95395,42813
+519130,Internet publishing and broadcasting and Web search portals,industry,180015,70686,109329,52084
+5191A0,"News syndicates, libraries, archives and all other information services",industry,8443,533,7910,6076
+522A00,Nondepository credit intermediation and related activities,industry,398838,190188,208650,97437
+523900,Other financial investment activities,industry,349050,172095,176955,153414
+523A00,Securities and commodity contracts intermediation and brokerage,industry,198987,93795,105192,97818
+524113,Direct life insurance carriers,industry,88447,37055,51392,34310
+5241XX,"Insurance carriers, except direct life",industry,567910,273841,294069,116031
+524200,"Insurance agencies, brokerages, and related activities",industry,362909,163355,199554,120664
+525000,"Funds, trusts, and other financial vehicles",industry,157323,150527,6796,2059
+52A000,Monetary authorities and depository credit intermediation,industry,657055,218868,438187,165916
+531HSO,Owner-occupied housing,industry,1555683,212560,1343122,
+531HST,Tenant-occupied housing,industry,496703,25763,470939,18920
+531ORE,Other real estate,industry,1265134,747583,517552,93508
+532100,Automotive equipment rental and leasing,industry,64106,30603,33503,11024
+532400,Commercial and industrial machinery and equipment rental and leasing,industry,87786,39248,48538,13103
+532A00,General and consumer goods rental,industry,27375,11728,15647,9111
+533000,Lessors of nonfinancial intangible assets,industry,157204,54885,102319,2990
+541100,Legal services,industry,339319,88283,251036,131525
+541200,"Accounting, tax preparation, bookkeeping, and payroll services",industry,171070,46338,124732,88558
+541300,"Architectural, engineering, and related services",industry,329208,120683,208525,149700
+541400,Specialized design services,industry,35233,11146,24087,11468
+541511,Custom computer programming services,industry,152686,38249,114436,99401
+541512,Computer systems design services,industry,269552,93822,175730,140481
+54151A,"Other computer related services, including facilities management",industry,49081,17586,31495,24875
+541610,Management consulting services,industry,251691,79697,171994,125104
+5416A0,Environmental and other technical consulting services,industry,53324,22011,31312,27523
+541700,Scientific research and development services,industry,255320,134462,120857,97150
+541800,"Advertising, public relations, and related services",industry,128849,40413,88436,45888
+541920,Photographic services,industry,12489,5189,7301,2172
+541940,Veterinary services,industry,42489,12908,29581,19253
+5419A0,"All other miscellaneous professional, scientific, and technical services",industry,88232,32612,55620,27448
+550000,Management of companies and enterprises,industry,567114,198490,368625,324518
+561100,Office administrative services,industry,64882,23607,41275,38562
+561200,Facilities support services,industry,29554,16310,13244,8062
+561300,Employment services,industry,385839,137429,248410,176327
+561400,Business support services,industry,79528,37389,42138,33176
+561500,Travel arrangement and reservation services,industry,58762,32962,25800,17878
+561600,Investigation and security services,industry,66053,23171,42882,37273
+561700,Services to buildings and dwellings,industry,193478,93637,99841,75161
+561900,Other support services,industry,55186,25368,29818,22892
+562000,Waste management and remediation services,industry,113865,62457,51408,30195
+611100,Elementary and secondary schools,industry,48099,11064,37035,34563
+611A00,"Junior colleges, colleges, universities, and professional schools",industry,233920,65336,168584,121810
+611B00,Other educational services,industry,74574,35482,39092,36048
+621100,Offices of physicians,industry,494361,186753,307608,279251
+621200,Offices of dentists,industry,129727,30505,99222,57872
+621300,Offices of other health practitioners,industry,103796,26134,77662,43302
+621400,Outpatient care centers,industry,163091,62354,100737,73909
+621500,Medical and diagnostic laboratories,industry,55022,15463,39559,20867
+621600,Home health care services,industry,90118,24955,65163,52907
+621900,Other ambulatory health care services,industry,34752,16518,18234,17101
+622000,Hospitals,industry,843933,360018,483915,396274
+623A00,Nursing and community care facilities,industry,186186,77963,108223,98255
+623B00,"Residential mental health, substance abuse, and other residential care facilities",industry,54735,18554,36181,33285
+624100,Individual and family services,industry,117803,42097,75706,68790
+624400,Child day care services,industry,52663,24149,28514,25402
+624A00,"Community food, housing, and other relief services, including rehabilitation services",industry,53043,30061,22982,19894
+711100,Performing arts companies,industry,26930,11300,15631,7264
+711200,Spectator sports,industry,48962,13225,35737,25961
+711500,"Independent artists, writers, and performers",industry,45205,13691,31515,9125
+711A00,Promoters of performing arts and sports and agents for public figures,industry,51321,25272,26049,10192
+712000,"Museums, historical sites, zoos, and parks",industry,20528,8708,11820,6975
+713100,Amusement parks and arcades,industry,21158,7949,13209,8012
+713200,Gambling industries (except casino hotels),industry,35404,16151,19253,9103
+713900,Other amusement and recreation industries,industry,87055,42447,44608,37082
+721000,Accommodation,industry,258207,106617,151590,82723
+722110,Full-service restaurants,industry,347105,152514,194591,153383
+722211,Limited-service restaurants,industry,317136,184662,132474,92629
+722A00,All other food and drinking places,industry,100899,39256,61643,52024
+811100,Automotive repair and maintenance (including car washes),industry,131352,60503,70849,45483
+811200,Electronic and precision equipment repair and maintenance,industry,20997,7818,13179,8659
+811300,Commercial and industrial machinery and equipment repair and maintenance,industry,42351,18084,24267,15059
+811400,Personal and household goods repair and maintenance,industry,23952,11545,12407,6344
+812100,Personal care services,industry,79575,36157,43418,29909
+812200,Death care services,industry,23216,9564,13652,7741
+812300,Dry-cleaning and laundry services,industry,28173,9885,18288,13444
+812900,Other personal services,industry,67381,32512,34869,18426
+813100,Religious organizations,industry,100432,31179,69252,57158
+813A00,"Grantmaking, giving, and social advocacy organizations",industry,59649,20445,39204,29428
+813B00,"Civic, social, professional, and similar organizations",industry,99722,38024,61699,55157
+814000,Private households,industry,18684,0,18684,18684
+F01000,Personal consumption expenditures,final,,,,
+F02E00,Nonresidential private fixed investment in equipment,final,,,,
+F02N00,Nonresidential private fixed investment in intellectual property products,final,,,,
+F02R00,Residential private fixed investment,final,,,,
+F02S00,Nonresidential private fixed investment in structures,final,,,,
+F03000,Change in private inventories,final,,,,
+F04000,Exports of goods and services,final,,,,
+F06C00,Federal Government defense: Consumption expenditures,final,,,,
+F06E00,Federal national defense: Gross investment in equipment,final,,,,
+F06N00,Federal national defense: Gross investment in intellectual property products,final,,,,
+F06S00,Federal national defense: Gross investment in structures,final,,,,
+F07C00,Federal Government nondefense: Consumption expenditures,final,,,,
+F07E00,Federal nondefense: Gross investment in equipment,final,,,,
+F07N00,Federal nondefense: Gross investment in intellectual property products,final,,,,
+F07S00,Federal nondefense: Gross investment in structures,final,,,,
+F10C00,State and local government consumption expenditures,final,,,,
+F10E00,State and local: Gross investment in equipment,final,,,,
+F10N00,State and local: Gross investment in intellectual property products,final,,,,
+F10S00,State and local: Gross investment in structures,final,,,,
+GSLGE,State and local government (educational services),industry,1019982,211797,808185,731648
+GSLGH,State and local government (hospitals and health services),industry,312935,155740,157195,139316
+GSLGO,State and local government (other services),industry,935967,356474,579493,467952
+S00101,Federal electric utilities,industry,15873,9310,6563,1997
+S00102,Other federal government enterprises,industry,15546,8492,7053,2973
+S00201,State and local government passenger transit,industry,16928,26997,-10069,26850
+S00202,State and local government electric utilities,industry,63412,33921,29491,10203
+S00203,Other state and local government enterprises,industry,292843,148806,144037,69979
+S00500,Federal general government (defense),industry,624290,218671,405619,246097
+S00600,Federal general government (nondefense),industry,405353,108827,296526,184220
