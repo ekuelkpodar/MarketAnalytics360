@@ -438,7 +438,8 @@ test("scenarios: every result is labeled hypothetical and states its assumptions
     return;
   }
   for (const id of ["scenario-fuel", "scenario-market", "scenario-input"]) {
-    await expect(page.getByTestId(id).locator('[data-info-state="hypothetical"]')).toBeVisible();
+    // The market card carries a second label once its second-round table has loaded.
+    await expect(page.getByTestId(id).locator('[data-info-state="hypothetical"]').first()).toBeVisible();
     await expect(page.getByTestId(id)).toContainText("What this assumes");
   }
   // Fuel: a net exporter gains from dearer fuel and loses when the sign flips.
