@@ -112,7 +112,7 @@ describe("pressure points", () => {
   ];
 
   it("applies each rule to the latest published figure and leaves missing ones unchecked", () => {
-    const by = new Map(pressureChecks(list, "Lower middle income").map((c) => [c.id, c]));
+    const by = new Map(pressureChecks(list, "Lower middle income", 2026).map((c) => [c.id, c]));
     expect(by.get("reserves")!.triggered).toBe(true);
     expect(by.get("current_account")!.triggered).toBe(true);
     expect(by.get("inflation")!.triggered).toBe(false);
@@ -121,8 +121,22 @@ describe("pressure points", () => {
     expect(by.get("credit_boom")!.triggered).toBeNull();
   });
 
+  it("shows but does not judge a figure more than three years old", () => {
+    const check = pressureChecks(list, "Lower middle income", 2030).find((c) => c.id === "reserves")!;
+    expect(check).toMatchObject({ triggered: null, value: 2.1 });
+    expect(check.skipped).toMatch(/three years old/);
+  });
+
+  it("falls back to annual inflation where no monthly figure is on file", () => {
+    const annual = [series("inflation", [pt("2025-01-01", 14)])];
+    expect(pressureChecks(annual, null, 2026).find((c) => c.id === "inflation")).toMatchObject({ triggered: true, indicator: "inflation", value: 14 });
+    // A current monthly figure wins over the annual one.
+    const both = [...annual, series("cpi_inflation", [pt("2026-10-01", 4)])];
+    expect(pressureChecks(both, null, 2026).find((c) => c.id === "inflation")).toMatchObject({ triggered: false, indicator: "cpi_inflation" });
+  });
+
   it("does not apply the reserves rules to high-income economies", () => {
-    const check = pressureChecks(list, "High income").find((c) => c.id === "reserves")!;
+    const check = pressureChecks(list, "High income", 2026).find((c) => c.id === "reserves")!;
     expect(check.triggered).toBeNull();
     expect(check.skipped).toMatch(/high-income/);
   });

@@ -1,3 +1,4 @@
+import { SpilloverRow } from "./links";
 // What-if arithmetic. Everything here is hypothetical: a stated change is pushed through
 // observed trade and input-output figures with fixed, simple assumptions. None of it is a forecast.
 
@@ -120,7 +121,15 @@ export interface ScenarioOptions {
   products: { code: string; title: string }[];
 }
 export interface FuelScenario { status: ScenarioStatus; pct: number; rows: FuelEffect[]; sources: ScenarioSource[] }
-export interface MarketScenario { status: ScenarioStatus; pct: number; market: { iso3: string; name: string } | null; rows: MarketEffect[]; sources: ScenarioSource[] }
+export interface MarketScenario {
+  status: ScenarioStatus;
+  pct: number;
+  market: { iso3: string; name: string } | null;
+  rows: MarketEffect[];
+  /** The same fall followed one step further: economies ranked by what they lose when the first-round losers import less. */
+  spillover: SpilloverRow[];
+  sources: ScenarioSource[];
+}
 export interface InputScenario {
   status: ScenarioStatus;
   pct: number;

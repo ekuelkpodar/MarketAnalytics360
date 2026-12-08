@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import {
   FUEL_ASSUMPTIONS, FuelScenario, INPUT_ASSUMPTIONS, InputScenario, MARKET_ASSUMPTIONS, MarketScenario, ScenarioOptions, ScenarioSource
 } from "../lib/scenarios";
+import { SPILLOVER_ASSUMPTIONS } from "../lib/links";
 import { EmptyState, InfoStateBadge } from "./common/InfoState";
 
 type Load<T> = { state: "loading" } | { state: "failed" } | { state: "done"; data: T };
@@ -182,6 +183,36 @@ function MarketCard({ options }: { options: ScenarioOptions | null }) {
       )}
       {rows.length > 0 && <div className="mt-1 text-[11px] text-slate-500">The twenty economies with the largest loss relative to GDP, of {load.state === "done" ? load.data.rows.length : 0} that report exports to {name}.</div>}
       <Assumptions items={MARKET_ASSUMPTIONS} sources={load.state === "done" ? load.data.sources : []} />
+      {load.state === "done" && load.data.spillover?.length > 0 && (
+        <div className="mt-4 border-t border-slate-200 pt-3" data-testid="scenario-spillover">
+          <div className="flex flex-wrap items-center gap-2">
+            <h3 className="text-sm font-semibold text-slate-800">One step further: when the losers buy less themselves</h3>
+            <InfoStateBadge state="hypothetical" />
+          </div>
+          <p className="mt-1 max-w-3xl text-xs text-slate-600">
+            The economies above lose income, so they import less from everyone else. This ranks economies by that second-round loss, which can reach countries that sell little to {name} directly.
+            It rests on a cruder assumption than the first round; read it as a direction, not a number.
+          </p>
+          <div className="mt-2 overflow-auto rounded-lg border border-slate-200">
+            <table className="w-full text-left text-xs" data-testid="spillover-table">
+              <thead className="bg-slate-50 text-slate-500">
+                <tr><th className="px-3 py-2">Exporter</th><th className="px-3 py-2 text-right">First round, share of GDP</th><th className="px-3 py-2 text-right">Second round, sales lost</th><th className="px-3 py-2 text-right">Second round, share of GDP</th></tr>
+              </thead>
+              <tbody>
+                {load.data.spillover.map((r) => (
+                  <tr key={r.iso3} className="border-t border-slate-100">
+                    <td className="px-3 py-1.5 font-medium text-slate-900">{r.name}</td>
+                    <td className="px-3 py-1.5 text-right tabular-nums">{r.firstPctGdp == null ? "not on file" : `${r.firstPctGdp.toFixed(2)}%`}</td>
+                    <td className="px-3 py-1.5 text-right tabular-nums">{usd.format(r.secondUsd)}</td>
+                    <td className="px-3 py-1.5 text-right tabular-nums">{r.secondPctGdp!.toFixed(3)}%</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <Assumptions items={SPILLOVER_ASSUMPTIONS} sources={[]} />
+        </div>
+      )}
     </section>
   );
 }

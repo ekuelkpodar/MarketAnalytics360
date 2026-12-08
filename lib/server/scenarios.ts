@@ -1,6 +1,8 @@
 import { DatasetInfo } from "../observedTypes";
 import { FuelRow, FuelScenario, fuelShock, InputScenario, MarketRow, MarketScenario, marketShock, propagateCost, ScenarioOptions, ScenarioSource } from "../scenarios";
+import { spillover } from "../links";
 import { Queryable } from "./db";
+import { latestGdp, tradeMatrix } from "./links";
 import { datasetInfo } from "./industrySeries";
 
 const FUELS = "27-27_Fuels";
@@ -53,7 +55,7 @@ export async function getFuelScenario(db: Queryable, pct: number): Promise<FuelS
 }
 
 export async function getMarketScenario(db: Queryable, market: string, pct: number): Promise<MarketScenario> {
-  const [{ rows }, name] = await Promise.all([
+  const [{ rows }, name, trade, gdp] = await Promise.all([
     db.query(
       `select t.reporter_iso3 as iso3, c.name, t.year, t.value_usd as to_market, w.value_usd as total, g.value as gdp
        from trade_partners t
@@ -63,12 +65,19 @@ export async function getMarketScenario(db: Queryable, market: string, pct: numb
        where t.flow = 'export' and t.partner_iso3 = $1`,
       [market]
     ),
-    db.query(`select iso3, name from countries where iso3 = $1`, [market])
+    db.query(`select iso3, name from countries where iso3 = $1`, [market]),
+    tradeMatrix(db),
+    latestGdp(db)
   ]);
+  const names = new Map([...trade.meta].map(([iso3, m]) => [iso3, m.name]));
+  const second = spillover(trade.matrix, market, pct, gdp, names)
+    .filter((r) => r.secondPctGdp != null && r.secondUsd > 0)
+    .sort((a, b) => b.secondPctGdp! - a.secondPctGdp!)
+    .slice(0, 20);
   const data: MarketRow[] = rows.map((r) => ({
     iso3: r.iso3, name: r.name, year: Number(r.year), exportsToMarket: Number(r.to_market), totalExports: r.total == null ? null : Number(r.total), gdp: r.gdp == null ? null : Number(r.gdp)
   }));
-  return { status: data.length ? "ok" : "no_data", pct, market: name.rows[0] ?? null, rows: marketShock(data, pct), sources: await sources(db, ["wits-trade", "wb-wdi"]) };
+  return { status: data.length ? "ok" : "no_data", pct, market: name.rows[0] ?? null, rows: marketShock(data, pct), spillover: data.length ? second : [], sources: await sources(db, ["wits-trade", "wb-wdi"]) };
 }
 
 type Matrix = { year: number; shares: Map<string, Map<string, number>>; titles: Map<string, string> };

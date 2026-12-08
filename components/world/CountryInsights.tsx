@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { ANALOGUE_NOTE, Analogues, Nowcast, NOWCAST_METHOD, PRESSURE_NOTE, PressureCheck, ProjectionRow } from "../../lib/insights";
 import { formatIndicator, formatWorldPeriod, indicatorById } from "../../lib/world";
 import { InfoStateBadge } from "../common/InfoState";
@@ -54,7 +55,7 @@ export function PressurePanel({ checks, onIndicator }: { checks: PressureCheck[]
         <h3 className="text-sm font-semibold text-slate-800">Pressure points: {crossed} of {made} lines crossed</h3>
         <InfoStateBadge state="derived" />
       </div>
-      <p className="mt-1 text-xs text-slate-600">{PRESSURE_NOTE}</p>
+      <p className="mt-1 text-xs text-slate-600">{PRESSURE_NOTE} <Link href="/risk" className="font-medium text-blue-700 underline underline-offset-2">Compare with every other economy</Link>.</p>
       <div className="mt-2 overflow-auto rounded-lg border border-slate-200">
         <table className="w-full text-left text-xs">
           <thead className="bg-slate-50 text-slate-500"><tr><th className="px-3 py-2">Check</th><th className="px-3 py-2">The line</th><th className="px-3 py-2 text-right">Latest figure</th><th className="px-3 py-2">Result</th></tr></thead>
