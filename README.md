@@ -1,8 +1,8 @@
 # MarketAnalytics360
 
 An industry and economy intelligence dashboard: 93 industry profiles, official U.S. statistics matched to each
-profile through NAICS, a world view of about 215 economies, and AI reports grounded in that data. Every figure on screen is labeled with what it is —
-observed, derived, estimated, sample or AI-generated — and where data is missing the app says so instead of
+profile through NAICS, a one-page global dashboard, a world view of about 215 economies, what-if scenarios, and AI reports grounded in that data. Every figure on screen is labeled with what it is —
+observed, derived, estimated, forecast, hypothetical, sample or AI-generated — and where data is missing the app says so instead of
 filling the gap.
 
 ![Landing page](docs/screenshots/landing.png)
@@ -224,7 +224,7 @@ Then start the web app with the same `DATABASE_URL` (add it to `.env.local`).
 | Job | Data | Key | Status |
 |---|---|---|---|
 | `m360 ingest qcew` | BLS employment, establishments and wages by NAICS | none | Run live; shown in the console |
-| `m360 ingest global` | Countries; World Bank indicators and commodity prices; IMF World Economic Outlook; BIS policy rates and exchange rates; the monthly and quarterly BIS and OECD series (`m360 ingest current` runs those alone) | none | Run live; shown in the world view |
+| `m360 ingest global` | Countries; World Bank indicators and commodity prices; IMF World Economic Outlook; BIS policy rates and exchange rates; the monthly, quarterly and outlook series from BIS and the OECD, including bond yields, share prices, debt, cross-border bank claims and OECD projections (`m360 ingest current` runs those alone) | none | Run live; shown in the world view |
 | `m360 ingest industry-intl` | ILOSTAT employment by industry; Eurostat value added and employment by industry | none | Run live; shown in the world view and the console |
 | `m360 ingest trade` | World Bank WITS goods trade by partner and product group | none | Run live; shown in the world view and the scenarios |
 | `m360 ingest io` | BEA input-output use table, 2017 benchmark | none | Run live; shown in the console |
@@ -279,8 +279,12 @@ sign-in, AI is disabled unless `ALLOW_UNAUTHENTICATED_AI=true`. See `docs/SUPABA
 - Industry profiles under `/data` are hand-written qualitative summaries without source citations.
 - Observed series come straight from the publishers' records; nothing is estimated or filled in.
 - Year-over-year changes are calculated from observed values and labeled "Derived".
-- IMF projections are labeled "Forecast"; the World Bank's modelled unemployment and population figures are
-  labeled "Estimated".
+- IMF and OECD projections are labeled "Forecast"; the World Bank's modelled unemployment and population
+  figures and the BIS debt service ratios are labeled "Estimated".
+- Medians, breadth shares, the central-bank tracker, pressure checks and similar past years are calculated here
+  from published figures and labeled "Derived". The pressure checks are rules of thumb, not a rating.
+- The growth estimate for the quarter in progress is this application's own, labeled "Estimated", and appears
+  only where the method beat two simple guesses on past quarters.
 - Scenario results are labeled "Hypothetical" and list their assumptions; they are arithmetic, not forecasts.
 - Trade figures are goods only, as declared by the reporting country.
 - The `/os` page is mostly illustrative sample data, labeled as such; its "Global macro" section is real.
