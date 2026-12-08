@@ -758,6 +758,18 @@
       "description": "What banks abroad are owed by the country's residents: loans, deposits and securities held across the border, as reported to the BIS. A fall can mean foreign lenders are pulling back."
     },
     {
+      "id": "financial_stress",
+      "label": "Financial market stress",
+      "short": "Market stress",
+      "unit": "index, 0 to 1",
+      "format": "number",
+      "category": "Financial conditions",
+      "dataset": "ecb-ciss",
+      "sourceCode": "CISS",
+      "infoState": "observed",
+      "description": "The ECB's composite indicator of systemic stress: one number from 0 (calm) to 1 (extreme) combining strains in money, bond, equity and currency markets and in banks. Published daily; the last day of each month is shown, and for the month in progress the latest day."
+    },
+    {
       "id": "household_debt_gdp",
       "label": "Household debt",
       "short": "Household debt",

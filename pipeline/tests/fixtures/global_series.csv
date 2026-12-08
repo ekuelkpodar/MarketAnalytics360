@@ -758,3 +758,8 @@ imf-weo,GGXCNL_NGDP:ZAF,"Government budget balance, IMF estimate and projection:
 oecd-industrial-production,DEU,"Industrial production, seasonally adjusted: Germany",industrial_production,"index, 2015 = 100",monthly,Germany,DEU,
 oecd-industrial-production,JPN,"Industrial production, seasonally adjusted: Japan",industrial_production,"index, 2015 = 100",monthly,Japan,JPN,
 oecd-industrial-production,USA,"Industrial production, seasonally adjusted: United States",industrial_production,"index, 2015 = 100",monthly,United States,USA,
+ecb-ciss,CHN,Composite indicator of systemic stress: China,financial_stress,"index, 0 to 1",monthly,China,CHN,
+ecb-ciss,DEU,Composite indicator of systemic stress: Germany,financial_stress,"index, 0 to 1",monthly,Germany,DEU,
+ecb-ciss,EMU,Composite indicator of systemic stress: Euro area,financial_stress,"index, 0 to 1",monthly,Euro area,EMU,
+ecb-ciss,GBR,Composite indicator of systemic stress: United Kingdom,financial_stress,"index, 0 to 1",monthly,United Kingdom,GBR,
+ecb-ciss,USA,Composite indicator of systemic stress: United States,financial_stress,"index, 0 to 1",monthly,United States,USA,

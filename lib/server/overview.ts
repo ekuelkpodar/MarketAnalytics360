@@ -20,7 +20,7 @@ const BREADTH: { id: string; indicator: string; label: string; detail: string; l
 export async function getWorldSummary(db: Queryable): Promise<WorldSummary> {
   const now = new Date();
   const since = `${now.getUTCFullYear() - BREADTH_YEARS - 1}-01-01`;
-  const ids = ["weo_gdp_growth", "weo_inflation", "weo_unemployment", "policy_rate", "cpi_inflation", "gdp_growth_quarterly", "unemployment_monthly", "leading_indicator", "bond_yield_10y"];
+  const ids = ["weo_gdp_growth", "weo_inflation", "weo_unemployment", "policy_rate", "cpi_inflation", "gdp_growth_quarterly", "unemployment_monthly", "leading_indicator", "bond_yield_10y", "financial_stress"];
   const [countries, pulse, ...raw] = await Promise.all([
     countryMap(db),
     getWorldPulse(db),
@@ -65,6 +65,21 @@ export async function getWorldSummary(db: Queryable): Promise<WorldSummary> {
       note: `${note} (${m.count})`, state: "derived", indicator: id
     });
   }
+  // Market stress is published for a few large areas only, so the United States and the euro area are shown rather than a median.
+  const stress = (iso3: string) => by.get("financial_stress")!.all.find((s) => s.iso3 === iso3)?.points.filter((p) => !p.forecast) ?? [];
+  const us = stress("USA");
+  const euro = stress("EMU");
+  if (us.length) {
+    const last = us[us.length - 1];
+    const before = us.find((p) => p.period === `${Number(last.period.slice(0, 4)) - 1}${last.period.slice(4)}`);
+    const peak = us.reduce((a, b) => (b.value > a.value ? b : a));
+    headlines.push({
+      id: "financial_stress", label: "Market stress, United States", value: Number(last.value.toFixed(3)), format: "number", period: last.period, frequency: "monthly",
+      previous: before ? { value: Number(before.value.toFixed(3)), label: "a year earlier" } : null,
+      note: `ECB indicator, 0 is calm and 1 extreme${euro.length ? `; euro area ${euro[euro.length - 1].value.toFixed(3)}` : ""}; highest since ${us[0].period.slice(0, 4)} was ${peak.value.toFixed(2)} in ${peak.period.slice(0, 4)}`,
+      state: "observed", indicator: "financial_stress"
+    });
+  }
   const oil = pulse.commodities.find((c) => c.key === "crude_oil_brent");
   if (oil) {
     headlines.push({
@@ -86,8 +101,12 @@ export async function getWorldSummary(db: Queryable): Promise<WorldSummary> {
   const cycle = year ? cyclePoints(economies("weo_gdp_growth"), economies("weo_inflation"), year) : [];
   const datasets = (await Promise.all([...new Set(ids.map((id) => indicatorById(id)!.dataset)), "wb-commodities"].map((id) => datasetInfo(db, id)))).filter((d): d is DatasetInfo => d !== null);
 
+  // The ten most notable changes, plus other kinds of change that a run of policy moves would otherwise crowd out.
+  const top = pulse.changes.slice(0, 10);
+  const changes = [...top, ...pulse.changes.filter((c) => c.kind !== "policy_rate" && !top.includes(c)).slice(0, 6)];
+
   return {
     status: headlines.length || lines.length ? "ok" : "no_data",
-    headlines, breadth: lines, regions, cycle: { year, points: cycle }, policy: policyTracker(by.get("policy_rate")!.all), changes: pulse.changes.slice(0, 10), datasets
+    headlines, breadth: lines, regions, cycle: { year, points: cycle }, policy: policyTracker(by.get("policy_rate")!.all), changes, datasets
   };
 }

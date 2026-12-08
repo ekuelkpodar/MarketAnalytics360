@@ -4,7 +4,7 @@ from datetime import date
 
 from . import db, registry
 from .http import client
-from .sources import bea, bea_io, bis, bls_timeseries, cbp, commodities, fred, imf_weo, industry_intl, qcew, sdmx_flows, wits, worldbank
+from .sources import bea, bea_io, bis, bis_banking, bls_timeseries, cbp, commodities, fred, imf_weo, industry_intl, qcew, sdmx_flows, wits, worldbank
 
 
 def _quarter(text: str) -> tuple[int, int]:
@@ -62,6 +62,7 @@ def main(argv: list[str] | None = None) -> None:
     cur = which.add_parser("current", help="monthly and quarterly country data from BIS and the OECD (no key)")
     cur.add_argument("--only", nargs="+", choices=sorted(sdmx_flows.FLOWS))
     which.add_parser("industry-intl", help="employment by industry (ILOSTAT) and value added by industry (Eurostat), by country (no key)")
+    which.add_parser("bank-links", help="cross-border bank lending between pairs of countries from the BIS (no key)")
     tr = which.add_parser("trade", help="goods trade by partner and product group from World Bank WITS (no key)")
     tr.add_argument("--years", nargs="+", type=int, help="years to try, newest wins per reporter (default: three and four years back)")
     tr.add_argument("--reporters", nargs="+", help="ISO3 codes (default: every reporter)")
@@ -127,6 +128,8 @@ def main(argv: list[str] | None = None) -> None:
                     result = run_flows(conn, http, args.only)
                 elif args.dataset == "industry-intl":
                     result = {"ilo": industry_intl.ingest_ilo(conn, http), "eurostat": industry_intl.ingest_eurostat(conn, http)}
+                elif args.dataset == "bank-links":
+                    result = bis_banking.ingest(conn, http)
                 elif args.dataset == "trade":
                     result = wits.ingest(conn, http, args.years, [r.upper() for r in args.reporters] if args.reporters else None)
                 elif args.dataset == "global":

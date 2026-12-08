@@ -298,6 +298,7 @@ test("global dashboard: headline numbers, breadth, regions and the cycle map, al
   await expect(headlines.locator('[data-info-state="forecast"]').first()).toBeVisible();
   await expect(headlines.locator('[data-info-state="derived"]').first()).toBeVisible();
   await expect(headlines).toContainText("Middle value across central banks");
+  await expect(headlines).toContainText("Market stress, United States");
 
   // Breadth: a share of reporting economies, with the count it is based on.
   const breadth = page.getByTestId("overview-breadth");
@@ -331,6 +332,101 @@ test("global dashboard: headline numbers, breadth, regions and the cycle map, al
   expect(errors).toEqual([]);
 });
 
+test("connections: trade flows on a map, who relies on whom, and partner concentration", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.goto("/links");
+  await expect(page.getByRole("heading", { name: "Connections" })).toBeVisible();
+
+  if (!HAS_DB) {
+    await expect(page.locator("[data-empty-state]")).toContainText("Data backend not connected");
+    await expect(page.getByTestId("flow-map")).toHaveCount(0);
+    expect(errors).toEqual([]);
+    return;
+  }
+
+  // The world: the largest declared flows as lines, with the same flows in a table.
+  await expect(page.getByTestId("links-title")).toContainText("largest goods flows");
+  await expect(page.getByTestId("flow-map").locator("path[data-arc]").first()).toBeAttached();
+  await expect(page.getByTestId("links-flows").locator("tbody tr").first()).toBeVisible();
+  await expect(page.getByTestId("links-concentration").locator('[data-info-state="derived"]')).toBeVisible();
+  await expect(page.getByTestId("concentration-table").locator("tbody tr")).toHaveCount(13);
+  await expect(page.getByTestId("links-sources")).toContainText("two countries' figures for the same flow often differ");
+
+  // One economy: its partners (observed) and who relies on it (calculated here).
+  await page.getByTestId("links-country").selectOption("DEU");
+  await expect(page.getByTestId("links-title")).toContainText("Germany: where its goods go, 2023");
+  await expect(page.getByTestId("links-partners")).toContainText("United States");
+  await expect(page.getByTestId("links-partners")).toContainText("The largest buyer takes");
+  await expect(page.getByTestId("flow-map").locator('path[data-arc="DEU-USA"]')).toBeAttached();
+  await expect(page.getByTestId("links-dependence").locator('[data-info-state="derived"]')).toBeVisible();
+  await expect(page.getByTestId("links-sellers").locator("tbody tr").first()).toBeVisible();
+  // Bank lending between countries, with its gaps stated.
+  const banks = page.getByTestId("links-banks");
+  await expect(banks.locator('[data-info-state="observed"]')).toBeVisible();
+  await expect(banks).toContainText("a lender missing from a list may still lend");
+  await expect(banks.getByTestId("banks-lenders").locator("tbody tr").first()).toBeVisible();
+  await page.getByTestId("links-import").click();
+  await expect(page.getByTestId("links-title")).toContainText("where its goods come from");
+  await expect(page).toHaveURL(/country=DEU&flow=import/);
+  expect(errors).toEqual([]);
+});
+
+test("pressure points: every economy side by side, with the figures behind each check", async ({ page, request }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.goto("/risk");
+  await expect(page.getByRole("heading", { name: "Pressure points by country" })).toBeVisible();
+
+  if (!HAS_DB) {
+    await expect(page.locator("[data-empty-state]")).toContainText("Data backend not connected");
+    expect(errors).toEqual([]);
+    return;
+  }
+
+  await expect(page.getByTestId("risk-note")).toContainText("not a rating or a prediction");
+  await expect(page.getByTestId("risk-trend")).toContainText(/\d+ economies cross more lines and \d+ cross fewer/);
+  const rows = page.getByTestId("risk-table").locator("tbody tr");
+  await expect(rows).toHaveCount(13);
+  await expect(rows.first()).toContainText(/\d of \d/);
+  // High-income economies are not judged on reserves.
+  await expect(page.locator('[data-testid=risk-table] tr[data-iso3="DEU"]')).toContainText("n/a");
+
+  await page.getByTestId("risk-income").selectOption("High income");
+  await expect(rows).toHaveCount(5);
+  await page.locator('[data-testid=risk-table] tr[data-iso3="DEU"] button').click();
+  await expect(page.getByTestId("risk-detail")).toContainText("Germany: the figures behind each check");
+  await expect(page.getByTestId("risk-detail")).toContainText("deficit larger than 5% of GDP");
+
+  const csv = await request.get("/api/risk?format=csv");
+  expect(csv.headers()["content-type"]).toContain("text/csv");
+  expect((await csv.text()).split("\n")[0]).toContain("iso3,economy,region,income_group,lines_crossed");
+  expect(errors).toEqual([]);
+});
+
+test("written brief: sentences built from the figures by fixed rules", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.goto("/brief");
+  await expect(page.getByRole("heading", { name: "World economy brief" })).toBeVisible();
+  if (!HAS_DB) {
+    await expect(page.locator("[data-empty-state]")).toContainText("Data backend not connected");
+    await expect(page.getByTestId("brief-method")).toHaveCount(0);
+    expect(errors).toEqual([]);
+    return;
+  }
+  await expect(page.getByTestId("brief-method")).toContainText("No language model is involved");
+  await expect(page.getByTestId("brief-method").locator('[data-info-state="derived"]')).toBeVisible();
+  await expect(page.getByTestId("brief-headline")).toContainText(/The IMF projects world growth of \d+\.\d% in 20\d\d/);
+  await expect(page.getByTestId("brief-policy")).toContainText(/Of 12 central banks on file/);
+  await expect(page.getByTestId("brief-pressure")).toContainText("These are mechanical checks, not ratings.");
+  await expect(page.getByTestId("brief-sources")).toContainText("International Monetary Fund");
+  const download = page.waitForEvent("download");
+  await page.getByTestId("brief-download").click();
+  expect((await download).suggestedFilename()).toMatch(/^world-economy-brief-.*\.md$/);
+  expect(errors).toEqual([]);
+});
+
 test("scenarios: every result is labeled hypothetical and states its assumptions", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
@@ -342,7 +438,8 @@ test("scenarios: every result is labeled hypothetical and states its assumptions
     return;
   }
   for (const id of ["scenario-fuel", "scenario-market", "scenario-input"]) {
-    await expect(page.getByTestId(id).locator('[data-info-state="hypothetical"]')).toBeVisible();
+    // The market card carries a second label once its second-round table has loaded.
+    await expect(page.getByTestId(id).locator('[data-info-state="hypothetical"]').first()).toBeVisible();
     await expect(page.getByTestId(id)).toContainText("What this assumes");
   }
   // Fuel: a net exporter gains from dearer fuel and loses when the sign flips.
@@ -352,6 +449,11 @@ test("scenarios: every result is labeled hypothetical and states its assumptions
   await expect(nigeria).toContainText("−");
   // A market buying less: Mexico depends most on the United States among the seeded economies.
   await expect(page.getByTestId("market-table").locator("tbody tr").first()).toContainText("Mexico");
+  // One step further: a cruder what-if, labeled and with its own assumptions.
+  const spill = page.getByTestId("scenario-spillover");
+  await expect(spill.locator('[data-info-state="hypothetical"]')).toBeVisible();
+  await expect(spill).toContainText("read it as a direction, not a number");
+  await expect(spill.getByTestId("spillover-table").locator("tbody tr").first()).toBeVisible();
   // Input costs through the U.S. supply chain.
   await expect(page.getByTestId("input-table").locator("tbody tr").first()).toBeVisible();
   expect(errors).toEqual([]);

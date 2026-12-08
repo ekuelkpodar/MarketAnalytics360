@@ -6,7 +6,7 @@ import httpx
 import pytest
 
 from m360 import config, registry
-from m360.sources import industry_intl, sdmx_flows, wits
+from m360.sources import bis_banking, industry_intl, sdmx_flows, wits
 
 from test_global_sources import load_countries
 
@@ -81,6 +81,61 @@ def test_bank_claims_published_in_millions_are_stored_in_dollars(conn):
     assert conn.execute("select s.country_iso3, s.unit, o.value from observations o join series s on s.id = o.series_id").fetchall() == [
         ("USA", "current USD", Decimal("162663725000"))
     ]
+
+
+def test_daily_flow_keeps_the_last_published_day_of_each_month(conn):
+    load_countries(conn)
+    seen = []
+    body = (
+        "KEY,FREQ,REF_AREA,TIME_PERIOD,OBS_VALUE\n"
+        "k,D,US,2026-11-27,0.03\nk,D,US,2026-11-30,0.02\nk,D,US,2026-11-28,0.9\nk,D,US,2026-12-04,0.017\n"
+        "k,D,U2,2026-12-04,0.031\nk,D,AT,2026-12-04,NaN\nk,M,US,2026-12,5\n"
+    )
+
+    def handler(request):
+        seen.append(str(request.url))
+        return httpx.Response(200, text=body)
+
+    with client(handler) as http:
+        sdmx_flows.ingest(conn, http, "ecb-ciss", today=date(2026, 12, 7))
+    assert "format=csvdata" in seen[0] and "startPeriod=2005-01-01" in seen[0]
+    rows = conn.execute(
+        "select s.country_iso3, s.frequency, o.period_start, o.value from observations o join series s on s.id = o.series_id order by 1, 3"
+    ).fetchall()
+    assert rows == [
+        ("EMU", "monthly", date(2026, 12, 1), Decimal("0.031")),  # the ECB's 'U2' is the euro area
+        ("USA", "monthly", date(2026, 11, 1), Decimal("0.02")),
+        ("USA", "monthly", date(2026, 12, 1), Decimal("0.017")),
+    ]
+
+
+BANKS = (
+    "FREQ,L_REP_CTY,L_CP_COUNTRY,TIME_PERIOD,OBS_VALUE\n"
+    "Q,5A,US,2026-Q2,1000\nQ,DE,US,2026-Q2,250.5\nQ,US,DE,2026-Q2,80\nQ,DE,DE,2026-Q2,5\n"
+    "Q,DE,5J,2026-Q2,9999\nQ,4T,US,2026-Q2,7\nQ,DE,JP,2026-Q2,NaN\nQ,DE,JP,2026-Q1,0\nA,DE,US,2025,1\n"
+)
+
+
+def test_bank_lending_between_pairs_of_countries(conn):
+    load_countries(conn)
+    with client(lambda request: httpx.Response(200, text=BANKS)) as http:
+        out = bis_banking.ingest(conn, http)
+        assert (out["rows"], out["lenders"]) == (3, 3)
+        bis_banking.ingest(conn, http)  # a quarter is replaced, not duplicated
+    rows = conn.execute("select period_start, lender_iso3, borrower_iso3, value_usd from bank_claims order by 2, 3").fetchall()
+    assert rows == [
+        (date(2026, 4, 1), "DEU", "USA", Decimal("250500000")),  # published in millions
+        (date(2026, 4, 1), "USA", "DEU", Decimal("80000000")),
+        (date(2026, 4, 1), "WLD", "USA", Decimal("1000000000")),  # all reporting countries
+    ]
+
+
+def test_bank_lending_rejects_an_unexpected_response(conn):
+    load_countries(conn)
+    with client(lambda request: httpx.Response(200, text="FREQ,TIME_PERIOD\nQ,2026-Q2\n")) as http:
+        with pytest.raises(RuntimeError, match="format may have changed"):
+            bis_banking.ingest(conn, http)
+    assert conn.execute("select count(*) from bank_claims").fetchone()[0] == 0
 
 
 def test_flow_refuses_two_values_for_one_period(conn):

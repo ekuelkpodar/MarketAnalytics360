@@ -27,13 +27,14 @@ export interface PressureCheck {
 
 export const PRESSURE_NOTE =
   "These are common rules of thumb applied mechanically to the latest published figures. They are not a rating or a prediction: " +
-  "a country can cross several lines for years without a crisis, and can get into trouble without crossing any. A check with no figure on file is not counted either way. The two reserves checks are meant for economies that borrow in foreign currency and are not applied to high-income ones.";
+  "a country can cross several lines for years without a crisis, and can get into trouble without crossing any. A check with no figure on file is not counted either way. The two reserves checks are meant for economies that borrow in foreign currency and are not applied to high-income ones. A figure more than three years old is shown but not judged.";
 
-const RULES: { id: string; label: string; indicator: string; rule: string; test: (v: number) => boolean }[] = [
+const RULES: { id: string; label: string; indicator: string; fallback?: string; rule: string; test: (v: number) => boolean }[] = [
   { id: "reserves", label: "Thin foreign exchange reserves", indicator: "reserves_months", rule: "reserves cover less than 3 months of imports", test: (v) => v < 3 },
   { id: "short_debt", label: "Short-term foreign debt exceeds reserves", indicator: "short_term_debt_reserves", rule: "external debt due within a year is more than 100% of reserves", test: (v) => v > 100 },
   { id: "current_account", label: "Large current account deficit", indicator: "current_account_gdp", rule: "deficit larger than 5% of GDP", test: (v) => v < -5 },
-  { id: "inflation", label: "High inflation", indicator: "cpi_inflation", rule: "consumer prices rising faster than 10% a year", test: (v) => v > 10 },
+  // Monthly figures where the BIS publishes them, otherwise the World Bank's annual rate.
+  { id: "inflation", label: "High inflation", indicator: "cpi_inflation", fallback: "inflation", rule: "consumer prices rising faster than 10% a year", test: (v) => v > 10 },
   { id: "fiscal", label: "Large budget deficit", indicator: "weo_fiscal_balance_gdp", rule: "general government deficit larger than 5% of GDP", test: (v) => v < -5 },
   { id: "public_debt", label: "High public debt", indicator: "weo_gov_debt_gdp", rule: "general government debt above 90% of GDP", test: (v) => v > 90 },
   { id: "debt_service", label: "Heavy private debt service", indicator: "debt_service_ratio", rule: "households and companies spend more than 20% of income on debt service", test: (v) => v > 20 }
@@ -41,16 +42,26 @@ const RULES: { id: string; label: string; indicator: string; rule: string; test:
 
 /** The reserves rules were written for economies that borrow in other countries' currencies; they say little about high-income ones. */
 const RESERVE_RULES = new Set(["reserves", "short_debt"]);
+/** A figure for a year more than this many years back is too old to judge today's position by. */
+export const MAX_AGE_YEARS = 3;
+const TOO_OLD = "Latest figure is more than three years old";
 
-export function pressureChecks(series: CountrySeries[], incomeGroup: string | null = null): PressureCheck[] {
+/** `year` is the year the checks are made in; it defaults to the current one. */
+export function pressureChecks(series: CountrySeries[], incomeGroup: string | null = null, year: number = new Date().getUTCFullYear()): PressureCheck[] {
   const highIncome = incomeGroup === "High income";
+  const fresh = (period: string) => Number(period.slice(0, 4)) >= year - MAX_AGE_YEARS;
   const out: PressureCheck[] = RULES.map((r) => {
-    const s = find(series, r.indicator);
-    const p = last(s);
-    if (highIncome && RESERVE_RULES.has(r.id)) {
-      return { id: r.id, label: r.label, rule: r.rule, indicator: r.indicator, value: p?.value ?? null, period: p?.period ?? null, frequency: s?.frequency ?? null, triggered: null, skipped: "Not applied to high-income economies" };
+    let s = find(series, r.indicator);
+    let p = last(s);
+    if (r.fallback && !(p && fresh(p.period))) {
+      const other = find(series, r.fallback);
+      const q = last(other);
+      if (q && (!p || q.period > p.period)) [s, p] = [other, q];
     }
-    return { id: r.id, label: r.label, rule: r.rule, indicator: r.indicator, value: p?.value ?? null, period: p?.period ?? null, frequency: s?.frequency ?? null, triggered: p ? r.test(p.value) : null };
+    const base = { id: r.id, label: r.label, rule: r.rule, indicator: s?.indicator.id ?? r.indicator, value: p?.value ?? null, period: p?.period ?? null, frequency: s?.frequency ?? null };
+    if (highIncome && RESERVE_RULES.has(r.id)) return { ...base, triggered: null, skipped: "Not applied to high-income economies" };
+    if (p && !fresh(p.period)) return { ...base, triggered: null, skipped: TOO_OLD };
+    return { ...base, triggered: p ? r.test(p.value) : null };
   });
   // Credit boom: private credit up by more than 15 points of GDP in three years.
   const credit = find(series, "private_credit_gdp");
@@ -59,7 +70,8 @@ export function pressureChecks(series: CountrySeries[], incomeGroup: string | nu
   out.push({
     id: "credit_boom", label: "Fast build-up of private credit", rule: "credit to households and companies up more than 15 points of GDP in three years", indicator: "private_credit_gdp",
     value: now && then ? Number((now.value - then.value).toFixed(1)) : null, period: now && then ? now.period : null, frequency: credit?.frequency ?? null,
-    triggered: now && then ? now.value - then.value > 15 : null
+    triggered: now && then && fresh(now.period) ? now.value - then.value > 15 : null,
+    ...(now && then && !fresh(now.period) ? { skipped: TOO_OLD } : {})
   });
   return out;
 }
