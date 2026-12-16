@@ -444,6 +444,8 @@ test("scenarios: every result is labeled hypothetical and states its assumptions
     await expect(page.getByTestId(id)).toContainText("What this assumes");
   }
   // Fuel: a net exporter gains from dearer fuel and loses when the sign flips.
+  // The table appears once its query returns; on a cold CI runner that can take longer than the default wait.
+  await expect(page.getByTestId("fuel-table")).toBeVisible({ timeout: 30_000 });
   const nigeria = page.getByTestId("fuel-table").locator("tr", { hasText: "Nigeria" });
   await expect(nigeria).toContainText("+");
   await page.getByTestId("fuel-pct").fill("-20");
