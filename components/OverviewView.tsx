@@ -218,22 +218,16 @@ export default function OverviewView() {
 
   return (
     <main className="mx-auto max-w-7xl space-y-5 px-4 py-6" data-testid="overview-view">
-      <header className="flex flex-wrap items-end justify-between gap-3">
+      <header className="page-header">
         <div>
-          <div className="text-xs font-semibold uppercase tracking-wide text-slate-500">MarketAnalytics360</div>
-          <h1 className="text-2xl font-semibold text-slate-900">Global dashboard</h1>
-          <p className="mt-1 max-w-3xl text-sm text-slate-600">
+          <div className="page-eyebrow">World economy</div>
+          <h1 className="page-title">Global dashboard</h1>
+          <p className="page-lede">
             The state of the world economy on one page: the headline numbers, how widespread each development is, each region, and every economy against its own past.
           </p>
         </div>
-        <nav className="flex flex-wrap gap-2 text-sm print:hidden">
-          <Link href="/brief" className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-medium text-slate-700 hover:bg-slate-50">Written brief</Link>
-          <Link href="/world" className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-medium text-slate-700 hover:bg-slate-50">World view</Link>
-          <Link href="/links" className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-medium text-slate-700 hover:bg-slate-50">Connections</Link>
-          <Link href="/risk" className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-medium text-slate-700 hover:bg-slate-50">Pressure points</Link>
-          <Link href="/scenarios" className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-medium text-slate-700 hover:bg-slate-50">What-if scenarios</Link>
-          <Link href="/data" className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-medium text-slate-700 hover:bg-slate-50">Data and coverage</Link>
-          <button type="button" onClick={() => window.print()} className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-medium text-slate-700 hover:bg-slate-50">Print or save as PDF</button>
+        <nav className="page-actions" aria-label="Page actions">
+          <button type="button" onClick={() => window.print()} className="btn-secondary">Print or save as PDF</button>
         </nav>
       </header>
 

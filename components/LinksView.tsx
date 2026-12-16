@@ -156,18 +156,12 @@ export default function LinksView() {
 
   return (
     <main className="mx-auto max-w-7xl space-y-5 px-4 py-6" data-testid="links-view">
-      <header className="flex flex-wrap items-end justify-between gap-3">
+      <header className="page-header">
         <div>
-          <div className="text-xs font-semibold uppercase tracking-wide text-slate-500">MarketAnalytics360</div>
-          <h1 className="text-2xl font-semibold text-slate-900">Connections</h1>
-          <p className="mt-1 max-w-3xl text-sm text-slate-600">How economies are tied together through goods trade: the largest flows, who relies on whom, and whose partners are few.</p>
+          <div className="page-eyebrow">Economies</div>
+          <h1 className="page-title">Connections</h1>
+          <p className="page-lede">How economies are tied together through goods trade: the largest flows, who relies on whom, and whose partners are few.</p>
         </div>
-        <nav className="flex flex-wrap gap-2 text-sm print:hidden">
-          <Link href="/overview" className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-medium text-slate-700 hover:bg-slate-50">Global dashboard</Link>
-          <Link href="/world" className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-medium text-slate-700 hover:bg-slate-50">World view</Link>
-          <Link href="/risk" className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-medium text-slate-700 hover:bg-slate-50">Pressure points</Link>
-          <Link href="/scenarios" className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-medium text-slate-700 hover:bg-slate-50">What-if scenarios</Link>
-        </nav>
       </header>
 
       {global?.state === "loading" && <div className="text-sm text-slate-500">Loading…</div>}

@@ -4,7 +4,7 @@ from datetime import date
 
 from . import db, registry
 from .http import client
-from .sources import bea, bea_io, bis, bis_banking, bls_timeseries, cbp, commodities, fred, imf_weo, industry_intl, qcew, sdmx_flows, wits, worldbank
+from .sources import bea, bea_io, bis, bis_banking, bls_timeseries, cbp, commodities, fred, history, imf_weo, industry_intl, qcew, sdmx_flows, wits, worldbank
 
 
 def _quarter(text: str) -> tuple[int, int]:
@@ -58,7 +58,9 @@ def main(argv: list[str] | None = None) -> None:
     which.add_parser("weo", help="IMF World Economic Outlook estimates and projections (no key)")
     which.add_parser("policy-rates", help="BIS central bank policy rates, monthly (no key)")
     which.add_parser("fx", help="BIS exchange rates against the US dollar, monthly (no key)")
-    which.add_parser("commodities", help="World Bank commodity prices, monthly (no key)")
+    cm = which.add_parser("commodities", help="World Bank commodity prices, monthly (no key)")
+    cm.add_argument("--start-year", type=int, default=2000, help="first year (the file goes back to 1960)")
+    which.add_parser("history", help="long U.S. history for regime and portfolio research: FRED CSV, French library, AQR, Cboe VIX, commodity prices from 1960 (no key)")
     cur = which.add_parser("current", help="monthly and quarterly country data from BIS and the OECD (no key)")
     cur.add_argument("--only", nargs="+", choices=sorted(sdmx_flows.FLOWS))
     which.add_parser("industry-intl", help="employment by industry (ILOSTAT) and value added by industry (Eurostat), by country (no key)")
@@ -123,7 +125,14 @@ def main(argv: list[str] | None = None) -> None:
                 elif args.dataset == "fx":
                     result = bis.ingest(conn, http, "bis-fx")
                 elif args.dataset == "commodities":
-                    result = commodities.ingest(conn, http)
+                    result = commodities.ingest(conn, http, args.start_year)
+                elif args.dataset == "history":
+                    result = history.ingest(conn, http)
+                    try:
+                        result["wb-commodities"] = commodities.ingest(conn, http, 1960)
+                    except Exception as exc:
+                        conn.rollback()
+                        result["wb-commodities"] = {"error": f"{type(exc).__name__}: {exc}"[:300]}
                 elif args.dataset == "current":
                     result = run_flows(conn, http, args.only)
                 elif args.dataset == "industry-intl":

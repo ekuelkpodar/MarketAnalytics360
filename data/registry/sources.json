@@ -209,6 +209,51 @@
       "attribution": "World Bank WITS, based on UN Comtrade",
       "notes": "Goods only; services trade is not included. Exports reported by one country rarely equal the imports its partner reports.",
       "status": "active"
+    },
+    {
+      "id": "french",
+      "name": "Kenneth R. French Data Library",
+      "publisher": "Kenneth R. French, Tuck School of Business at Dartmouth (from CRSP data)",
+      "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html",
+      "accessMethod": "Bulk file download (zipped CSV)",
+      "requiresKey": false,
+      "cost": "Free",
+      "coverage": "U.S. stock returns from July 1926: 49 industry portfolios and the Fama-French factors, including the one-month Treasury bill return",
+      "license": "Freely published for research; underlying data © CRSP. Copyright Eugene F. Fama and Kenneth R. French",
+      "redistribution": "review",
+      "attribution": "Kenneth R. French Data Library; Fama and French (1997), Industry costs of equity",
+      "notes": "Portfolios are formed from SIC codes, which differ from NAICS. Industry assignments to MarketAnalytics360 profiles are proxies (data/taxonomy/industry_ff49.json). Missing months are left missing.",
+      "status": "active"
+    },
+    {
+      "id": "aqr",
+      "name": "AQR data sets",
+      "publisher": "AQR Capital Management, LLC",
+      "url": "https://www.aqr.com/Insights/Datasets",
+      "accessMethod": "Bulk file download (Excel)",
+      "requiresKey": false,
+      "cost": "Free",
+      "coverage": "Time-series momentum factor returns, monthly from 1985, as published by AQR (the file is not updated monthly)",
+      "license": "AQR terms of use; for research and personal use",
+      "redistribution": "restricted",
+      "attribution": "AQR Capital Management; Moskowitz, Ooi and Pedersen (2012), Time Series Momentum, Journal of Financial Economics 104(2)",
+      "notes": "Used only inside research calculations (portfolio reconstructions). Raw values are not served by the API.",
+      "status": "active"
+    },
+    {
+      "id": "cboe",
+      "name": "Cboe Global Indices",
+      "publisher": "Cboe Global Markets",
+      "url": "https://www.cboe.com/tradable_products/vix/vix_historical_data/",
+      "accessMethod": "Bulk file download (CSV)",
+      "requiresKey": false,
+      "cost": "Free",
+      "coverage": "VIX index daily from January 1990",
+      "license": "Cboe terms of use; historical index values published for public download",
+      "redistribution": "review",
+      "attribution": "Cboe Global Markets, VIX index",
+      "notes": "VIX is an implied-volatility index. It is not an investable total-return series and is never used as one.",
+      "status": "active"
     }
   ],
   "datasets": [
@@ -580,6 +625,51 @@
       "refreshCadence": "June and December, with interim updates",
       "staleAfterDays": 200,
       "methodologyUrl": "https://www.oecd.org/en/topics/economic-outlook.html"
+    },
+    {
+      "id": "fred-history",
+      "sourceId": "fred",
+      "name": "FRED long U.S. history (keyless CSV)",
+      "description": "Monthly U.S. prices, output, employment, rates, credit spreads, oil and the NBER recession indicator, back to 1913 where published. Current values only; revisions are kept as new vintages from the day we retrieve them.",
+      "refreshCadence": "Monthly",
+      "staleAfterDays": 45,
+      "methodologyUrl": "https://fred.stlouisfed.org/"
+    },
+    {
+      "id": "ff-industry-49",
+      "sourceId": "french",
+      "name": "Fama-French 49 industry portfolios",
+      "description": "Value-weighted monthly total returns of 49 U.S. industry portfolios from July 1926.",
+      "refreshCadence": "Monthly",
+      "staleAfterDays": 70,
+      "methodologyUrl": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/det_49_ind_port.html"
+    },
+    {
+      "id": "ff-factors",
+      "sourceId": "french",
+      "name": "Fama-French research factors",
+      "description": "Market excess return, size, value and the one-month Treasury bill return, monthly from July 1926.",
+      "refreshCadence": "Monthly",
+      "staleAfterDays": 70,
+      "methodologyUrl": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/f-f_factors.html"
+    },
+    {
+      "id": "aqr-tsmom",
+      "sourceId": "aqr",
+      "name": "AQR time-series momentum factors",
+      "description": "Monthly excess returns of 12-month time-series momentum strategies on futures: all assets, commodities, equities, fixed income, currencies.",
+      "refreshCadence": "Irregular",
+      "staleAfterDays": 400,
+      "methodologyUrl": "https://www.aqr.com/Insights/Datasets/Time-Series-Momentum-Factors-Monthly"
+    },
+    {
+      "id": "cboe-vix",
+      "sourceId": "cboe",
+      "name": "Cboe VIX index",
+      "description": "VIX month-end and monthly-average closes from January 1990.",
+      "refreshCadence": "Daily (reduced to monthly)",
+      "staleAfterDays": 45,
+      "methodologyUrl": "https://www.cboe.com/tradable_products/vix/"
     }
   ]
 }

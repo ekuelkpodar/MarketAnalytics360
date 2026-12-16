@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { briefToMarkdown, buildBrief } from "../lib/brief";
 import { WorldSummary } from "../lib/overview";
@@ -46,16 +45,15 @@ export default function BriefView() {
 
   return (
     <main className="mx-auto max-w-4xl space-y-5 px-4 py-6" data-testid="brief-view">
-      <header className="flex flex-wrap items-end justify-between gap-3">
+      <header className="page-header">
         <div>
-          <div className="text-xs font-semibold uppercase tracking-wide text-slate-500">MarketAnalytics360</div>
-          <h1 className="text-2xl font-semibold text-slate-900">World economy brief</h1>
-          <p className="mt-1 max-w-2xl text-sm text-slate-600">The state of the world economy in plain sentences{refreshed ? `, from data last refreshed on ${refreshed}` : ""}.</p>
+          <div className="page-eyebrow">World economy</div>
+          <h1 className="page-title">World economy brief</h1>
+          <p className="page-lede">The state of the world economy in plain sentences{refreshed ? `, from data last refreshed on ${refreshed}` : ""}.</p>
         </div>
-        <nav className="flex flex-wrap gap-2 text-sm print:hidden">
-          <Link href="/overview" className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-medium text-slate-700 hover:bg-slate-50">Global dashboard</Link>
-          {sections.length > 0 && <button type="button" data-testid="brief-download" onClick={download} className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-medium text-slate-700 hover:bg-slate-50">Download as text</button>}
-          <button type="button" onClick={() => window.print()} className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-medium text-slate-700 hover:bg-slate-50">Print or save as PDF</button>
+        <nav className="page-actions" aria-label="Page actions">
+          {sections.length > 0 && <button type="button" data-testid="brief-download" onClick={download} className="btn-secondary">Download as text</button>}
+          <button type="button" onClick={() => window.print()} className="btn-secondary">Print or save as PDF</button>
         </nav>
       </header>
 

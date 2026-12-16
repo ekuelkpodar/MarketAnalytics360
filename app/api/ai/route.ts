@@ -4,7 +4,8 @@ import { getIndustryData } from "../../../lib/dataLoader";
 import { Evidence, EVIDENCE_RULES, renderEvidence, unknownCitations, WORLD_EVIDENCE_RULES } from "../../../lib/evidence";
 import { audit, getAuthState } from "../../../lib/server/auth";
 import { getPool } from "../../../lib/server/db";
-import { collectEvidence, collectWorldEvidence } from "../../../lib/server/evidence";
+import { collectEvidence, collectResearchEvidence, collectWorldEvidence } from "../../../lib/server/evidence";
+import { RESEARCH_EVIDENCE_RULES } from "../../../lib/researchEvidence";
 import { readAiConfig, runCompletion } from "../../../lib/server/openrouter";
 import { allowRequest } from "../../../lib/server/rateLimit";
 
@@ -17,7 +18,9 @@ const bodySchema = z.object({
   /** When set, the server adds official data on file for this industry and the wider economy. */
   industryId: z.string().min(1).max(100).optional(),
   /** When set, the server adds the figures on file for these countries. */
-  countries: z.array(z.string().regex(/^[A-Z]{3}$/)).min(1).max(5).optional()
+  countries: z.array(z.string().regex(/^[A-Z]{3}$/)).min(1).max(5).optional(),
+  /** When set, the server adds the research engines' outputs (regimes, industry evidence, simulated portfolios). */
+  research: z.boolean().optional()
 });
 
 const REQUESTS_PER_MINUTE = 20;
@@ -83,8 +86,13 @@ export async function POST(request: Request) {
   // Official data is read on the server, so the browser cannot alter what the model is told is official.
   let evidence: Evidence[] = [];
   const pool = getPool();
-  const { industryId, countries, ...prompts } = parsed.data;
-  if (industryId && pool && getIndustryData(industryId)) {
+  const { industryId, countries, research, ...prompts } = parsed.data;
+  if (research && pool) {
+    evidence = await collectResearchEvidence(pool, industryId && getIndustryData(industryId) ? industryId : null).catch(() => []);
+    if (evidence.length === 0) {
+      return NextResponse.json({ error: "No research data is on file, so the question was not sent to the model." }, { status: 422 });
+    }
+  } else if (industryId && pool && getIndustryData(industryId)) {
     evidence = await collectEvidence(pool, industryId).catch(() => []);
   } else if (countries && pool) {
     evidence = await collectWorldEvidence(pool, countries).catch(() => []);
@@ -94,7 +102,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "No figures are on file for these countries, so the question was not sent to the model." }, { status: 422 });
   }
   const completion = evidence.length
-    ? { ...prompts, systemPrompt: `${prompts.systemPrompt}\n\n${countries ? WORLD_EVIDENCE_RULES : EVIDENCE_RULES}`, userPrompt: `${prompts.userPrompt}\n\n${renderEvidence(evidence)}` }
+    ? { ...prompts, systemPrompt: `${prompts.systemPrompt}\n\n${research ? RESEARCH_EVIDENCE_RULES : countries ? WORLD_EVIDENCE_RULES : EVIDENCE_RULES}`, userPrompt: `${prompts.userPrompt}\n\n${research ? renderEvidence(evidence).replace("Official data", "Research data") : renderEvidence(evidence)}` }
     : prompts;
 
   try {

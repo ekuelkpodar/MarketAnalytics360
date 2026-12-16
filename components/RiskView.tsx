@@ -67,19 +67,16 @@ export default function RiskView() {
 
   return (
     <main className="mx-auto max-w-7xl space-y-5 px-4 py-6" data-testid="risk-view">
-      <header className="flex flex-wrap items-end justify-between gap-3">
+      <header className="page-header">
         <div>
-          <div className="text-xs font-semibold uppercase tracking-wide text-slate-500">MarketAnalytics360</div>
-          <h1 className="text-2xl font-semibold text-slate-900">Pressure points by country</h1>
-          <p className="mt-1 max-w-3xl text-sm text-slate-600">
+          <div className="page-eyebrow">Economies</div>
+          <h1 className="page-title">Pressure points by country</h1>
+          <p className="page-lede">
             Eight rule-of-thumb checks for every economy with enough figures on file, side by side. Use it to find countries worth a closer look.
           </p>
         </div>
-        <nav className="flex flex-wrap gap-2 text-sm print:hidden">
-          <Link href="/overview" className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-medium text-slate-700 hover:bg-slate-50">Global dashboard</Link>
-          <Link href="/world" className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-medium text-slate-700 hover:bg-slate-50">World view</Link>
-          <Link href="/links" className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-medium text-slate-700 hover:bg-slate-50">Connections</Link>
-          <a href="/api/risk?format=csv" data-testid="risk-csv" className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-medium text-slate-700 hover:bg-slate-50">Download CSV</a>
+        <nav className="page-actions" aria-label="Page actions">
+          <a href="/api/risk?format=csv" data-testid="risk-csv" className="btn-secondary">Download CSV</a>
         </nav>
       </header>
 

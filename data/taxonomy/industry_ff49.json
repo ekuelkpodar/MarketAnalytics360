@@ -1,0 +1,1443 @@
+{
+ "_about": "Assignments of MarketAnalytics360 industries to the Kenneth R. French 49 industry portfolios (SIC-based, U.S.-listed stocks). 'fit': exact (same scope), partial (the portfolio is mostly this industry or this industry is mostly in it), proxy (a related portfolio used for direction only), unavailable (no defensible portfolio). Several portfolios are combined with equal weights. 'tags' drive structural hypotheses (data/regimes/exposure_tags.json). Industries sharing an 'overlapGroup' map to the same portfolio and must not be summed.",
+ "taxonomyVersion": "ff49-2026.12-1",
+ "mappings": [
+  {
+   "industryId": "automotive",
+   "portfolios": [
+    "Autos"
+   ],
+   "fit": "partial",
+   "confidence": "medium",
+   "tags": [
+    "cyclical_durable",
+    "rate_sensitive_demand",
+    "commodity_input",
+    "trade_exposed"
+   ],
+   "rationale": "FF Autos covers motor vehicles and parts (SIC 3711–3716, 3714).",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "oil-gas-exploration-production",
+   "portfolios": [
+    "Oil"
+   ],
+   "fit": "partial",
+   "confidence": "medium",
+   "tags": [
+    "energy_producer",
+    "commodity_producer"
+   ],
+   "rationale": "FF Oil combines exploration, integrated majors, field services and refining (SIC 13xx, 29xx).",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "pharmaceuticals",
+   "portfolios": [
+    "Drugs"
+   ],
+   "fit": "partial",
+   "confidence": "medium",
+   "tags": [
+    "defensive_demand",
+    "regulated"
+   ],
+   "rationale": "FF Drugs includes biotechnology.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "telecommunications",
+   "portfolios": [
+    "Telcm"
+   ],
+   "fit": "partial",
+   "confidence": "medium",
+   "tags": [
+    "defensive_demand",
+    "capital_intensive",
+    "high_leverage"
+   ],
+   "rationale": "FF Telcm also includes broadcasting.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "electronics",
+   "portfolios": [
+    "Chips"
+   ],
+   "fit": "partial",
+   "confidence": "medium",
+   "tags": [
+    "cyclical_capex",
+    "trade_exposed",
+    "tech_disruption"
+   ],
+   "rationale": "FF Chips is electronic equipment including semiconductors (SIC 36xx).",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "agriculture",
+   "portfolios": [
+    "Agric"
+   ],
+   "fit": "partial",
+   "confidence": "medium",
+   "tags": [
+    "commodity_producer",
+    "weather"
+   ],
+   "rationale": "FF Agric covers crops, livestock, agricultural services, fishing.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "chemicals",
+   "portfolios": [
+    "Chems"
+   ],
+   "fit": "partial",
+   "confidence": "medium",
+   "tags": [
+    "energy_input",
+    "cyclical_capex",
+    "trade_exposed"
+   ],
+   "rationale": "FF Chems covers SIC 28xx except drugs.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "mining",
+   "portfolios": [
+    "Mines",
+    "Coal",
+    "Gold"
+   ],
+   "fit": "partial",
+   "confidence": "medium",
+   "tags": [
+    "commodity_producer",
+    "cyclical_capex"
+   ],
+   "rationale": "Equal-weight combination of FF Mines (non-metallic and metal mining), Coal and Gold.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "food-beverage",
+   "portfolios": [
+    "Food",
+    "Soda",
+    "Beer"
+   ],
+   "fit": "partial",
+   "confidence": "medium",
+   "tags": [
+    "defensive_demand",
+    "commodity_input"
+   ],
+   "rationale": "Equal-weight combination of FF Food, Soda and Beer.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "education",
+   "portfolios": [
+    "PerSv"
+   ],
+   "fit": "proxy",
+   "confidence": "low",
+   "tags": [
+    "defensive_demand"
+   ],
+   "rationale": "FF PerSv (personal services) contains education services (SIC 82xx) among others.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "transportation-logistics",
+   "portfolios": [
+    "Trans"
+   ],
+   "fit": "partial",
+   "confidence": "medium",
+   "tags": [
+    "cyclical_volume",
+    "energy_input",
+    "trade_exposed"
+   ],
+   "rationale": "FF Trans covers rail, truck, water, air transport and logistics.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "utilities",
+   "portfolios": [
+    "Util"
+   ],
+   "fit": "exact",
+   "confidence": "high",
+   "tags": [
+    "defensive_demand",
+    "rate_sensitive_valuation",
+    "regulated",
+    "capital_intensive"
+   ],
+   "rationale": "FF Util covers electric, gas and water utilities.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "hospitality-tourism",
+   "portfolios": [
+    "Meals"
+   ],
+   "fit": "partial",
+   "confidence": "medium",
+   "tags": [
+    "discretionary",
+    "labor_intensive"
+   ],
+   "rationale": "FF Meals covers restaurants, hotels and motels.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "professional-services",
+   "portfolios": [
+    "BusSv"
+   ],
+   "fit": "proxy",
+   "confidence": "low",
+   "tags": [
+    "labor_intensive",
+    "cyclical_volume"
+   ],
+   "rationale": "FF BusSv is a broad business-services portfolio.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "insurance",
+   "portfolios": [
+    "Insur"
+   ],
+   "fit": "exact",
+   "confidence": "high",
+   "tags": [
+    "financial_balance_sheet",
+    "rate_beneficiary"
+   ],
+   "rationale": "FF Insur covers insurance carriers and agents.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "aerospace-defense",
+   "portfolios": [
+    "Aero",
+    "Guns"
+   ],
+   "fit": "partial",
+   "confidence": "medium",
+   "tags": [
+    "fiscal_spending",
+    "geopolitical_beneficiary"
+   ],
+   "rationale": "Equal-weight combination of FF Aero and Guns (defense).",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "consumer-goods",
+   "portfolios": [
+    "Hshld",
+    "Clths"
+   ],
+   "fit": "proxy",
+   "confidence": "low",
+   "tags": [
+    "discretionary",
+    "commodity_input"
+   ],
+   "rationale": "Equal-weight combination of FF Hshld and Clths.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "media-entertainment",
+   "portfolios": [
+    "Fun",
+    "Books"
+   ],
+   "fit": "proxy",
+   "confidence": "low",
+   "tags": [
+    "discretionary",
+    "tech_disruption"
+   ],
+   "rationale": "Equal-weight combination of FF Fun (entertainment) and Books (printing and publishing).",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "renewable-energy",
+   "portfolios": [],
+   "fit": "unavailable",
+   "confidence": "none",
+   "tags": [
+    "rate_sensitive_valuation",
+    "fiscal_spending",
+    "capital_intensive"
+   ],
+   "rationale": "No Fama-French portfolio isolates renewable generation or equipment; returns are not estimated.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "textiles-apparel",
+   "portfolios": [
+    "Txtls",
+    "Clths"
+   ],
+   "fit": "partial",
+   "confidence": "medium",
+   "tags": [
+    "discretionary",
+    "trade_exposed",
+    "commodity_input"
+   ],
+   "rationale": "Equal-weight combination of FF Txtls and Clths.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "forestry-paper-products",
+   "portfolios": [
+    "Paper"
+   ],
+   "fit": "partial",
+   "confidence": "medium",
+   "tags": [
+    "commodity_producer",
+    "cyclical_volume"
+   ],
+   "rationale": "FF Paper covers paper and allied products.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied",
+   "overlapGroup": "paper"
+  },
+  {
+   "industryId": "commercial-services-supplies",
+   "portfolios": [
+    "BusSv"
+   ],
+   "fit": "partial",
+   "confidence": "medium",
+   "tags": [
+    "cyclical_volume",
+    "labor_intensive"
+   ],
+   "rationale": "FF BusSv.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "industrial-machinery",
+   "portfolios": [
+    "Mach"
+   ],
+   "fit": "partial",
+   "confidence": "medium",
+   "tags": [
+    "cyclical_capex",
+    "trade_exposed"
+   ],
+   "rationale": "FF Mach covers industrial and commercial machinery.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "packaging",
+   "portfolios": [
+    "Boxes"
+   ],
+   "fit": "partial",
+   "confidence": "medium",
+   "tags": [
+    "cyclical_volume",
+    "commodity_input"
+   ],
+   "rationale": "FF Boxes covers shipping containers.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied",
+   "overlapGroup": "packaging"
+  },
+  {
+   "industryId": "metals-mining",
+   "portfolios": [
+    "Steel",
+    "Mines"
+   ],
+   "fit": "partial",
+   "confidence": "medium",
+   "tags": [
+    "commodity_producer",
+    "cyclical_capex",
+    "trade_exposed"
+   ],
+   "rationale": "Equal-weight combination of FF Steel and Mines.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "marine",
+   "portfolios": [
+    "Trans"
+   ],
+   "fit": "proxy",
+   "confidence": "low",
+   "tags": [
+    "cyclical_volume",
+    "trade_exposed",
+    "energy_input"
+   ],
+   "rationale": "Water transport is one part of FF Trans.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "railroads",
+   "portfolios": [
+    "Trans"
+   ],
+   "fit": "proxy",
+   "confidence": "low",
+   "tags": [
+    "cyclical_volume",
+    "capital_intensive"
+   ],
+   "rationale": "Railroads are one part of FF Trans.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "air-transportation",
+   "portfolios": [
+    "Trans"
+   ],
+   "fit": "proxy",
+   "confidence": "low",
+   "tags": [
+    "cyclical_volume",
+    "energy_input",
+    "discretionary",
+    "high_leverage"
+   ],
+   "rationale": "Airlines are one part of FF Trans.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "space-industry",
+   "portfolios": [
+    "Aero"
+   ],
+   "fit": "proxy",
+   "confidence": "low",
+   "tags": [
+    "fiscal_spending",
+    "tech_disruption"
+   ],
+   "rationale": "Spacecraft are classified with aircraft in FF Aero.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "biotechnology",
+   "portfolios": [
+    "Drugs"
+   ],
+   "fit": "proxy",
+   "confidence": "low",
+   "tags": [
+    "rate_sensitive_valuation",
+    "tech_disruption"
+   ],
+   "rationale": "Biotechnology is inside FF Drugs; long-duration growth firms behave differently from large pharmaceutical companies.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "information-services",
+   "portfolios": [
+    "Softw"
+   ],
+   "fit": "proxy",
+   "confidence": "low",
+   "tags": [
+    "tech_disruption",
+    "rate_sensitive_valuation"
+   ],
+   "rationale": "FF Softw covers computer programming, software and data services.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "fishing-aquaculture",
+   "portfolios": [
+    "Agric"
+   ],
+   "fit": "proxy",
+   "confidence": "low",
+   "tags": [
+    "commodity_producer",
+    "weather"
+   ],
+   "rationale": "Fishing (SIC 09xx) is part of FF Agric.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "tobacco",
+   "portfolios": [
+    "Smoke"
+   ],
+   "fit": "exact",
+   "confidence": "high",
+   "tags": [
+    "defensive_demand",
+    "regulated"
+   ],
+   "rationale": "FF Smoke covers tobacco products.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "household-personal-products",
+   "portfolios": [
+    "Hshld"
+   ],
+   "fit": "partial",
+   "confidence": "medium",
+   "tags": [
+    "defensive_demand",
+    "commodity_input"
+   ],
+   "rationale": "FF Hshld covers consumer goods including personal care.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "luxury-goods",
+   "portfolios": [
+    "Clths",
+    "Hshld"
+   ],
+   "fit": "proxy",
+   "confidence": "low",
+   "tags": [
+    "discretionary",
+    "trade_exposed"
+   ],
+   "rationale": "No luxury portfolio exists; apparel and household goods are a weak proxy.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "publishing",
+   "portfolios": [
+    "Books"
+   ],
+   "fit": "partial",
+   "confidence": "medium",
+   "tags": [
+    "tech_disruption",
+    "discretionary"
+   ],
+   "rationale": "FF Books covers printing and publishing.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied",
+   "overlapGroup": "publishing"
+  },
+  {
+   "industryId": "sporting-goods",
+   "portfolios": [
+    "Toys"
+   ],
+   "fit": "partial",
+   "confidence": "medium",
+   "tags": [
+    "discretionary"
+   ],
+   "rationale": "FF Toys covers toys and sporting goods.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied",
+   "overlapGroup": "toys"
+  },
+  {
+   "industryId": "toys-games",
+   "portfolios": [
+    "Toys"
+   ],
+   "fit": "partial",
+   "confidence": "medium",
+   "tags": [
+    "discretionary"
+   ],
+   "rationale": "FF Toys covers toys and sporting goods.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied",
+   "overlapGroup": "toys"
+  },
+  {
+   "industryId": "gambling",
+   "portfolios": [
+    "Fun"
+   ],
+   "fit": "partial",
+   "confidence": "medium",
+   "tags": [
+    "discretionary",
+    "regulated"
+   ],
+   "rationale": "Casinos and gaming are part of FF Fun.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "art-auction",
+   "portfolios": [],
+   "fit": "unavailable",
+   "confidence": "none",
+   "tags": [
+    "discretionary",
+    "wealth_effect"
+   ],
+   "rationale": "No listed-equity portfolio covers art auctions.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "music-industry",
+   "portfolios": [
+    "Fun"
+   ],
+   "fit": "proxy",
+   "confidence": "low",
+   "tags": [
+    "discretionary",
+    "tech_disruption"
+   ],
+   "rationale": "Recorded music is a small part of FF Fun.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "photography",
+   "portfolios": [
+    "LabEq"
+   ],
+   "fit": "proxy",
+   "confidence": "low",
+   "tags": [
+    "discretionary",
+    "tech_disruption"
+   ],
+   "rationale": "Photographic equipment is grouped with measuring instruments; low-confidence proxy.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "footwear",
+   "portfolios": [
+    "Clths"
+   ],
+   "fit": "partial",
+   "confidence": "medium",
+   "tags": [
+    "discretionary",
+    "trade_exposed"
+   ],
+   "rationale": "Footwear is part of FF Clths.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "cybersecurity",
+   "portfolios": [
+    "Softw"
+   ],
+   "fit": "proxy",
+   "confidence": "low",
+   "tags": [
+    "tech_disruption",
+    "rate_sensitive_valuation",
+    "defensive_demand"
+   ],
+   "rationale": "Security software is part of FF Softw.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "data-centers-hosting",
+   "portfolios": [
+    "BusSv"
+   ],
+   "fit": "proxy",
+   "confidence": "low",
+   "tags": [
+    "capital_intensive",
+    "energy_input",
+    "tech_disruption"
+   ],
+   "rationale": "Data processing and hosting fall in FF BusSv; specialist data-center REITs are in RlEst.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "e-commerce",
+   "portfolios": [
+    "Rtail"
+   ],
+   "fit": "proxy",
+   "confidence": "low",
+   "tags": [
+    "discretionary",
+    "tech_disruption"
+   ],
+   "rationale": "Mail-order and online retail are part of FF Rtail.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "environmental-services-equipment",
+   "portfolios": [
+    "BusSv"
+   ],
+   "fit": "proxy",
+   "confidence": "low",
+   "tags": [
+    "defensive_demand",
+    "regulated"
+   ],
+   "rationale": "Waste and remediation services are spread across portfolios.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "executive-legislative-offices",
+   "portfolios": [],
+   "fit": "unavailable",
+   "confidence": "none",
+   "tags": [
+    "fiscal_spending"
+   ],
+   "rationale": "Public-sector activity has no listed-equity return series.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "facility-services",
+   "portfolios": [
+    "BusSv"
+   ],
+   "fit": "proxy",
+   "confidence": "low",
+   "tags": [
+    "labor_intensive",
+    "defensive_demand"
+   ],
+   "rationale": "FF BusSv.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "farming-crop-production",
+   "portfolios": [
+    "Agric"
+   ],
+   "fit": "partial",
+   "confidence": "medium",
+   "tags": [
+    "commodity_producer",
+    "weather"
+   ],
+   "rationale": "FF Agric.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "fintech",
+   "portfolios": [
+    "Fin"
+   ],
+   "fit": "proxy",
+   "confidence": "low",
+   "tags": [
+    "financial_balance_sheet",
+    "tech_disruption",
+    "rate_sensitive_valuation"
+   ],
+   "rationale": "FF Fin (trading, brokerage, other finance) is the closest portfolio.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "freight-cargo-transportation",
+   "portfolios": [
+    "Trans"
+   ],
+   "fit": "partial",
+   "confidence": "medium",
+   "tags": [
+    "cyclical_volume",
+    "energy_input",
+    "trade_exposed"
+   ],
+   "rationale": "Trucking and freight are part of FF Trans.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "furniture",
+   "portfolios": [
+    "Hshld"
+   ],
+   "fit": "proxy",
+   "confidence": "low",
+   "tags": [
+    "discretionary",
+    "housing_linked"
+   ],
+   "rationale": "Household furniture is part of FF Hshld.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "heavy-electrical-equipment",
+   "portfolios": [
+    "ElcEq"
+   ],
+   "fit": "partial",
+   "confidence": "medium",
+   "tags": [
+    "cyclical_capex",
+    "fiscal_spending"
+   ],
+   "rationale": "FF ElcEq covers electrical equipment.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "homebuilding",
+   "portfolios": [
+    "Cnstr"
+   ],
+   "fit": "partial",
+   "confidence": "medium",
+   "tags": [
+    "housing_linked",
+    "rate_sensitive_demand",
+    "cyclical_durable"
+   ],
+   "rationale": "FF Cnstr covers building construction and contractors.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "industrial-conglomerates",
+   "portfolios": [
+    "Mach",
+    "ElcEq"
+   ],
+   "fit": "proxy",
+   "confidence": "low",
+   "tags": [
+    "cyclical_capex"
+   ],
+   "rationale": "Conglomerates are classified by primary activity; machinery and electrical equipment approximate the group.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "infrastructure-operations",
+   "portfolios": [
+    "Cnstr"
+   ],
+   "fit": "proxy",
+   "confidence": "low",
+   "tags": [
+    "fiscal_spending",
+    "capital_intensive",
+    "rate_sensitive_valuation"
+   ],
+   "rationale": "Heavy construction is part of FF Cnstr; listed infrastructure operators are spread across portfolios.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "it-services",
+   "portfolios": [
+    "Softw"
+   ],
+   "fit": "proxy",
+   "confidence": "low",
+   "tags": [
+    "labor_intensive",
+    "tech_disruption"
+   ],
+   "rationale": "Computer programming services are part of FF Softw.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "jewelry-watchmaking",
+   "portfolios": [
+    "Hshld"
+   ],
+   "fit": "proxy",
+   "confidence": "low",
+   "tags": [
+    "discretionary",
+    "precious_metal_input",
+    "wealth_effect"
+   ],
+   "rationale": "Jewelry manufacturers are a small part of FF Hshld; low-confidence proxy.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "legal-services",
+   "portfolios": [],
+   "fit": "unavailable",
+   "confidence": "none",
+   "tags": [
+    "labor_intensive",
+    "defensive_demand"
+   ],
+   "rationale": "Few listed firms; no portfolio.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "marine-ports-services",
+   "portfolios": [
+    "Trans"
+   ],
+   "fit": "proxy",
+   "confidence": "low",
+   "tags": [
+    "trade_exposed",
+    "capital_intensive"
+   ],
+   "rationale": "Port services are part of FF Trans.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "marketing-advertising",
+   "portfolios": [
+    "BusSv"
+   ],
+   "fit": "partial",
+   "confidence": "medium",
+   "tags": [
+    "cyclical_volume",
+    "discretionary"
+   ],
+   "rationale": "Advertising agencies are part of FF BusSv.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "medical-devices",
+   "portfolios": [
+    "MedEq"
+   ],
+   "fit": "partial",
+   "confidence": "medium",
+   "tags": [
+    "defensive_demand",
+    "regulated"
+   ],
+   "rationale": "FF MedEq.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied",
+   "overlapGroup": "medeq"
+  },
+  {
+   "industryId": "medical-equipment-supplies",
+   "portfolios": [
+    "MedEq"
+   ],
+   "fit": "partial",
+   "confidence": "medium",
+   "tags": [
+    "defensive_demand",
+    "regulated"
+   ],
+   "rationale": "FF MedEq.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied",
+   "overlapGroup": "medeq"
+  },
+  {
+   "industryId": "motion-picture-video",
+   "portfolios": [
+    "Fun"
+   ],
+   "fit": "partial",
+   "confidence": "medium",
+   "tags": [
+    "discretionary",
+    "tech_disruption"
+   ],
+   "rationale": "Motion pictures are part of FF Fun.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "nanotechnology",
+   "portfolios": [],
+   "fit": "unavailable",
+   "confidence": "none",
+   "tags": [
+    "tech_disruption",
+    "rate_sensitive_valuation"
+   ],
+   "rationale": "An enabling technology, not a classifiable industry; no portfolio.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "natural-gas-distribution",
+   "portfolios": [
+    "Util"
+   ],
+   "fit": "partial",
+   "confidence": "medium",
+   "tags": [
+    "defensive_demand",
+    "regulated",
+    "rate_sensitive_valuation"
+   ],
+   "rationale": "Gas utilities are part of FF Util.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "non-metallic-mineral",
+   "portfolios": [
+    "BldMt"
+   ],
+   "fit": "partial",
+   "confidence": "medium",
+   "tags": [
+    "housing_linked",
+    "energy_input",
+    "cyclical_volume"
+   ],
+   "rationale": "FF BldMt covers stone, clay, glass and concrete.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "nursing-residential-care",
+   "portfolios": [
+    "Hlth"
+   ],
+   "fit": "partial",
+   "confidence": "medium",
+   "tags": [
+    "defensive_demand",
+    "labor_intensive",
+    "regulated"
+   ],
+   "rationale": "FF Hlth covers healthcare services.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "office-electronics",
+   "portfolios": [
+    "Hardw"
+   ],
+   "fit": "partial",
+   "confidence": "medium",
+   "tags": [
+    "cyclical_capex",
+    "tech_disruption"
+   ],
+   "rationale": "FF Hardw covers computers and office machines.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "oil-gas-equipment-services",
+   "portfolios": [
+    "Oil"
+   ],
+   "fit": "proxy",
+   "confidence": "low",
+   "tags": [
+    "energy_producer",
+    "cyclical_capex"
+   ],
+   "rationale": "Oil-field services are part of FF Oil.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "oil-gas-refining-marketing",
+   "portfolios": [
+    "Oil"
+   ],
+   "fit": "partial",
+   "confidence": "medium",
+   "tags": [
+    "energy_producer",
+    "commodity_input"
+   ],
+   "rationale": "Refining is part of FF Oil.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied",
+   "overlapGroup": "refining"
+  },
+  {
+   "industryId": "online-media",
+   "portfolios": [
+    "BusSv"
+   ],
+   "fit": "proxy",
+   "confidence": "low",
+   "tags": [
+    "discretionary",
+    "tech_disruption",
+    "rate_sensitive_valuation"
+   ],
+   "rationale": "Internet services are spread across FF BusSv and Softw.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "outsourcing-offshoring",
+   "portfolios": [
+    "BusSv"
+   ],
+   "fit": "proxy",
+   "confidence": "low",
+   "tags": [
+    "labor_intensive",
+    "trade_exposed"
+   ],
+   "rationale": "FF BusSv.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "packaging-containers",
+   "portfolios": [
+    "Boxes"
+   ],
+   "fit": "partial",
+   "confidence": "medium",
+   "tags": [
+    "cyclical_volume",
+    "commodity_input"
+   ],
+   "rationale": "FF Boxes.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied",
+   "overlapGroup": "packaging"
+  },
+  {
+   "industryId": "paints-coatings-adhesives",
+   "portfolios": [
+    "Chems"
+   ],
+   "fit": "partial",
+   "confidence": "medium",
+   "tags": [
+    "energy_input",
+    "housing_linked"
+   ],
+   "rationale": "Paints are part of FF Chems.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "paper-forest-products",
+   "portfolios": [
+    "Paper"
+   ],
+   "fit": "partial",
+   "confidence": "medium",
+   "tags": [
+    "commodity_producer",
+    "cyclical_volume"
+   ],
+   "rationale": "FF Paper.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied",
+   "overlapGroup": "paper"
+  },
+  {
+   "industryId": "personal-services",
+   "portfolios": [
+    "PerSv"
+   ],
+   "fit": "partial",
+   "confidence": "medium",
+   "tags": [
+    "defensive_demand",
+    "labor_intensive"
+   ],
+   "rationale": "FF PerSv.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "pesticide-fertilizer-ag-chem",
+   "portfolios": [
+    "Chems",
+    "Agric"
+   ],
+   "fit": "proxy",
+   "confidence": "low",
+   "tags": [
+    "energy_input",
+    "commodity_producer"
+   ],
+   "rationale": "Agricultural chemicals are part of FF Chems; combined with Agric for farm-income exposure.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "petroleum-coal-products",
+   "portfolios": [
+    "Oil"
+   ],
+   "fit": "partial",
+   "confidence": "medium",
+   "tags": [
+    "energy_producer",
+    "commodity_input"
+   ],
+   "rationale": "Petroleum refining is part of FF Oil.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied",
+   "overlapGroup": "refining"
+  },
+  {
+   "industryId": "plastics-rubber-products",
+   "portfolios": [
+    "Rubbr"
+   ],
+   "fit": "partial",
+   "confidence": "medium",
+   "tags": [
+    "energy_input",
+    "cyclical_volume"
+   ],
+   "rationale": "FF Rubbr covers rubber and plastic products.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "professional-commercial-equipment-distribution",
+   "portfolios": [
+    "Whlsl"
+   ],
+   "fit": "partial",
+   "confidence": "medium",
+   "tags": [
+    "cyclical_volume",
+    "trade_exposed"
+   ],
+   "rationale": "FF Whlsl covers wholesale trade.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "public-transportation",
+   "portfolios": [
+    "Trans"
+   ],
+   "fit": "proxy",
+   "confidence": "low",
+   "tags": [
+    "fiscal_spending",
+    "defensive_demand"
+   ],
+   "rationale": "Transit is mostly public; FF Trans is a weak proxy.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "publishing-broadcasting",
+   "portfolios": [
+    "Books",
+    "Telcm"
+   ],
+   "fit": "proxy",
+   "confidence": "low",
+   "tags": [
+    "tech_disruption",
+    "discretionary"
+   ],
+   "rationale": "Publishing (FF Books) with broadcasting (part of FF Telcm).",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied",
+   "overlapGroup": "publishing"
+  },
+  {
+   "industryId": "real-estate-management-development",
+   "portfolios": [
+    "RlEst"
+   ],
+   "fit": "partial",
+   "confidence": "medium",
+   "tags": [
+    "housing_linked",
+    "rate_sensitive_valuation",
+    "high_leverage"
+   ],
+   "rationale": "FF RlEst covers real-estate operators and developers.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "recreational-vehicles",
+   "portfolios": [
+    "Autos"
+   ],
+   "fit": "proxy",
+   "confidence": "low",
+   "tags": [
+    "discretionary",
+    "cyclical_durable",
+    "rate_sensitive_demand"
+   ],
+   "rationale": "Motor homes and recreational vehicles are part of FF Autos.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "renewable-fuels",
+   "portfolios": [
+    "Oil",
+    "Chems"
+   ],
+   "fit": "proxy",
+   "confidence": "low",
+   "tags": [
+    "energy_producer",
+    "commodity_input",
+    "fiscal_spending"
+   ],
+   "rationale": "Ethanol and biodiesel producers have no portfolio; oil and chemicals approximate their price exposure.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "research-development-services",
+   "portfolios": [
+    "BusSv"
+   ],
+   "fit": "proxy",
+   "confidence": "low",
+   "tags": [
+    "labor_intensive",
+    "tech_disruption"
+   ],
+   "rationale": "FF BusSv.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "residential-services",
+   "portfolios": [
+    "PerSv"
+   ],
+   "fit": "proxy",
+   "confidence": "low",
+   "tags": [
+    "housing_linked",
+    "labor_intensive"
+   ],
+   "rationale": "FF PerSv.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "restaurants",
+   "portfolios": [
+    "Meals"
+   ],
+   "fit": "partial",
+   "confidence": "medium",
+   "tags": [
+    "discretionary",
+    "labor_intensive",
+    "commodity_input"
+   ],
+   "rationale": "Restaurants are part of FF Meals.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "semiconductor-equipment",
+   "portfolios": [
+    "Chips",
+    "Mach"
+   ],
+   "fit": "proxy",
+   "confidence": "low",
+   "tags": [
+    "cyclical_capex",
+    "tech_disruption",
+    "trade_exposed"
+   ],
+   "rationale": "Semiconductor equipment makers are classified as special industry machinery (FF Mach); combined with Chips for end demand.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "shipbuilding",
+   "portfolios": [
+    "Ships"
+   ],
+   "fit": "partial",
+   "confidence": "medium",
+   "tags": [
+    "fiscal_spending",
+    "cyclical_capex"
+   ],
+   "rationale": "FF Ships covers shipbuilding and railroad equipment.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  },
+  {
+   "industryId": "saas",
+   "portfolios": [
+    "Softw"
+   ],
+   "fit": "partial",
+   "confidence": "medium",
+   "tags": [
+    "tech_disruption",
+    "rate_sensitive_valuation"
+   ],
+   "rationale": "FF Softw.",
+   "period": "1926-07 onward, subject to each portfolio's first month",
+   "coverage": "not measured: Fama-French portfolios are built from SIC codes and no SIC–NAICS revenue weights are applied"
+  }
+ ]
+}

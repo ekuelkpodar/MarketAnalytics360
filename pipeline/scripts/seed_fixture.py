@@ -14,12 +14,15 @@ from pathlib import Path
 
 import csv
 import json
+import math
 import os
+import random
 
 import httpx
 
 from m360 import db, registry, store
 from m360.sources import bea, cbp, qcew
+from m360.store import Obs, SeriesDef
 
 FIXTURES = Path(__file__).resolve().parents[1] / "tests" / "fixtures"
 FIXTURE = FIXTURES / "qcew_us_2025q1.csv"
@@ -139,6 +142,95 @@ def seed_bank_claims(conn) -> None:
         print("bis-bank-links", len(rows))
 
 
+# Real NBER recession months (start, end inclusive); everything else in the history below is synthetic.
+RECESSIONS = [((1953, 7), (1954, 5)), ((1957, 8), (1958, 4)), ((1960, 4), (1961, 2)), ((1969, 12), (1970, 11)), ((1973, 11), (1975, 3)),
+              ((1980, 1), (1980, 7)), ((1981, 7), (1982, 11)), ((1990, 7), (1991, 3)), ((2001, 3), (2001, 11)), ((2007, 12), (2009, 6)), ((2020, 2), (2020, 4))]
+FF49_NAMES = ["Agric", "Food", "Soda", "Beer", "Smoke", "Toys", "Fun", "Books", "Hshld", "Clths", "Hlth", "MedEq", "Drugs", "Chems", "Rubbr", "Txtls", "BldMt",
+              "Cnstr", "Steel", "FabPr", "Mach", "ElcEq", "Autos", "Aero", "Ships", "Guns", "Gold", "Mines", "Coal", "Oil", "Util", "Telcm", "PerSv", "BusSv",
+              "Hardw", "Softw", "Chips", "LabEq", "Paper", "Boxes", "Trans", "Whlsl", "Rtail", "Meals", "Banks", "Insur", "RlEst", "Fin", "Other"]
+
+
+def synthetic_history(start_year: int = 1950, end: tuple[int, int] = (2025, 12)) -> dict[str, dict[str, list[Obs] | list[SeriesDef]]]:
+    """SYNTHETIC monthly U.S. history with a plausible shape (inflation eras, real recession dates,
+    rates that follow inflation, equity returns that fall in recessions). Deterministic."""
+    rng = random.Random(20261216)
+    months = [(y, m) for y in range(start_year, end[0] + 1) for m in range(1, 13) if (y, m) <= end]
+    in_rec = [any(a <= ym <= b for a, b in RECESSIONS) for ym in months]
+    out: dict[str, dict] = {k: {"defs": [], "obs": []} for k in ["fred-history", "ff-industry-49", "ff-factors", "aqr-tsmom", "cboe-vix", "wb-commodities"]}
+
+    def add(dataset: str, key: str, name: str, measure: str, unit: str, values: list[float | None]):
+        out[dataset]["defs"].append(SeriesDef(key, f"SYNTHETIC {name}", measure, unit, "monthly", "United States", country_iso3="USA"))
+        out[dataset]["obs"] += [Obs(key, date(y, m, 1), round(v, 6)) for (y, m), v in zip(months, values) if v is not None]
+
+    def infl_mean(y: int) -> float:
+        return 0.55 if 1966 <= y <= 1981 else 0.6 if 2021 <= y <= 2022 else 0.12 if y < 1966 else 0.22
+
+    cpi, ip, pay, oil, m2, ppi, gold = [24.0], [20.0], [45000.0], [3.0], [200.0], [28.0], [35.0]
+    ff, gs10 = [1.5], [2.5]
+    mkt, rf = [], []
+    for i, (y, m) in enumerate(months):
+        r = in_rec[i]
+        inf = infl_mean(y) + rng.gauss(0, 0.2)
+        if i:
+            cpi.append(cpi[-1] * (1 + inf / 100))
+            ip.append(ip[-1] * (1 + (rng.gauss(-0.9, 0.7) if r else rng.gauss(0.28, 0.6)) / 100))
+            pay.append(pay[-1] * (1 + (rng.gauss(-0.3, 0.1) if r else rng.gauss(0.15, 0.1)) / 100))
+            oil.append(max(1.0, oil[-1] * math.exp(rng.gauss(0.004, 0.07))))
+            m2.append(m2[-1] * (1 + rng.gauss(0.55, 0.3) / 100))
+            ppi.append(ppi[-1] * (1 + (inf + rng.gauss(0, 0.4)) / 100))
+            gold.append(gold[-1] if y < 1971 else max(30.0, gold[-1] * math.exp(rng.gauss(0.005, 0.045))))
+            target = max(0.1, infl_mean(y) * 12 + 1.0 - (2.5 if r else 0))
+            ff.append(max(0.05, ff[-1] + 0.15 * (target - ff[-1]) + rng.gauss(0, 0.2)))
+            gs10.append(max(0.5, gs10[-1] + 0.08 * (ff[-1] + 1.5 - gs10[-1]) + rng.gauss(0, 0.15)))
+        rf.append(ff[-1] / 12)
+        mkt.append(rng.gauss(-1.2, 6.0) if r else rng.gauss(0.65, 4.0))
+    add("fred-history", "CPIAUCNS", "consumer price index", "fred:CPIAUCNS", "index", cpi)
+    add("fred-history", "INDPRO", "industrial production", "fred:INDPRO", "index", ip)
+    add("fred-history", "PAYEMS", "payroll employment", "fred:PAYEMS", "thousands", pay)
+    add("fred-history", "UNRATE", "unemployment rate", "fred:UNRATE", "%", [5.0 + (2.0 if r else 0) + rng.gauss(0, 0.2) for r in in_rec])
+    add("fred-history", "FEDFUNDS", "federal funds rate", "fred:FEDFUNDS", "% per year", ff)
+    add("fred-history", "TB3MS", "three-month bill rate", "fred:TB3MS", "% per year", [max(0.01, x - 0.15) for x in ff])
+    add("fred-history", "GS10", "ten-year Treasury yield", "fred:GS10", "% per year", gs10)
+    add("fred-history", "AAA", "Aaa corporate yield", "fred:AAA", "% per year", [g + 0.8 for g in gs10])
+    add("fred-history", "BAA", "Baa corporate yield", "fred:BAA", "% per year", [g + 1.8 + (1.4 if r else 0) + rng.gauss(0, 0.1) for g, r in zip(gs10, in_rec)])
+    add("fred-history", "USREC", "recession indicator (real NBER dates)", "fred:USREC", "0 or 1", [1.0 if r else 0.0 for r in in_rec])
+    add("fred-history", "WTISPLC", "crude oil price", "fred:WTISPLC", "USD per barrel", oil)
+    add("fred-history", "M2SL", "M2 money stock", "fred:M2SL", "billions of USD", m2)
+    add("fred-history", "PPIACO", "producer price index", "fred:PPIACO", "index", ppi)
+    add("ff-factors", "mkt_rf", "market minus bill", "ff_factor", "% per month", [x - f for x, f in zip(mkt, rf)])
+    add("ff-factors", "rf", "one-month bill", "ff_factor", "% per month", rf)
+    add("ff-factors", "smb", "size factor", "ff_factor", "% per month", [rng.gauss(0.2, 3) for _ in months])
+    add("ff-factors", "hml", "value factor", "ff_factor", "% per month", [rng.gauss(0.3, 3) for _ in months])
+    for name in FF49_NAMES:
+        beta, alpha_rec = rng.uniform(0.6, 1.4), rng.uniform(-1.0, 1.0)
+        add("ff-industry-49", f"ff49_{name.lower()}", f"industry portfolio {name}", "ff49_return_vw", "% per month",
+            [f + beta * (x - f) + (alpha_rec if r else 0) + rng.gauss(0, 3) for x, f, r in zip(mkt, rf, in_rec)])
+    for key in ["tsmom_all", "tsmom_commodities", "tsmom_equities", "tsmom_fixed_income", "tsmom_currencies"]:
+        add("aqr-tsmom", key, f"time-series momentum {key}", "aqr_tsmom_excess_return", "% per month",
+            [None if y < 1985 else rng.gauss(1.0 if r else 0.4, 3.0) for (y, _), r in zip(months, in_rec)])
+    vix = [None if y < 1990 else max(9.0, 15 + (12 if r else 0) + abs(rng.gauss(0, 5))) for (y, _), r in zip(months, in_rec)]
+    add("cboe-vix", "vix_month_end", "VIX month end", "vix", "index points", vix)
+    add("cboe-vix", "vix_month_avg", "VIX month average", "vix", "index points", [None if v is None else v * 0.95 for v in vix])
+    add("wb-commodities", "gold", "gold price", "commodity_price", "USD per troy ounce", gold)
+    for key in ["crude_oil_wti", "copper", "wheat_us_hrw", "maize", "aluminum", "silver", "soybeans", "sugar_world", "natural_gas_us", "coffee_arabica", "cotton_a_index", "nickel"]:
+        p = [50.0]
+        for _ in months[1:]:
+            p.append(max(0.5, p[-1] * math.exp(rng.gauss(0.002, 0.06))))
+        add("wb-commodities", key, f"{key} price", "commodity_price", "USD", p)
+    return out
+
+
+def seed_history(conn) -> None:
+    """Write the synthetic history through the normal store functions, one ingestion run per dataset."""
+    for dataset, data in synthetic_history().items():
+        with db.ingestion_run(conn, dataset, {"fixture": "synthetic_history"}) as (run_id, stats):
+            raw_id = store.save_raw(conn, dataset, run_id, "fixture://synthetic_history", b"generated by seed_fixture.synthetic_history", "text/plain")
+            ids = store.upsert_series(conn, dataset, data["defs"])
+            stats["observations_new"] = store.record_observations(conn, ids, data["obs"], raw_id, date.today())
+            conn.commit()
+        print(dataset, "synthetic", len(data["obs"]))
+
+
 def main() -> None:
     with db.connect() as conn:
         db.migrate(conn)
@@ -156,6 +248,7 @@ def main() -> None:
         seed_trade(conn)
         seed_bank_claims(conn)
         seed_input_output(conn)
+        seed_history(conn)
         transport = httpx.MockTransport(lambda request: httpx.Response(200, content=FIXTURE.read_bytes()))
         with httpx.Client(transport=transport) as http:
             print(qcew.ingest(conn, http, (2025, 1), (2025, 1), today=date.today()))

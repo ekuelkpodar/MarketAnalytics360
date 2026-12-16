@@ -17,6 +17,8 @@ export interface AiRequest {
   industryId?: string;
   /** Ask the server to add the figures it holds for these countries (ISO3 codes, at most five). */
   countries?: string[];
+  /** Ask the server to add the research engines' outputs (regimes, industry regime evidence, simulated portfolios). */
+  research?: boolean;
 }
 
 export interface AiAnswer {

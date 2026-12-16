@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { Space_Grotesk } from "next/font/google";
+import { Inter, Space_Grotesk } from "next/font/google";
+import AppShell from "../components/shell/AppShell";
 
+const inter = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
 const grotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-grotesk", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "Market 360° Dashboard",
-  description: "AI-powered industry intelligence dashboard"
+  title: "MarketAnalytics360",
+  description: "The world economy, industries and market regimes in one place, with every figure labeled by where it comes from."
 };
 
 export default function RootLayout({
@@ -16,8 +18,8 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={`min-h-screen bg-slate-50 text-slate-900 antialiased ${grotesk.variable}`}>
-        {children}
+      <body className={`min-h-screen bg-slate-50 font-sans text-slate-900 antialiased ${inter.variable} ${grotesk.variable}`}>
+        <AppShell>{children}</AppShell>
       </body>
     </html>
   );

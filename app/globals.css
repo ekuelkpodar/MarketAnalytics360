@@ -2,14 +2,55 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-  @apply bg-slate-50 text-slate-900;
+@layer base {
+  body {
+    @apply bg-[#f5f7fb] text-slate-900;
+    font-feature-settings: "cv11", "ss01";
+  }
+  h1, h2, h3 {
+    @apply tracking-tight;
+  }
+  table th {
+    @apply font-semibold;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-emerald-500/60 ring-offset-2 ring-offset-white;
+  }
+  select, input[type="text"], input[type="number"], input[type="date"], input[type="search"], input:not([type]) {
+    @apply rounded-lg border-slate-300 bg-white shadow-sm transition focus:border-emerald-500;
+  }
 }
 
-.card {
-  @apply rounded-xl border border-slate-200 bg-white shadow-sm;
-}
+@layer components {
+  .card {
+    @apply rounded-2xl border border-slate-200/80 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_-8px_rgba(15,23,42,0.08)];
+  }
 
-.section-title {
-  @apply text-lg font-semibold text-slate-900;
+  .section-title {
+    @apply text-base font-semibold tracking-tight text-slate-900 sm:text-lg;
+  }
+
+  /* Page header used by every page: eyebrow, title, one-line description, actions on the right. */
+  .page-header {
+    @apply flex flex-wrap items-end justify-between gap-4 border-b border-slate-200/80 pb-5;
+  }
+  .page-eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.14em] text-emerald-700;
+  }
+  .page-title {
+    @apply mt-1 font-display text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl;
+  }
+  .page-lede {
+    @apply mt-2 max-w-3xl text-sm leading-relaxed text-slate-600 sm:text-[15px];
+  }
+  .page-actions {
+    @apply flex flex-wrap gap-2 text-sm print:hidden;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-medium text-slate-700 shadow-sm transition hover:border-slate-400 hover:bg-slate-50;
+  }
+  .btn-primary {
+    @apply inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3.5 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-40;
+  }
 }

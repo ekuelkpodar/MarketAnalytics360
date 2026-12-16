@@ -1,5 +1,7 @@
 import { buildEvidence, buildWorldEvidence, Evidence } from "../evidence";
 import { indicatorById } from "../world";
+import { buildResearchEvidence } from "../researchEvidence";
+import { getIndustryResearch, getUsRegimes, industryList, referenceSpecs, runPortfolios } from "./research";
 import { Queryable } from "./db";
 import { getIndustryObserved } from "./industrySeries";
 import { getIndustryLinkages } from "./linkages";
@@ -30,4 +32,15 @@ export async function collectEvidence(db: Queryable, industryId: string): Promis
 export async function collectWorldEvidence(db: Queryable, iso3s: string[]): Promise<Evidence[]> {
   const details = await Promise.all(iso3s.slice(0, 5).map((iso3) => getCountryDetail(db, iso3, null, () => null).catch(() => null)));
   return buildWorldEvidence(details.filter((d) => d !== null));
+}
+
+/** Research-engine outputs for the model: U.S. regimes, optionally one industry, and simulated portfolios. */
+export async function collectResearchEvidence(db: Queryable, industryId: string | null): Promise<Evidence[]> {
+  const quiet = <T>(p: Promise<T>): Promise<T | null> => p.catch(() => null);
+  const [us, industry, portfolios] = await Promise.all([
+    quiet(getUsRegimes(db)),
+    industryId ? quiet(getIndustryResearch(db, industryList()).then((r) => r.rows.find((x) => x.industryId === industryId) ?? null)) : Promise.resolve(null),
+    quiet(runPortfolios(db, referenceSpecs().filter((s) => ["dragon", "equity", "sixty_forty", "permanent"].includes(s.id))))
+  ]);
+  return buildResearchEvidence({ us, industry, portfolios });
 }
