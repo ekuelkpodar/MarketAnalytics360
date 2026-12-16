@@ -20,9 +20,19 @@ import { Region, Scenario, TimeHorizon } from "../lib/domainTypes";
 import AuthModal from "../components/AuthModal";
 import { useSession } from "../lib/useSession";
 import { EmptyState, InfoStateBadge } from "../components/common/InfoState";
+import { ALL_PAGES } from "../components/shell/nav";
 
 const industries = getIndustriesList();
 const NO_DATA = "No data yet";
+
+const START_HERE = [
+  { href: "/overview", question: "How is the world economy doing?", answer: "Growth, inflation, rates and how widespread each trend is, on one page." },
+  { href: "/regimes", question: "What regime are we in?", answer: "Growth-inflation, policy, credit and volatility calls, each with its inputs and thresholds." },
+  { href: "/industries/regimes", question: "Which industries hold up when?", answer: "A century of industry returns in each regime, tested so noise is not shown as signal." },
+  { href: "/dragon", question: "Would a multi-regime portfolio have held up?", answer: "Backtest Dragon-inspired and classic allocations, or your own, over the same months." },
+  { href: "/world", question: "How does one country compare?", answer: "Every indicator on a map, side by side, or over time for up to five economies." },
+  { href: "/links", question: "Who depends on whom?", answer: "Trade and bank-lending links, and which economies rely on a few buyers." }
+];
 const detailedCount = industries.filter((i) => {
   const b = getIndustryData(i.id);
   return b !== undefined && missingSections(b).length === 0;
@@ -51,24 +61,6 @@ export default function Page() {
     [selectedIndustryId]
   );
   const missing = useMemo(() => missingSections(bundle), [bundle]);
-
-  const proofPoints = [
-    { label: "Coverage", value: `${industries.length} industry profiles`, detail: `${detailedCount} with macro, indicator and risk detail` },
-    { label: "AI-ready", value: "Structured context", detail: "Clean payloads for copilots" },
-    { label: "Speed", value: "<2 min setup", detail: "No data wrangling required" }
-  ];
-
-  const strengths = [
-    { title: "Executive clarity", body: "Board-ready narratives plus scenario pivots you can run live." },
-    { title: "Signal-driven", body: "Leading/lagging indicators and AI summaries tuned to decisions, not noise." },
-    { title: "Honest about gaps", body: "Missing sections are shown as missing, and AI output is labeled as unverified." }
-  ];
-
-  const steps = [
-    { title: "Pick a sector", body: "Select an industry and region to load curated structures instantly." },
-    { title: "Stress scenarios", body: "Shift horizon and scenarios to see how KPIs and risks reshape." },
-    { title: "Generate & share", body: "Generate an AI report from the profile and download it as Markdown." }
-  ];
 
   const topSegment = useMemo(() => {
     if (!bundle.demographics) return NO_DATA;
@@ -114,191 +106,125 @@ export default function Page() {
   return (
     <div className="min-h-screen">
       <div className="relative overflow-hidden bg-slate-950 text-slate-50">
-        <div className="pointer-events-none absolute inset-0 opacity-60">
-          <div className="absolute -left-24 top-10 h-64 w-64 rounded-full bg-emerald-500/20 blur-3xl" />
-          <div className="absolute right-[-80px] top-32 h-72 w-72 rounded-full bg-cyan-500/20 blur-3xl" />
-          <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-slate-950" />
+        <div className="pointer-events-none absolute inset-0">
+          <div className="absolute -left-32 -top-24 h-80 w-80 rounded-full bg-emerald-500/20 blur-3xl" />
+          <div className="absolute right-[-120px] top-10 h-96 w-96 rounded-full bg-cyan-500/15 blur-3xl" />
+          <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]" />
         </div>
-        <div className="relative mx-auto max-w-6xl px-4 pb-16 pt-10 lg:pt-16">
-          <header className="flex items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-400/10 text-lg font-semibold text-emerald-200">
-                360
-              </div>
-              <div>
-                <div className="text-sm uppercase tracking-[0.2em] text-emerald-200/80">MarketAnalytics360</div>
-                <div className="text-xs text-slate-300">Industry intelligence that reads like a memo.</div>
-              </div>
-            </div>
-            <div className="flex items-center gap-2">
-              {user ? (
-                <>
-                  <div className="rounded-full bg-white/10 px-3 py-2 text-xs font-semibold text-emerald-100">
-                    {user.name}
-                    {user.email ? ` • ${user.email}` : ""}
-                    {demo ? " • demo" : ""}
-                  </div>
-                  <button
-                    onClick={signOut}
-                    className="rounded-full border border-emerald-300/60 bg-emerald-400/10 px-4 py-2 text-sm font-semibold text-emerald-100 shadow-lg shadow-emerald-500/20 transition hover:border-emerald-200 hover:bg-emerald-400/20"
-                  >
-                    Sign out
-                  </button>
-                </>
-              ) : (
-                <button
-                  onClick={() => setAuthOpen(true)}
-                  className="rounded-full border border-emerald-300/60 bg-emerald-400/10 px-4 py-2 text-sm font-semibold text-emerald-100 shadow-lg shadow-emerald-500/20 transition hover:border-emerald-200 hover:bg-emerald-400/20"
-                >
-                  {signInLabel}
+        <div className="relative mx-auto max-w-6xl px-6 pb-14 pt-10 lg:pt-14">
+          <div className="flex items-center justify-end gap-2">
+            {user ? (
+              <>
+                <span className="rounded-full bg-white/10 px-3 py-1.5 text-xs font-medium text-emerald-100">
+                  {user.name}
+                  {user.email ? ` · ${user.email}` : ""}
+                  {demo ? " · demo" : ""}
+                </span>
+                <button onClick={signOut} className="rounded-full border border-white/15 px-3.5 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-white/30 hover:bg-white/5">
+                  Sign out
                 </button>
-              )}
-            </div>
-          </header>
+              </>
+            ) : (
+              <button
+                onClick={() => setAuthOpen(true)}
+                className="rounded-full border border-emerald-300/50 bg-emerald-400/10 px-4 py-1.5 text-sm font-semibold text-emerald-100 transition hover:border-emerald-200 hover:bg-emerald-400/20"
+              >
+                {signInLabel}
+              </button>
+            )}
+          </div>
 
-          <div className="mt-12 grid gap-10 lg:grid-cols-[1.2fr,1fr] lg:items-center">
+          <div className="mt-8 grid gap-10 lg:grid-cols-[1.25fr,1fr] lg:items-center">
             <div className="space-y-6">
-              <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/40 bg-emerald-400/10 px-3 py-1 text-xs font-semibold text-emerald-100">
-                AI-ready sector intelligence
+              <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-xs font-semibold text-emerald-100">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-300" />
-                Built for faster M&A, strategy, GTM
+                Open data · every figure labeled by where it comes from
               </div>
-              <div className="space-y-3">
-                <h1 className="text-4xl font-semibold leading-tight text-white sm:text-5xl">
-                  Executive-grade insight,
-                  <br />
-                  without analyst busywork.
-                </h1>
-                <p className="max-w-2xl text-lg text-slate-200">
-                  MarketAnalytics360 blends curated industry structures with on-demand AI reporting. See value chains,
-                  indicator definitions, and macro context in minutes. Profiles are qualitative and not yet source-cited.
-                </p>
-              </div>
-              <div className="flex flex-wrap gap-3">
+              <h1 className="font-display text-4xl font-semibold leading-[1.08] tracking-tight text-white sm:text-5xl">
+                The world economy, industries and market regimes, in one place.
+              </h1>
+              <p className="max-w-2xl text-lg leading-relaxed text-slate-300">
+                See where the world economy stands, how countries are connected, which regime the economy is in, how industries
+                have done in each regime, and how multi-regime portfolios would have held up. Where data is missing, the app says so.
+              </p>
+              <div className="flex flex-wrap items-center gap-3">
+                <Link href="/overview" className="rounded-lg bg-white px-4 py-2.5 text-sm font-semibold text-slate-900 shadow-lg shadow-emerald-500/20 transition hover:-translate-y-0.5 hover:shadow-xl">
+                  Open the global dashboard
+                </Link>
                 <button
-                  onClick={() => {
-                    if (user) {
-                      const el = document.getElementById("live-console");
-                      if (el) el.scrollIntoView({ behavior: "smooth" });
-                    } else {
-                      setAuthOpen(true);
-                    }
-                  }}
-                  className="rounded-lg bg-white px-4 py-3 text-sm font-semibold text-slate-900 shadow-lg shadow-emerald-500/30 transition hover:-translate-y-0.5 hover:shadow-xl"
+                  onClick={() => document.getElementById("live-console")?.scrollIntoView({ behavior: "smooth" })}
+                  className="rounded-lg border border-white/15 px-4 py-2.5 text-sm font-semibold text-slate-100 transition hover:border-white/30 hover:bg-white/5"
                 >
-                  {user ? "Open the dashboard" : signInLabel}
+                  Explore an industry
                 </button>
-                <button
-                  onClick={() => {
-                    const el = document.getElementById("why");
-                    if (el) el.scrollIntoView({ behavior: "smooth" });
-                  }}
-                  className="rounded-lg border border-slate-700 px-4 py-3 text-sm font-semibold text-slate-100 transition hover:border-slate-500 hover:bg-slate-900/50"
-                >
-                  Why teams choose us
-                </button>
-              </div>
-              <div className="grid gap-3 sm:grid-cols-3">
-                {proofPoints.map((item) => (
-                  <div key={item.label} className="rounded-xl border border-slate-800 bg-white/5 p-4">
-                    <div className="text-xs uppercase tracking-wide text-emerald-200/80">{item.label}</div>
-                    <div className="text-lg font-semibold text-white">{item.value}</div>
-                    <div className="text-sm text-slate-300">{item.detail}</div>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-5 shadow-2xl shadow-emerald-500/10 backdrop-blur">
-              <div className="flex items-center justify-between text-xs text-slate-300">
-                <span>Live snapshot</span>
-                <span className="flex items-center gap-2 rounded-full bg-emerald-500/10 px-3 py-1 text-emerald-100">
-                  <span className="h-2 w-2 rounded-full bg-emerald-300" />
-                  AI + curated data
+                <span className="hidden text-xs text-slate-400 sm:inline">
+                  or press <kbd className="rounded border border-white/20 px-1.5 py-0.5 text-[10px]">⌘K</kbd> to jump to any page
                 </span>
               </div>
-              <div className="mt-4 space-y-4">
-                <div className="rounded-lg border border-slate-800 bg-slate-900 p-4">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <div className="text-sm text-slate-300">Current focus</div>
-                      <div className="text-lg font-semibold text-white">{bundle.industry.name}</div>
-                    </div>
-                    <div className="rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-100">
-                      {region} • {timeHorizon}
-                    </div>
-                  </div>
-                  <div className="mt-3 grid gap-3 text-sm text-slate-200">
-                    <div className="flex items-center justify-between rounded-lg border border-slate-800 bg-slate-900/80 px-3 py-2">
-                      <span>Leading indicators</span>
-                      <span className="text-emerald-200">Demand, Capex, Pricing</span>
-                    </div>
-                    <div className="flex items-center justify-between rounded-lg border border-slate-800 bg-slate-900/80 px-3 py-2">
-                      <span>Macro drivers</span>
-                      <span className="text-emerald-200">Policy, Credit, Supply</span>
-                    </div>
-                    <div className="flex items-center justify-between rounded-lg border border-slate-800 bg-slate-900/80 px-3 py-2">
-                      <span>AI output</span>
-                      <span className="text-emerald-200">Report from the curated profile</span>
-                    </div>
-                  </div>
-                </div>
-                <div className="grid gap-3 sm:grid-cols-2">
-                  <div className="rounded-lg border border-slate-800 bg-gradient-to-br from-emerald-500/10 to-cyan-500/10 p-4">
-                    <div className="text-xs uppercase tracking-wide text-emerald-100/80">Decision time</div>
-                    <div className="text-2xl font-semibold text-white">Hours → Minutes</div>
-                    <div className="text-sm text-slate-200">No manual modeling before you brief leadership.</div>
-                  </div>
-                  <div className="rounded-lg border border-slate-800 bg-slate-900 p-4">
-                    <div className="text-xs uppercase tracking-wide text-emerald-100/80">Ready for AI</div>
-                    <div className="text-2xl font-semibold text-white">Structured payloads</div>
-                    <div className="text-sm text-slate-200">Profile context goes to the model through a server-side proxy.</div>
-                  </div>
-                </div>
-              </div>
             </div>
+            <dl className="grid grid-cols-2 gap-3" data-testid="home-stats">
+              {[
+                { value: String(industries.length), label: "industry profiles", detail: `${detailedCount} with full detail` },
+                { value: "~215", label: "economies", detail: "World Bank, IMF, BIS, OECD" },
+                { value: "33", label: "defined regimes", detail: "growth, inflation, policy, credit" },
+                { value: "1926", label: "market history from", detail: "monthly U.S. returns" }
+              ].map((s) => (
+                <div key={s.label} className="rounded-2xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur">
+                  <dt className="sr-only">{s.label}</dt>
+                  <dd>
+                    <div className="font-display text-3xl font-semibold text-white">{s.value}</div>
+                    <div className="mt-0.5 text-sm font-medium text-slate-200">{s.label}</div>
+                    <div className="text-xs text-slate-400">{s.detail}</div>
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </div>
       </div>
 
-      <section id="why" className="bg-white py-14">
-        <div className="mx-auto max-w-6xl px-4">
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
-            <div className="max-w-xl space-y-3">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-600">Why MarketAnalytics360</p>
-              <h2 className="text-3xl font-semibold text-slate-900">Built for strategy, finance, and GTM leaders.</h2>
-              <p className="text-lg text-slate-600">
-                Every section is structured: demographics, value chain, macro, indicators, risk/opportunity, and AI reports.
-                No guesswork about what to ask—just pick a sector and press go.
-              </p>
-            </div>
-            <div className="grid gap-4 sm:grid-cols-2 lg:w-1/2">
-              {strengths.map((item) => (
-                <div key={item.title} className="rounded-2xl border border-slate-200 bg-slate-50 p-4 shadow-sm">
-                  <div className="text-sm font-semibold text-slate-900">{item.title}</div>
-                  <div className="mt-2 text-sm text-slate-600">{item.body}</div>
-                </div>
-              ))}
-            </div>
+      <section className="mx-auto max-w-6xl px-6 py-12" aria-labelledby="start-here" data-testid="start-here">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p className="page-eyebrow">Start here</p>
+            <h2 id="start-here" className="mt-1 text-2xl font-semibold text-slate-950">What do you want to know?</h2>
           </div>
-          <div className="mt-8 grid gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:grid-cols-3">
-            {steps.map((step, idx) => (
-              <div key={step.title} className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-                <div className="text-xs font-semibold uppercase tracking-[0.12em] text-emerald-600">Step {idx + 1}</div>
-                <div className="text-lg font-semibold text-slate-900">{step.title}</div>
-                <div className="text-sm text-slate-600">{step.body}</div>
-              </div>
-            ))}
-          </div>
+          <p className="max-w-md text-sm text-slate-600">Each page answers one question. Everything is also in the menu on the left.</p>
+        </div>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {START_HERE.map((q) => {
+            const page = ALL_PAGES.find((p) => p.href === q.href)!;
+            const Icon = page.icon;
+            return (
+              <Link
+                key={q.href}
+                href={q.href as never}
+                className="group card flex flex-col gap-3 p-5 transition hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-lg"
+              >
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-900 text-emerald-300 transition group-hover:bg-emerald-600 group-hover:text-white">
+                  <Icon className="h-5 w-5" aria-hidden />
+                </span>
+                <span>
+                  <span className="block text-[15px] font-semibold text-slate-900">{q.question}</span>
+                  <span className="mt-1 block text-sm text-slate-600">{q.answer}</span>
+                </span>
+                <span className="mt-auto text-sm font-semibold text-emerald-700">
+                  {page.label} <span aria-hidden className="inline-block transition group-hover:translate-x-0.5">→</span>
+                </span>
+              </Link>
+            );
+          })}
         </div>
       </section>
 
-      <section id="live-console" className="bg-slate-100 py-14">
+      <section id="live-console" className="border-t border-slate-200/80 bg-white/60 py-14">
         <div className="mx-auto max-w-6xl px-4">
           <div className="flex flex-col gap-3">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-700">Live console</p>
-            <h2 className="text-3xl font-semibold text-slate-900">Explore the industry intelligence workspace.</h2>
+            <p className="page-eyebrow">Industry console</p>
+            <h2 className="text-2xl font-semibold text-slate-950 sm:text-3xl">Pick an industry and see everything on file for it.</h2>
             <p className="max-w-3xl text-slate-600">
-              Toggle industries, adjust horizon and scenarios, and generate AI reports from the curated profile.
+              Profile, value chain and indicators; official U.S. employment and wage data; suppliers and customers; the same
+              industry abroad; how it has done in each economic regime; and an AI report built only from those figures.
             </p>
             <p className="text-sm text-slate-600">
               For the world economy on one page, open the{" "}
@@ -306,7 +232,7 @@ export default function Page() {
               <Link href="/world" className="font-semibold text-emerald-700 underline underline-offset-2" data-testid="world-link">world view</Link>.
             </p>
           </div>
-          <div className="mt-6 rounded-3xl border border-slate-200 bg-white shadow-2xl shadow-emerald-500/10">
+          <div className="mt-6 rounded-3xl border border-slate-200 bg-white shadow-xl shadow-slate-900/5">
             <div className="relative flex min-h-[780px] overflow-hidden rounded-3xl border border-slate-100">
               {!user && (
                 <div className="absolute inset-0 z-30 flex flex-col items-center justify-center gap-4 bg-white/70 p-6 text-center backdrop-blur-sm">
@@ -454,54 +380,6 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="bg-white py-12">
-        <div className="mx-auto max-w-6xl px-4">
-          <div className="rounded-3xl border border-slate-200 bg-slate-900 px-6 py-8 text-slate-50 shadow-xl lg:px-10 lg:py-12">
-            <div className="grid gap-6 lg:grid-cols-[2fr,1fr] lg:items-center">
-              <div className="space-y-3">
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-300">Ready when you are</p>
-                <h3 className="text-3xl font-semibold leading-tight text-white">
-                  Launch MarketAnalytics360 for your next IC, earnings prep, or board update.
-                </h3>
-                <p className="text-lg text-slate-200">
-                  Choose a sector, review the profile, and generate an AI report in a few clicks.
-                </p>
-                <div className="flex flex-wrap gap-3">
-                  <a
-                    href="#live-console"
-                    className="rounded-lg bg-white px-4 py-3 text-sm font-semibold text-slate-900 shadow-lg transition hover:-translate-y-0.5 hover:shadow-xl"
-                  >
-                    Enter the console
-                  </a>
-                  <a
-                    href="mailto:hello@marketanalytics360.com"
-                    className="rounded-lg border border-slate-700 px-4 py-3 text-sm font-semibold text-slate-100 transition hover:border-slate-500 hover:bg-slate-800"
-                  >
-                    Talk to us
-                  </a>
-                </div>
-              </div>
-              <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 text-sm text-slate-200">
-                <div className="flex items-center justify-between">
-                  <span className="text-slate-300">Setup</span>
-                  <span className="rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-200">
-                    <span className="mr-1 inline-block h-2 w-2 rounded-full bg-emerald-300" />
-                    Under 2 minutes
-                  </span>
-                </div>
-                <ul className="mt-3 space-y-2 text-slate-100">
-                  <li>• Set the OpenRouter key and model on the server</li>
-                  <li>• Pick an industry and region/horizon</li>
-                  <li>• Generate and download the report</li>
-                </ul>
-                <div className="mt-4 rounded-lg border border-slate-800 bg-slate-950/40 px-3 py-2 text-xs text-emerald-100">
-                  The API key stays on the server. Prompts and outputs are not stored by the app.
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
       <AuthModal open={authOpen} mode={authMode} onClose={() => setAuthOpen(false)} onDemoStart={startDemo} />
     </div>
   );

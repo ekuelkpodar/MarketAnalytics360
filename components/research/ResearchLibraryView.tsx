@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { EmptyState, InfoStateBadge } from "../common/InfoState";
-import { AFFILIATION, RegimeChip, ResearchNav, useJson } from "./common";
+import { AFFILIATION, RegimeChip, useJson } from "./common";
 import ResearchAsk from "./ResearchAsk";
 
 type Regime = { id: string; name: string; family: string; parent: string | null; definition: string; indicators: string[]; examples: string[]; entry: string; exit: string; frequency: string; detection: string; detectionMethod: string; confidenceMethod: string; references: string[] };
@@ -38,13 +38,12 @@ export default function ResearchLibraryView() {
 
   return (
     <main className="mx-auto max-w-7xl space-y-5 px-4 py-6" data-testid="research-library-view">
-      <header className="flex flex-wrap items-end justify-between gap-3">
+      <header className="page-header">
         <div>
-          <div className="text-xs font-semibold uppercase tracking-wide text-slate-500">MarketAnalytics360 · Research library</div>
-          <h1 className="text-2xl font-semibold text-slate-900">Regime taxonomy, methods and sources</h1>
-          <p className="mt-1 max-w-3xl text-sm text-slate-600">Every regime the engines can name, how each is detected, the data behind it, and the published research it draws on.</p>
+          <div className="page-eyebrow">Reference</div>
+          <h1 className="page-title">Regime taxonomy, methods and sources</h1>
+          <p className="page-lede">Every regime the engines can name, how each is detected, the data behind it, and the published research it draws on.</p>
         </div>
-        <ResearchNav current="/research" />
       </header>
 
       <ResearchAsk examples={["Which industries did best relative to the market in stagflation, and is the evidence strong?", "How did the Dragon-inspired portfolio compare with 60/40 in its worst drawdown?", "What regime is the U.S. in now, and how confident is the call?"]} />

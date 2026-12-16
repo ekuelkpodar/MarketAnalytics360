@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import { DatasetInfo } from "../../lib/observedTypes";
 import { regimeName } from "../../lib/research/regimes";
@@ -40,31 +39,6 @@ export function RegimeChip({ id, confidence }: { id: string; confidence?: string
       {regimeLabel(id)}
       {confidence && confidence !== "clear" && <span className="font-normal opacity-80">· {confidence}</span>}
     </span>
-  );
-}
-
-export function ResearchNav({ current }: { current: string }) {
-  const links: [string, string][] = [
-    ["/regimes", "Regimes"],
-    ["/regimes/history", "Regime history"],
-    ["/industries/regimes", "Industries × regimes"],
-    ["/dragon", "Dragon portfolio lab"],
-    ["/research", "Research library"],
-    ["/overview", "Global dashboard"]
-  ];
-  return (
-    <nav className="flex flex-wrap gap-2 text-sm print:hidden" aria-label="Research">
-      {links.map(([href, label]) => (
-        <Link
-          key={href}
-          href={href as never}
-          aria-current={href === current ? "page" : undefined}
-          className={`rounded-lg border px-3 py-1.5 font-medium ${href === current ? "border-slate-900 bg-slate-900 text-white" : "border-slate-300 bg-white text-slate-700 hover:bg-slate-50"}`}
-        >
-          {label}
-        </Link>
-      ))}
-    </nav>
   );
 }
 

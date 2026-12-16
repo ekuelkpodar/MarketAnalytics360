@@ -5,7 +5,7 @@ import { Area, AreaChart, CartesianGrid, Legend, Line, LineChart, ResponsiveCont
 import type { PortfolioRun } from "../../lib/server/research";
 import type { SimResult } from "../../lib/research/simulate";
 import { EmptyState, InfoStateBadge } from "../common/InfoState";
-import { AFFILIATION, fmt, regimeLabel, ResearchNav, signed, Sources, useJson } from "./common";
+import { AFFILIATION, fmt, regimeLabel, signed, Sources, useJson } from "./common";
 
 type DragonResponse = PortfolioRun & { docs: Record<string, { name: string; purpose: string; exposure: string; benchmarks: string; costs: string; risks: string; proxyQuality: string }> };
 
@@ -25,15 +25,14 @@ export default function DragonView() {
 
   return (
     <main className="mx-auto max-w-7xl space-y-5 px-4 py-6" data-testid="dragon-view">
-      <header className="flex flex-wrap items-end justify-between gap-3">
+      <header className="page-header">
         <div>
-          <div className="text-xs font-semibold uppercase tracking-wide text-slate-500">MarketAnalytics360 · Portfolio research</div>
-          <h1 className="text-2xl font-semibold text-slate-900">Dragon-inspired portfolio lab</h1>
-          <p className="mt-1 max-w-3xl text-sm text-slate-600">
+          <div className="page-eyebrow">Regimes &amp; markets</div>
+          <h1 className="page-title">Dragon-inspired portfolio lab</h1>
+          <p className="page-lede">
             A research tool for the idea, published by Artemis Capital Management, that a portfolio built to survive both deflationary and inflationary regimes can compound better over a century than one built for a single regime. Every result here is a simulation on historical data.
           </p>
         </div>
-        <ResearchNav current="/dragon" />
       </header>
       <div className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900" data-testid="dragon-disclaimer">{AFFILIATION} Not investment advice.</div>
 

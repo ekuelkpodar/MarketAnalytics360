@@ -6,7 +6,7 @@ import industries from "../data/industries.json";
 import { addMonths, buildPanel, monthRange, pctChange, Values, wealthIndex } from "../lib/research/panel";
 import { benjaminiHochberg, neweyWestSeOfMean, ols, rng } from "../lib/research/stats";
 import {
-  classify, DEFAULT_OPTIONS, flagSeries, monetarySeries, quadrantSeries, realLevel, RegimeInputs, secularSeries, switchRate, TAXONOMY, volatilitySeries
+  classify, DEFAULT_OPTIONS, flagSeries, monetarySeries, quadrantSeries, realLevel, RegimeInputs, secularSeries, switchRate, TAXONOMY, volatilitySeries, ordinal
 } from "../lib/research/regimes";
 import { spells, transitionTable } from "../lib/research/transitions";
 import { filter, fit, realTimeHmm } from "../lib/research/hmm";
@@ -410,5 +410,12 @@ describe("industries", () => {
     expect(composite({ a: 50, b: null }, { a: 1, b: 1 })).toBeNull();
     expect(composite({ a: 50, b: 100 }, { a: 1, b: 3 })).toBe(87.5);
     expect(composite({ a: 50, b: null }, { a: 1, b: 0 })).toBe(50);
+  });
+});
+
+describe("ordinal", () => {
+  test("uses st, nd, rd and th, with 11-13 as th", () => {
+    expect([1, 2, 3, 4, 11, 12, 13, 21, 22, 23, 100].map(ordinal)).toEqual(
+      ["1st", "2nd", "3rd", "4th", "11th", "12th", "13th", "21st", "22nd", "23rd", "100th"]);
   });
 });

@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import type { UsRegimeReport } from "../../lib/server/research";
 import { EmptyState, InfoStateBadge } from "../common/InfoState";
-import { fmt, REGIME_COLORS, RegimeChip, regimeLabel, ResearchNav, signed, Sources, useJson } from "./common";
+import { fmt, REGIME_COLORS, RegimeChip, regimeLabel, signed, Sources, useJson } from "./common";
 
 const ROWS: { key: "quadrant" | "monetary" | "credit" | "volatility" | "secular"; label: string }[] = [
   { key: "secular", label: "Secular (10-year)" },
@@ -34,15 +34,14 @@ export default function RegimeHistoryView() {
 
   return (
     <main className="mx-auto max-w-7xl space-y-5 px-4 py-6" data-testid="regime-history-view">
-      <header className="flex flex-wrap items-end justify-between gap-3">
+      <header className="page-header">
         <div>
-          <div className="text-xs font-semibold uppercase tracking-wide text-slate-500">MarketAnalytics360 · Regime intelligence</div>
-          <h1 className="text-2xl font-semibold text-slate-900">U.S. regime history since 1920</h1>
-          <p className="mt-1 max-w-3xl text-sm text-slate-600">
+          <div className="page-eyebrow">Regimes &amp; markets</div>
+          <h1 className="page-title">U.S. regime history since 1920</h1>
+          <p className="page-lede">
             Monthly rule-based calls on today&apos;s published data, beside Artemis Capital Management&apos;s published secular periods and dated historical events. The rules use only data before each month for their bands and percentiles; the event dates are chosen with hindsight.
           </p>
         </div>
-        <ResearchNav current="/regimes/history" />
       </header>
       {us.state === "loading" && <div className="text-sm text-slate-500">Loading…</div>}
       {(us.state === "failed" || (us.state === "done" && !data)) && <EmptyState title="No regime history on file">Run <code>m360 ingest history</code>.</EmptyState>}

@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import {
   FUEL_ASSUMPTIONS, FuelScenario, INPUT_ASSUMPTIONS, InputScenario, MARKET_ASSUMPTIONS, MarketScenario, ScenarioOptions, ScenarioSource
@@ -279,19 +278,15 @@ export default function ScenariosView() {
   const data = options.state === "done" ? options.data : null;
   return (
     <main className="mx-auto max-w-7xl space-y-5 px-4 py-6" data-testid="scenarios-view">
-      <header className="flex flex-wrap items-end justify-between gap-3">
+      <header className="page-header">
         <div>
-          <div className="text-xs font-semibold uppercase tracking-wide text-slate-500">MarketAnalytics360</div>
-          <h1 className="text-2xl font-semibold text-slate-900">What-if scenarios</h1>
-          <p className="mt-1 max-w-3xl text-sm text-slate-600">
+          <div className="page-eyebrow">Economies</div>
+          <h1 className="page-title">What-if scenarios</h1>
+          <p className="page-lede">
             Simple arithmetic on observed trade and supply-chain figures. Each result shows where a shock would land first and roughly how hard, under the
             assumptions listed with it. None of these is a forecast.
           </p>
         </div>
-        <nav className="flex gap-2 text-sm print:hidden">
-          <Link href="/world" className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-medium text-slate-700 hover:bg-slate-50">World view</Link>
-          <Link href="/" className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-medium text-slate-700 hover:bg-slate-50">Industry console</Link>
-        </nav>
       </header>
       {notConnected ? (
         <EmptyState title="Data backend not connected">Set <code>DATABASE_URL</code> on the server and load trade and input-output data (see README).</EmptyState>

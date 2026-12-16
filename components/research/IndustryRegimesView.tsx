@@ -6,7 +6,7 @@ import type { IndustryResearch, IndustryRow } from "../../lib/server/research";
 import type { Cell } from "../../lib/research/industry";
 import { composite } from "../../lib/research/industry";
 import { EmptyState, InfoStateBadge } from "../common/InfoState";
-import { fmt, ResearchNav, signed, Sources, useJson } from "./common";
+import { fmt, signed, Sources, useJson } from "./common";
 
 type Metric = "relativeMean" | "absoluteMean" | "realMean";
 const METRICS: { id: Metric; label: string }[] = [
@@ -76,15 +76,14 @@ export default function IndustryRegimesView() {
 
   return (
     <main className="mx-auto max-w-7xl space-y-5 px-4 py-6" data-testid="industry-regimes-view">
-      <header className="flex flex-wrap items-end justify-between gap-3">
+      <header className="page-header">
         <div>
-          <div className="text-xs font-semibold uppercase tracking-wide text-slate-500">MarketAnalytics360 · Regime intelligence</div>
-          <h1 className="text-2xl font-semibold text-slate-900">Industries across economic regimes</h1>
-          <p className="mt-1 max-w-3xl text-sm text-slate-600">
+          <div className="page-eyebrow">Regimes &amp; markets</div>
+          <h1 className="page-title">Industries across economic regimes</h1>
+          <p className="page-lede">
             How the U.S. stock-market portfolio mapped to each of the 93 industries did in each regime since 1926: investment returns only, tested together with false-discovery control. Gray means too little evidence, not zero.
           </p>
         </div>
-        <ResearchNav current="/industries/regimes" />
       </header>
       {r.state === "loading" && <div className="text-sm text-slate-500">Loading… the first request computes every cell and can take several seconds.</div>}
       {(r.state === "failed" || (r.state === "done" && !data)) && <EmptyState title="No industry history on file">Run <code>m360 ingest history</code> to load the Fama-French industry portfolios.</EmptyState>}

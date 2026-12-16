@@ -10,6 +10,14 @@ import historyJson from "../../data/regimes/history.json";
 import { combine, diff, lag, pctChange, Values, wealthIndex } from "./panel";
 import { percentileRank, sd } from "./stats";
 
+/** 1 -> "1st", 3 -> "3rd", 11 -> "11th", 22 -> "22nd". */
+export function ordinal(n: number): string {
+  const r100 = n % 100;
+  if (r100 >= 11 && r100 <= 13) return `${n}th`;
+  const r = n % 10;
+  return `${n}${r === 1 ? "st" : r === 2 ? "nd" : r === 3 ? "rd" : "th"}`;
+}
+
 export const REGIME_MODEL_VERSION = "regime-rules-1.0";
 export const TAXONOMY = taxonomyJson as unknown as {
   version: string;
@@ -193,7 +201,7 @@ export function creditSeries(inp: RegimeInputs, o: Options = DEFAULT_OPTIONS): C
       const regime = c >= 0.25 || pr.p >= 0.8 ? "credit_contraction" : c <= -0.25 && pr.p < 0.5 ? "credit_expansion" : "neutral";
       return {
         dimension: "credit" as const, regime, confidence: "clear" as const, inputs, thresholds,
-        rationale: `The spread is ${fmt(x)} points (${fmt(pr.p * 100, 0)}th percentile), ${c >= 0 ? "up" : "down"} ${fmt(Math.abs(c))} on a year earlier. This is a price measure of credit conditions, not a measure of credit quantity.`
+        rationale: `The spread is ${fmt(x)} points (${ordinal(Math.round(pr.p * 100))} percentile), ${c >= 0 ? "up" : "down"} ${fmt(Math.abs(c))} on a year earlier. This is a price measure of credit conditions, not a measure of credit quantity.`
       };
     });
   }
@@ -228,7 +236,7 @@ export function volatilitySeries(inp: RegimeInputs, o: Options = DEFAULT_OPTIONS
     if (pr.p > 0.75) state = "volatility_expansion";
     return {
       dimension: "volatility" as const, regime: state, confidence: "clear" as const, inputs, thresholds,
-      rationale: `Volatility of ${fmt(v, 1)}% is at the ${fmt(pr.p * 100, 0)}th percentile of its history.`
+      rationale: `Volatility of ${fmt(v, 1)}% is at the ${ordinal(Math.round(pr.p * 100))} percentile of its history.`
     };
   });
 }

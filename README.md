@@ -5,11 +5,30 @@ profile through NAICS, a one-page global dashboard and written brief, a world vi
 observed, derived, estimated, forecast, hypothetical, sample or AI-generated — and where data is missing the app says so instead of
 filling the gap.
 
-![Landing page](docs/screenshots/landing.png)
+![Home page with the navigation sidebar](docs/screenshots/landing.png)
+
+## Finding your way around
+
+- **Sidebar.** Every page sits in one menu on the left, grouped by what it is for: *Start* (home, global
+  dashboard, written brief), *Economies* (world view, connections, pressure points, what-if scenarios),
+  *Regimes & markets* (economic regimes, regime history, industries × regimes, portfolio lab) and *Reference*
+  (research library, data and coverage, the OS prototype). The page you are on is highlighted.
+- **Search (⌘K or Ctrl+K).** Type part of a page name or a topic, such as "backtest", "trade" or "inflation", then
+  press Enter. The search button at the top of the sidebar does the same.
+- **Start here.** The home page lists six common questions, each linked to the page that answers it.
+- **Phones and tablets.** The sidebar becomes a menu behind the button at the top right.
+- **Every page starts the same way:** its section, a title, one paragraph on what it shows and where the
+  figures come from, then any page actions such as printing or downloading.
+
+![Start here: six questions, each linked to the page that answers it](docs/screenshots/home-start.png)
+
+![Search any page from the keyboard](docs/screenshots/search.png)
+
+<img src="docs/screenshots/mobile-menu.png" alt="The menu on a phone" width="300">
 
 ## What you get
 
-**Industry console.** Pick an industry to see its profile, value chain, indicators and risks. Seven of the 93
+**Industry console (bottom of the home page; start a demo session or sign in to open it).** Pick an industry to see its profile, value chain, indicators and risks. Seven of the 93
 profiles have full detail; the rest show empty states for the sections not yet written.
 
 ![Industry console](docs/screenshots/console.png)
@@ -231,6 +250,8 @@ diversification and an experimental regime-tilt strategy, all over the same mont
 disclosed leverage. You can test your own weights and run a resilience simulator of up to 100 years (block,
 regime and fat-tailed bootstraps). Every result is a labeled simulation. See
 [`docs/DRAGON_RESEARCH.md`](docs/DRAGON_RESEARCH.md) and the other methodology documents in `docs/`.
+
+![Portfolio lab: published reference allocation, sleeves and benchmarks](docs/screenshots/dragon.png)
 
 ![Benchmarks over the same months and costs](docs/screenshots/dragon-benchmarks.png)
 

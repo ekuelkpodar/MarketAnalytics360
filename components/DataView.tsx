@@ -32,16 +32,12 @@ export default function DataView() {
 
   return (
     <main className="mx-auto max-w-7xl space-y-5 px-4 py-6" data-testid="data-view">
-      <header className="flex flex-wrap items-end justify-between gap-3">
+      <header className="page-header">
         <div>
-          <div className="text-xs font-semibold uppercase tracking-wide text-slate-500">MarketAnalytics360</div>
-          <h1 className="text-2xl font-semibold text-slate-900">Data and coverage</h1>
-          <p className="mt-1 max-w-3xl text-sm text-slate-600">What every figure means, where it comes from, how fresh it is, and how much is on file for each country.</p>
+          <div className="page-eyebrow">Reference</div>
+          <h1 className="page-title">Data and coverage</h1>
+          <p className="page-lede">What every figure means, where it comes from, how fresh it is, and how much is on file for each country.</p>
         </div>
-        <nav className="flex gap-2 text-sm print:hidden">
-          <Link href="/world" className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-medium text-slate-700 hover:bg-slate-50">World view</Link>
-          <Link href="/" className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-medium text-slate-700 hover:bg-slate-50">Industry console</Link>
-        </nav>
       </header>
 
       {load.state === "failed" && <EmptyState title="The catalog could not be loaded">The data service returned an error.</EmptyState>}

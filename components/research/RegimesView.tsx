@@ -9,7 +9,7 @@ import { Call } from "../../lib/research/regimes";
 import { EmptyState, InfoStateBadge } from "../common/InfoState";
 import WorldMap from "../world/WorldMap";
 import ResearchAsk from "./ResearchAsk";
-import { fmt, REGIME_COLORS, RegimeChip, regimeLabel, ResearchNav, Sources, useJson } from "./common";
+import { fmt, REGIME_COLORS, RegimeChip, regimeLabel, Sources, useJson } from "./common";
 
 const QUADS = ["goldilocks", "reflation", "stagflation", "disinflationary_slowdown"];
 const DIM_TITLE: Record<Call["dimension"], string> = {
@@ -18,7 +18,7 @@ const DIM_TITLE: Record<Call["dimension"], string> = {
 
 function CallCard({ c }: { c: Call }) {
   return (
-    <div className="rounded-lg border border-slate-200 bg-white p-3" data-testid={`call-${c.dimension}`}>
+    <div className="card p-4" data-testid={`call-${c.dimension}`}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="text-xs font-semibold uppercase tracking-wide text-slate-500">{DIM_TITLE[c.dimension]}</div>
         <span className="text-[11px] text-slate-500">{c.month}</span>
@@ -31,8 +31,8 @@ function CallCard({ c }: { c: Call }) {
             {c.inputs.map((i) => (
               <tr key={i.name} className="border-t border-slate-100">
                 <td className="py-0.5 pr-2 text-slate-600">{i.name}</td>
-                <td className="py-0.5 text-right font-medium tabular-nums text-slate-900">{fmt(i.value, 2)} <span className="font-normal text-slate-500">{i.unit}</span></td>
-                <td className="py-0.5 pl-2 text-right text-slate-400">{i.month ?? "missing"}</td>
+                <td className="py-0.5 text-right font-medium tabular-nums text-slate-900"><span className="whitespace-nowrap">{fmt(i.value, 2)}</span> <span className="font-normal text-slate-500">{i.unit}</span></td>
+                <td className="whitespace-nowrap py-0.5 pl-2 text-right text-slate-400">{i.month ?? "missing"}</td>
               </tr>
             ))}
           </tbody>
@@ -73,16 +73,15 @@ export default function RegimesView() {
 
   return (
     <main className="mx-auto max-w-7xl space-y-5 px-4 py-6" data-testid="regimes-view">
-      <header className="flex flex-wrap items-end justify-between gap-3">
+      <header className="page-header">
         <div>
-          <div className="text-xs font-semibold uppercase tracking-wide text-slate-500">MarketAnalytics360 · Regime intelligence</div>
-          <h1 className="text-2xl font-semibold text-slate-900">Economic and financial regimes</h1>
-          <p className="mt-1 max-w-3xl text-sm text-slate-600">
+          <div className="page-eyebrow">Regimes &amp; markets</div>
+          <h1 className="page-title">Economic and financial regimes</h1>
+          <p className="page-lede">
             Transparent rules classify each economy by the direction of growth and inflation, monetary policy, credit and volatility, and the United States by its secular
             (Hawk and Serpent) conditions over the past ten years. Every call shows its inputs, their dates and the thresholds. A call is a rule output, not a probability.
           </p>
         </div>
-        <ResearchNav current="/regimes" />
       </header>
 
       <section className="card flex flex-wrap items-end gap-4 p-4 text-sm" data-testid="regime-options">
@@ -114,7 +113,7 @@ export default function RegimesView() {
         {us.state === "done" && us.data.status !== "ok" && <EmptyState title="No regime data on file">Connect a database and run <code>m360 ingest history</code>.</EmptyState>}
         {us.state === "done" && us.data.status === "ok" && us.data.latest && (
           <>
-            <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-5">{us.data.latest.calls.map((c) => <CallCard key={c.dimension} c={c} />)}</div>
+            <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">{us.data.latest.calls.map((c) => <CallCard key={c.dimension} c={c} />)}</div>
             <div className="card space-y-2 p-4 text-xs text-slate-700">
               <div><span className="font-semibold">Other rules active:</span> {us.data.latest.flags.length ? us.data.latest.flags.map((f) => <span key={f} className="mr-1"><RegimeChip id={f} /></span>) : "none"}</div>
               <div><span className="font-semibold">Dated events in progress:</span> {us.data.latest.events.length ? [...new Set(us.data.latest.events.map((e) => e.event))].map((e) => us.data.events.find((x) => x.id === e)?.name).join("; ") : "none"} <span className="text-slate-500">(historical research labels)</span></div>
