@@ -1,0 +1,795 @@
+{
+  "_about": "Economic and financial regimes recognised by the regime engines. 'detection' says how each is identified: a rule on data (rule:*), a dated historical research label (event-label), or not detected in this release (not-modeled). Several regimes can hold at once across families. Taxonomy version below.",
+  "version": "2026.12-1",
+  "families": {
+    "secular": "Secular (Hawk and Serpent)",
+    "growth_inflation": "Growth and inflation direction",
+    "growth": "Growth level",
+    "inflation": "Inflation level",
+    "monetary": "Monetary policy",
+    "credit": "Credit",
+    "financial_stress": "Financial stress",
+    "volatility": "Volatility",
+    "asset_cycle": "Asset cycle",
+    "supply": "Supply",
+    "structural": "Structural"
+  },
+  "regimes": [
+    {
+      "id": "secular_expansion",
+      "name": "Secular expansion (Serpent)",
+      "family": "secular",
+      "parent": null,
+      "definition": "A long period in which real equity returns are strong, inflation is moderate and stable, and financial conditions are calm. Artemis's 'Serpent' describes the slow constriction of an asset-friendly era that ends in excess; our model measures only the trailing outcomes.",
+      "indicators": [
+        "Trailing 10-year real equity return",
+        "Trailing 10-year average inflation",
+        "Trailing 10-year real bond return"
+      ],
+      "examples": [
+        "1947–1963 (Artemis period)",
+        "1984–2007 (Artemis period)",
+        "2009–2019 (Artemis period 2008–2019)"
+      ],
+      "entry": "Trailing 10-year real equity return above 5% a year and average inflation below 4%.",
+      "exit": "Real equity return falls below 2% a year or average inflation rises above 4%.",
+      "frequency": "monthly (10-year windows)",
+      "detection": "rule:us-history",
+      "detectionMethod": "Rules on trailing windows only, so each month uses only data before it.",
+      "confidenceMethod": "Categorical, not a probability: 'clear' when every input is present and beyond its neutral band, 'borderline' when an input is inside one band-width of its threshold, 'insufficient' when an input is missing or stale.",
+      "references": [
+        "Cole, C. (2020). The Allegory of the Hawk and Serpent. Artemis Capital Management (research letter)."
+      ]
+    },
+    {
+      "id": "hawk_deflationary",
+      "name": "Deflationary disruption (Hawk)",
+      "family": "secular",
+      "parent": null,
+      "definition": "A disruptive era of falling prices, defaults and deleveraging in which equities and credit lose and safe government bonds and cash preserve value.",
+      "indicators": [
+        "Trailing 10-year average inflation",
+        "Trailing 10-year real equity return",
+        "Peak-to-trough equity drawdown"
+      ],
+      "examples": [
+        "1929–1946 (Artemis period, the deflationary phase was 1929–1933)"
+      ],
+      "entry": "Average inflation below 1% and real equity return below 0, or an equity drawdown beyond 50% within the window.",
+      "exit": "Average inflation above 1% and real equity return above 0.",
+      "frequency": "monthly (10-year windows)",
+      "detection": "rule:us-history",
+      "detectionMethod": "Rules on trailing windows only.",
+      "confidenceMethod": "Categorical, not a probability: 'clear' when every input is present and beyond its neutral band, 'borderline' when an input is inside one band-width of its threshold, 'insufficient' when an input is missing or stale.",
+      "references": [
+        "Cole, C. (2020). The Allegory of the Hawk and Serpent. Artemis Capital Management (research letter).",
+        "Fisher, I. (1933). The Debt-Deflation Theory of Great Depressions. Econometrica 1(4)."
+      ]
+    },
+    {
+      "id": "hawk_inflationary",
+      "name": "Inflationary disruption (Hawk)",
+      "family": "secular",
+      "parent": null,
+      "definition": "A disruptive era of persistent inflation, monetary instability and financial repression in which nominal bonds lose purchasing power and real assets, commodities and trend-following tend to help.",
+      "indicators": [
+        "Trailing 10-year average inflation",
+        "Trailing 10-year real bond return"
+      ],
+      "examples": [
+        "1964–1983 (Artemis period)"
+      ],
+      "entry": "Average inflation above 5%, or above 4% with a negative real bond return.",
+      "exit": "Average inflation below 4% and a positive real bond return.",
+      "frequency": "monthly (10-year windows)",
+      "detection": "rule:us-history",
+      "detectionMethod": "Rules on trailing windows only.",
+      "confidenceMethod": "Categorical, not a probability: 'clear' when every input is present and beyond its neutral band, 'borderline' when an input is inside one band-width of its threshold, 'insufficient' when an input is missing or stale.",
+      "references": [
+        "Cole, C. (2020). The Allegory of the Hawk and Serpent. Artemis Capital Management (research letter)."
+      ]
+    },
+    {
+      "id": "secular_transition",
+      "name": "Secular transition or uncertain",
+      "family": "secular",
+      "parent": null,
+      "definition": "Trailing evidence does not match any of the three secular descriptions clearly. This is a result, not a gap: many windows are mixed.",
+      "indicators": [
+        "Same as the three secular regimes"
+      ],
+      "examples": [
+        "Late 1970s to early 1980s",
+        "2000–2008"
+      ],
+      "entry": "No secular rule is met.",
+      "exit": "A secular rule is met.",
+      "frequency": "monthly (10-year windows)",
+      "detection": "rule:us-history",
+      "detectionMethod": "Default when no rule is met.",
+      "confidenceMethod": "Categorical, not a probability: 'clear' when every input is present and beyond its neutral band, 'borderline' when an input is inside one band-width of its threshold, 'insufficient' when an input is missing or stale.",
+      "references": [
+        "Cole, C. (2020). The Allegory of the Hawk and Serpent. Artemis Capital Management (research letter)."
+      ]
+    },
+    {
+      "id": "productivity_boom",
+      "name": "Productivity-driven boom",
+      "family": "growth",
+      "parent": "secular_expansion",
+      "definition": "Output per hour grows well above its long-run average and supports rising profits and real wages.",
+      "indicators": [
+        "Labor productivity growth",
+        "Investment in new technology"
+      ],
+      "examples": [
+        "1995–2004 United States"
+      ],
+      "entry": "Productivity growth above its long-run average for several years.",
+      "exit": "Productivity growth returns to average.",
+      "frequency": "annual",
+      "detection": "event-label",
+      "detectionMethod": "Historical research label.",
+      "confidenceMethod": "Historical research label taken from the cited literature. Fixed dates chosen with hindsight; not a real-time estimate.",
+      "references": [
+        "U.S. Bureau of Labor Statistics, Productivity and Costs; Oliner, Sichel and Stiroh (2007)"
+      ]
+    },
+    {
+      "id": "goldilocks",
+      "name": "Goldilocks",
+      "family": "growth_inflation",
+      "parent": null,
+      "definition": "Growth is accelerating while inflation is decelerating.",
+      "indicators": [
+        "Industrial production (or leading indicator) growth, change over 6 months",
+        "Consumer price inflation, change over 6 months"
+      ],
+      "examples": [
+        "1995–1997 United States"
+      ],
+      "entry": "Growth momentum above +band and inflation momentum below −band.",
+      "exit": "Either momentum crosses back inside its band.",
+      "frequency": "monthly",
+      "detection": "rule:quadrant",
+      "detectionMethod": "Direction of change, with a neutral band of 0.25 historical standard deviations measured only on data before each month.",
+      "confidenceMethod": "Categorical, not a probability: 'clear' when every input is present and beyond its neutral band, 'borderline' when an input is inside one band-width of its threshold, 'insufficient' when an input is missing or stale.",
+      "references": [
+        "Standard growth-inflation quadrant framework; see docs/REGIME_DETECTION.md"
+      ]
+    },
+    {
+      "id": "reflation",
+      "name": "Reflationary recovery",
+      "family": "growth_inflation",
+      "parent": null,
+      "definition": "Growth and inflation are both accelerating.",
+      "indicators": [
+        "As Goldilocks"
+      ],
+      "examples": [
+        "2009–2010 and 2021 United States"
+      ],
+      "entry": "Both momenta above +band.",
+      "exit": "Either momentum crosses back inside its band.",
+      "frequency": "monthly",
+      "detection": "rule:quadrant",
+      "detectionMethod": "As Goldilocks.",
+      "confidenceMethod": "Categorical, not a probability: 'clear' when every input is present and beyond its neutral band, 'borderline' when an input is inside one band-width of its threshold, 'insufficient' when an input is missing or stale.",
+      "references": [
+        "Standard growth-inflation quadrant framework"
+      ]
+    },
+    {
+      "id": "inflationary_expansion",
+      "name": "Inflationary expansion",
+      "family": "growth_inflation",
+      "parent": "reflation",
+      "definition": "Output is growing above its trend while inflation is already high, whatever its direction.",
+      "indicators": [
+        "Industrial production growth level",
+        "Inflation level"
+      ],
+      "examples": [
+        "1966–1969 United States",
+        "2021–2022 United States"
+      ],
+      "entry": "Production growth above its trailing median and inflation above 4%.",
+      "exit": "Either condition ends.",
+      "frequency": "monthly",
+      "detection": "rule:levels",
+      "detectionMethod": "Levels rather than directions.",
+      "confidenceMethod": "Categorical, not a probability: 'clear' when every input is present and beyond its neutral band, 'borderline' when an input is inside one band-width of its threshold, 'insufficient' when an input is missing or stale.",
+      "references": [
+        "Standard macroeconomic definitions"
+      ]
+    },
+    {
+      "id": "stagflation",
+      "name": "Stagflation",
+      "family": "growth_inflation",
+      "parent": null,
+      "definition": "Growth is decelerating while inflation is accelerating. The quadrant definition is about direction; the popular 1970s meaning (high inflation with stagnant output) is captured by combining this with Persistent high inflation.",
+      "indicators": [
+        "As Goldilocks"
+      ],
+      "examples": [
+        "1973–1975 and 1979–1980 United States"
+      ],
+      "entry": "Growth momentum below −band and inflation momentum above +band.",
+      "exit": "Either momentum crosses back inside its band.",
+      "frequency": "monthly",
+      "detection": "rule:quadrant",
+      "detectionMethod": "As Goldilocks.",
+      "confidenceMethod": "Categorical, not a probability: 'clear' when every input is present and beyond its neutral band, 'borderline' when an input is inside one band-width of its threshold, 'insufficient' when an input is missing or stale.",
+      "references": [
+        "Standard growth-inflation quadrant framework"
+      ]
+    },
+    {
+      "id": "disinflationary_slowdown",
+      "name": "Disinflationary slowdown",
+      "family": "growth_inflation",
+      "parent": null,
+      "definition": "Growth and inflation are both decelerating. Disinflation (slower price rises) is not deflation (falling prices).",
+      "indicators": [
+        "As Goldilocks"
+      ],
+      "examples": [
+        "2001 and 2008–2009 United States"
+      ],
+      "entry": "Both momenta below −band.",
+      "exit": "Either momentum crosses back inside its band.",
+      "frequency": "monthly",
+      "detection": "rule:quadrant",
+      "detectionMethod": "As Goldilocks.",
+      "confidenceMethod": "Categorical, not a probability: 'clear' when every input is present and beyond its neutral band, 'borderline' when an input is inside one band-width of its threshold, 'insufficient' when an input is missing or stale.",
+      "references": [
+        "Standard growth-inflation quadrant framework"
+      ]
+    },
+    {
+      "id": "recession",
+      "name": "Recession",
+      "family": "growth",
+      "parent": null,
+      "definition": "A significant, broad and lasting decline in economic activity.",
+      "indicators": [
+        "NBER recession indicator (United States)",
+        "Industrial production falling on a year earlier (other countries)"
+      ],
+      "examples": [
+        "2008–2009",
+        "2020"
+      ],
+      "entry": "NBER peak month (U.S.); production below its year-earlier level for three months (rule elsewhere).",
+      "exit": "NBER trough; production growth positive for three months.",
+      "frequency": "monthly",
+      "detection": "rule:recession",
+      "detectionMethod": "For the United States the NBER dates are retrospective: announced 4 to 21 months after the turning point, so they are never used as real-time signals in backtests.",
+      "confidenceMethod": "Categorical, not a probability: 'clear' when every input is present and beyond its neutral band, 'borderline' when an input is inside one band-width of its threshold, 'insufficient' when an input is missing or stale.",
+      "references": [
+        "NBER Business Cycle Dating Committee, https://www.nber.org/research/business-cycle-dating"
+      ]
+    },
+    {
+      "id": "depression",
+      "name": "Depression",
+      "family": "growth",
+      "parent": "recession",
+      "definition": "An exceptionally deep and long contraction.",
+      "indicators": [
+        "Industrial production drawdown from its prior peak"
+      ],
+      "examples": [
+        "1929–1933",
+        "1937–1938 United States"
+      ],
+      "entry": "Industrial production more than 25% below its peak of the previous five years.",
+      "exit": "Production recovers to within 10% of that peak.",
+      "frequency": "monthly",
+      "detection": "rule:depression",
+      "detectionMethod": "Drawdown rule on production.",
+      "confidenceMethod": "Categorical, not a probability: 'clear' when every input is present and beyond its neutral band, 'borderline' when an input is inside one band-width of its threshold, 'insufficient' when an input is missing or stale.",
+      "references": [
+        "NBER Business Cycle Dating Committee, https://www.nber.org/research/business-cycle-dating",
+        "Fisher, I. (1933). The Debt-Deflation Theory of Great Depressions. Econometrica 1(4)."
+      ]
+    },
+    {
+      "id": "debt_deflation",
+      "name": "Debt deflation",
+      "family": "inflation",
+      "parent": "hawk_deflationary",
+      "definition": "Falling prices raise the real burden of debt, leading to defaults and further falls in demand.",
+      "indicators": [
+        "Consumer price inflation",
+        "Corporate credit spread percentile",
+        "Industrial production growth"
+      ],
+      "examples": [
+        "1930–1933 United States"
+      ],
+      "entry": "Prices falling on a year earlier, credit spread above its 80th historical percentile and production falling.",
+      "exit": "Any condition ends.",
+      "frequency": "monthly",
+      "detection": "rule:debt-deflation",
+      "detectionMethod": "Conjunction of three rules.",
+      "confidenceMethod": "Categorical, not a probability: 'clear' when every input is present and beyond its neutral band, 'borderline' when an input is inside one band-width of its threshold, 'insufficient' when an input is missing or stale.",
+      "references": [
+        "Fisher, I. (1933). The Debt-Deflation Theory of Great Depressions. Econometrica 1(4)."
+      ]
+    },
+    {
+      "id": "persistent_high_inflation",
+      "name": "Persistent high inflation",
+      "family": "inflation",
+      "parent": "hawk_inflationary",
+      "definition": "Inflation stays above 5% for at least a year.",
+      "indicators": [
+        "Consumer price inflation, year on year"
+      ],
+      "examples": [
+        "1973–1982 United States"
+      ],
+      "entry": "Inflation above 5% in each of the last 12 months.",
+      "exit": "Inflation below 5%.",
+      "frequency": "monthly",
+      "detection": "rule:inflation-level",
+      "detectionMethod": "Level rule.",
+      "confidenceMethod": "Categorical, not a probability: 'clear' when every input is present and beyond its neutral band, 'borderline' when an input is inside one band-width of its threshold, 'insufficient' when an input is missing or stale.",
+      "references": [
+        "Standard definition; threshold documented in docs/REGIME_DETECTION.md"
+      ]
+    },
+    {
+      "id": "hyperinflation",
+      "name": "Hyperinflation",
+      "family": "inflation",
+      "parent": "hawk_inflationary",
+      "definition": "Prices rising by 50% or more within a month (Cagan).",
+      "indicators": [
+        "Monthly price index"
+      ],
+      "examples": [
+        "Germany 1922–1923",
+        "Zimbabwe 2007–2008",
+        "Venezuela 2016–2019"
+      ],
+      "entry": "Monthly inflation of 50% or more (Cagan). With only year-on-year data, year-on-year inflation above 500% is flagged as a candidate.",
+      "exit": "Monthly inflation below 50% for a year.",
+      "frequency": "monthly",
+      "detection": "rule:inflation-level",
+      "detectionMethod": "Level rule; candidate flag on year-on-year data.",
+      "confidenceMethod": "Categorical, not a probability: 'clear' when every input is present and beyond its neutral band, 'borderline' when an input is inside one band-width of its threshold, 'insufficient' when an input is missing or stale.",
+      "references": [
+        "Cagan, P. (1956). The Monetary Dynamics of Hyperinflation. In Friedman (ed.), Studies in the Quantity Theory of Money."
+      ]
+    },
+    {
+      "id": "monetary_easing",
+      "name": "Monetary easing",
+      "family": "monetary",
+      "parent": null,
+      "definition": "The central bank is lowering its policy rate.",
+      "indicators": [
+        "Policy rate (federal funds rate or BIS central bank policy rate)"
+      ],
+      "examples": [
+        "2001–2003",
+        "2007–2008",
+        "2019–2020"
+      ],
+      "entry": "Policy rate at least 0.5 points lower than 12 months earlier.",
+      "exit": "Rate change over 12 months within ±0.5 points.",
+      "frequency": "monthly",
+      "detection": "rule:monetary",
+      "detectionMethod": "Change rule with a 0.5-point band.",
+      "confidenceMethod": "Categorical, not a probability: 'clear' when every input is present and beyond its neutral band, 'borderline' when an input is inside one band-width of its threshold, 'insufficient' when an input is missing or stale.",
+      "references": [
+        "BIS central bank policy rates; Federal Reserve H.15"
+      ]
+    },
+    {
+      "id": "monetary_tightening",
+      "name": "Monetary tightening",
+      "family": "monetary",
+      "parent": null,
+      "definition": "The central bank is raising its policy rate.",
+      "indicators": [
+        "Policy rate"
+      ],
+      "examples": [
+        "1979–1981",
+        "2004–2006",
+        "2022–2023"
+      ],
+      "entry": "Policy rate at least 0.5 points higher than 12 months earlier.",
+      "exit": "Rate change over 12 months within ±0.5 points.",
+      "frequency": "monthly",
+      "detection": "rule:monetary",
+      "detectionMethod": "Change rule with a 0.5-point band.",
+      "confidenceMethod": "Categorical, not a probability: 'clear' when every input is present and beyond its neutral band, 'borderline' when an input is inside one band-width of its threshold, 'insufficient' when an input is missing or stale.",
+      "references": [
+        "BIS central bank policy rates; Federal Reserve H.15"
+      ]
+    },
+    {
+      "id": "quantitative_easing",
+      "name": "Quantitative easing",
+      "family": "monetary",
+      "parent": "monetary_easing",
+      "definition": "Large-scale central bank asset purchases.",
+      "indicators": [
+        "Central bank balance sheet"
+      ],
+      "examples": [
+        "Federal Reserve QE1–QE3, 2008–2014",
+        "2020–2022"
+      ],
+      "entry": "Announced asset purchase programme.",
+      "exit": "Purchases end.",
+      "frequency": "event",
+      "detection": "event-label",
+      "detectionMethod": "Historical research label from Federal Reserve announcements; balance-sheet data are not yet ingested.",
+      "confidenceMethod": "Historical research label taken from the cited literature. Fixed dates chosen with hindsight; not a real-time estimate.",
+      "references": [
+        "Board of Governors of the Federal Reserve System, policy statements"
+      ]
+    },
+    {
+      "id": "quantitative_tightening",
+      "name": "Quantitative tightening",
+      "family": "monetary",
+      "parent": "monetary_tightening",
+      "definition": "Central bank balance-sheet run-off.",
+      "indicators": [
+        "Central bank balance sheet"
+      ],
+      "examples": [
+        "2017–2019",
+        "2022–2025"
+      ],
+      "entry": "Announced run-off.",
+      "exit": "Run-off ends.",
+      "frequency": "event",
+      "detection": "event-label",
+      "detectionMethod": "Historical research label.",
+      "confidenceMethod": "Historical research label taken from the cited literature. Fixed dates chosen with hindsight; not a real-time estimate.",
+      "references": [
+        "Board of Governors of the Federal Reserve System, policy statements"
+      ]
+    },
+    {
+      "id": "financial_repression",
+      "name": "Financial repression",
+      "family": "monetary",
+      "parent": "hawk_inflationary",
+      "definition": "Real short-term interest rates held well below zero while inflation erodes debt.",
+      "indicators": [
+        "Short-term interest rate",
+        "Consumer price inflation"
+      ],
+      "examples": [
+        "1942–1951 United States",
+        "1970s",
+        "2021–2022"
+      ],
+      "entry": "Short rate minus inflation below −2 points with inflation above 3%.",
+      "exit": "Real short rate above −2 points.",
+      "frequency": "monthly",
+      "detection": "rule:repression",
+      "detectionMethod": "Level rule on the real short rate.",
+      "confidenceMethod": "Categorical, not a probability: 'clear' when every input is present and beyond its neutral band, 'borderline' when an input is inside one band-width of its threshold, 'insufficient' when an input is missing or stale.",
+      "references": [
+        "Reinhart, C. and Sbrancia, M.B. (2015). The liquidation of government debt. Economic Policy 30(82)."
+      ]
+    },
+    {
+      "id": "credit_expansion",
+      "name": "Credit expansion",
+      "family": "credit",
+      "parent": null,
+      "definition": "Credit grows faster than output or credit conditions ease.",
+      "indicators": [
+        "United States: Baa–Aaa corporate spread (proxy for credit conditions)",
+        "Other countries: BIS private credit to GDP"
+      ],
+      "examples": [
+        "2003–2006"
+      ],
+      "entry": "U.S.: spread 0.25 points narrower than 12 months earlier and below its median. Elsewhere: credit to GDP up 3 points or more on a year earlier.",
+      "exit": "Conditions end.",
+      "frequency": "monthly / quarterly",
+      "detection": "rule:credit",
+      "detectionMethod": "The U.S. measure is a price proxy for credit conditions, not a credit quantity.",
+      "confidenceMethod": "Categorical, not a probability: 'clear' when every input is present and beyond its neutral band, 'borderline' when an input is inside one band-width of its threshold, 'insufficient' when an input is missing or stale.",
+      "references": [
+        "BIS total credit statistics; Moody's corporate yields via FRED"
+      ]
+    },
+    {
+      "id": "credit_contraction",
+      "name": "Credit contraction",
+      "family": "credit",
+      "parent": null,
+      "definition": "Credit conditions tighten or credit shrinks relative to output.",
+      "indicators": [
+        "As Credit expansion"
+      ],
+      "examples": [
+        "1990–1991",
+        "2008–2009"
+      ],
+      "entry": "U.S.: spread 0.25 points wider than 12 months earlier or above its 80th historical percentile. Elsewhere: credit to GDP down 3 points or more.",
+      "exit": "Conditions end.",
+      "frequency": "monthly / quarterly",
+      "detection": "rule:credit",
+      "detectionMethod": "As Credit expansion.",
+      "confidenceMethod": "Categorical, not a probability: 'clear' when every input is present and beyond its neutral band, 'borderline' when an input is inside one band-width of its threshold, 'insufficient' when an input is missing or stale.",
+      "references": [
+        "BIS total credit statistics; Moody's corporate yields via FRED"
+      ]
+    },
+    {
+      "id": "liquidity_crisis",
+      "name": "Liquidity crisis",
+      "family": "financial_stress",
+      "parent": null,
+      "definition": "Funding markets stop working normally and safe assets are hoarded.",
+      "indicators": [
+        "Credit spreads",
+        "Systemic stress index (ECB CISS)"
+      ],
+      "examples": [
+        "Autumn 2008",
+        "March 2020"
+      ],
+      "entry": "Stress index above 0.4, or U.S. credit spread widening by 1.5 points within 6 months.",
+      "exit": "Stress index below 0.2.",
+      "frequency": "monthly",
+      "detection": "rule:stress",
+      "detectionMethod": "Level and change rules.",
+      "confidenceMethod": "Categorical, not a probability: 'clear' when every input is present and beyond its neutral band, 'borderline' when an input is inside one band-width of its threshold, 'insufficient' when an input is missing or stale.",
+      "references": [
+        "Hollo, Kremer and Lo Duca (2012). CISS – a composite indicator of systemic stress. ECB Working Paper 1426."
+      ]
+    },
+    {
+      "id": "banking_crisis",
+      "name": "Banking crisis",
+      "family": "financial_stress",
+      "parent": null,
+      "definition": "Significant distress in the banking system with policy intervention.",
+      "indicators": [
+        "Bank failures, interventions"
+      ],
+      "examples": [
+        "United States 1930–1933, 1988 (savings and loan), 2007–2009"
+      ],
+      "entry": "Dated by Laeven and Valencia.",
+      "exit": "Dated by Laeven and Valencia.",
+      "frequency": "event",
+      "detection": "event-label",
+      "detectionMethod": "Historical research label.",
+      "confidenceMethod": "Historical research label taken from the cited literature. Fixed dates chosen with hindsight; not a real-time estimate.",
+      "references": [
+        "Laeven, L. and Valencia, F. (2020). Systemic Banking Crises Database II. IMF Economic Review 68."
+      ]
+    },
+    {
+      "id": "sovereign_debt_crisis",
+      "name": "Sovereign debt crisis",
+      "family": "financial_stress",
+      "parent": null,
+      "definition": "A government defaults, restructures or loses market access.",
+      "indicators": [
+        "Sovereign spreads, default events"
+      ],
+      "examples": [
+        "Euro area 2010–2012",
+        "Latin America 1982"
+      ],
+      "entry": "Dated in the cited literature.",
+      "exit": "Dated in the cited literature.",
+      "frequency": "event",
+      "detection": "event-label",
+      "detectionMethod": "Historical research label.",
+      "confidenceMethod": "Historical research label taken from the cited literature. Fixed dates chosen with hindsight; not a real-time estimate.",
+      "references": [
+        "Reinhart, C. and Rogoff, K. (2009). This Time Is Different: Eight Centuries of Financial Folly. Princeton University Press."
+      ]
+    },
+    {
+      "id": "volatility_compression",
+      "name": "Volatility compression",
+      "family": "volatility",
+      "parent": null,
+      "definition": "Equity volatility is unusually low.",
+      "indicators": [
+        "VIX (from 1990)",
+        "Realized volatility of monthly U.S. market returns (before 1990)"
+      ],
+      "examples": [
+        "2004–2006",
+        "2017"
+      ],
+      "entry": "Volatility below its 25th percentile measured on data before each month.",
+      "exit": "Above the 40th percentile.",
+      "frequency": "monthly",
+      "detection": "rule:volatility",
+      "detectionMethod": "Expanding-window percentile.",
+      "confidenceMethod": "Categorical, not a probability: 'clear' when every input is present and beyond its neutral band, 'borderline' when an input is inside one band-width of its threshold, 'insufficient' when an input is missing or stale.",
+      "references": [
+        "Cboe VIX; Kenneth R. French Data Library"
+      ]
+    },
+    {
+      "id": "volatility_expansion",
+      "name": "Volatility expansion",
+      "family": "volatility",
+      "parent": null,
+      "definition": "Equity volatility is unusually high.",
+      "indicators": [
+        "As Volatility compression"
+      ],
+      "examples": [
+        "1987",
+        "2008",
+        "2020"
+      ],
+      "entry": "Volatility above its 75th percentile measured on data before each month.",
+      "exit": "Below the 60th percentile.",
+      "frequency": "monthly",
+      "detection": "rule:volatility",
+      "detectionMethod": "Expanding-window percentile.",
+      "confidenceMethod": "Categorical, not a probability: 'clear' when every input is present and beyond its neutral band, 'borderline' when an input is inside one band-width of its threshold, 'insufficient' when an input is missing or stale.",
+      "references": [
+        "Cboe VIX; Kenneth R. French Data Library"
+      ]
+    },
+    {
+      "id": "speculative_bubble",
+      "name": "Speculative asset bubble (candidate)",
+      "family": "asset_cycle",
+      "parent": null,
+      "definition": "Asset prices rise far faster than fundamentals. Bubbles can only be confirmed afterwards; the rule flags candidates.",
+      "indicators": [
+        "Trailing 5-year real equity return"
+      ],
+      "examples": [
+        "1995–2000",
+        "1925–1929"
+      ],
+      "entry": "Trailing 5-year real U.S. equity return above 18% a year.",
+      "exit": "Below 12% a year.",
+      "frequency": "monthly",
+      "detection": "rule:bubble",
+      "detectionMethod": "Candidate flag only; it is not a valuation model.",
+      "confidenceMethod": "Categorical, not a probability: 'clear' when every input is present and beyond its neutral band, 'borderline' when an input is inside one band-width of its threshold, 'insufficient' when an input is missing or stale.",
+      "references": [
+        "Shiller, R. (2000). Irrational Exuberance. Princeton University Press."
+      ]
+    },
+    {
+      "id": "bubble_collapse",
+      "name": "Asset bubble collapse",
+      "family": "asset_cycle",
+      "parent": null,
+      "definition": "A large fall in real equity prices from their prior peak.",
+      "indicators": [
+        "Real U.S. equity drawdown"
+      ],
+      "examples": [
+        "1929–1932",
+        "2000–2002",
+        "2007–2009"
+      ],
+      "entry": "Real equity value more than 40% below its prior peak.",
+      "exit": "Drawdown smaller than 20%.",
+      "frequency": "monthly",
+      "detection": "rule:drawdown",
+      "detectionMethod": "Drawdown rule.",
+      "confidenceMethod": "Categorical, not a probability: 'clear' when every input is present and beyond its neutral band, 'borderline' when an input is inside one band-width of its threshold, 'insufficient' when an input is missing or stale.",
+      "references": [
+        "Shiller (2000)"
+      ]
+    },
+    {
+      "id": "commodity_supply_shock",
+      "name": "Commodity supply shock",
+      "family": "supply",
+      "parent": null,
+      "definition": "A sharp rise in commodity prices driven by supply disruption.",
+      "indicators": [
+        "Real oil price, change on a year earlier"
+      ],
+      "examples": [
+        "1973–1974",
+        "1979–1980",
+        "1990",
+        "2022"
+      ],
+      "entry": "Real oil price up 50% or more on a year earlier.",
+      "exit": "Real oil price change below 20%.",
+      "frequency": "monthly",
+      "detection": "rule:oil",
+      "detectionMethod": "Price rule; it cannot separate supply from demand shocks.",
+      "confidenceMethod": "Categorical, not a probability: 'clear' when every input is present and beyond its neutral band, 'borderline' when an input is inside one band-width of its threshold, 'insufficient' when an input is missing or stale.",
+      "references": [
+        "Hamilton, J. (2009). Causes and Consequences of the Oil Shock of 2007–08. Brookings Papers on Economic Activity."
+      ]
+    },
+    {
+      "id": "war_geopolitical",
+      "name": "War and geopolitical fragmentation",
+      "family": "structural",
+      "parent": null,
+      "definition": "Major war or a break in international economic integration.",
+      "indicators": [
+        "Event records"
+      ],
+      "examples": [
+        "1939–1945",
+        "2022 onward (Russia–Ukraine)"
+      ],
+      "entry": "Dated events.",
+      "exit": "Dated events.",
+      "frequency": "event",
+      "detection": "event-label",
+      "detectionMethod": "Historical research label.",
+      "confidenceMethod": "Historical research label taken from the cited literature. Fixed dates chosen with hindsight; not a real-time estimate.",
+      "references": [
+        "Caldara, D. and Iacoviello, M. (2022). Measuring Geopolitical Risk. American Economic Review 112(4)."
+      ]
+    },
+    {
+      "id": "technological_disruption",
+      "name": "Technological disruption",
+      "family": "structural",
+      "parent": "secular_expansion",
+      "definition": "A general-purpose technology changes how much of the economy produces.",
+      "indicators": [
+        "Investment in new technology",
+        "Productivity"
+      ],
+      "examples": [
+        "Electrification 1920s",
+        "Internet 1995–2000",
+        "AI investment 2023 onward"
+      ],
+      "entry": "Dated events.",
+      "exit": "Dated events.",
+      "frequency": "event",
+      "detection": "event-label",
+      "detectionMethod": "Historical research label.",
+      "confidenceMethod": "Historical research label taken from the cited literature. Fixed dates chosen with hindsight; not a real-time estimate.",
+      "references": [
+        "Bresnahan and Trajtenberg (1995). General purpose technologies. Journal of Econometrics 65."
+      ]
+    },
+    {
+      "id": "demographic_stagnation",
+      "name": "Demographic and structural stagnation",
+      "family": "structural",
+      "parent": null,
+      "definition": "Ageing, slow labour-force growth and weak investment hold growth down for years.",
+      "indicators": [
+        "Working-age population growth",
+        "Potential growth"
+      ],
+      "examples": [
+        "Japan from the 1990s"
+      ],
+      "entry": "Not detected in this release.",
+      "exit": "Not detected.",
+      "frequency": "annual",
+      "detection": "not-modeled",
+      "detectionMethod": "Not estimated.",
+      "confidenceMethod": "Not estimated. The regime is defined and documented but no model in this release detects it.",
+      "references": [
+        "Summers, L. (2014). U.S. Economic Prospects: Secular Stagnation. Business Economics 49(2)."
+      ]
+    }
+  ]
+}

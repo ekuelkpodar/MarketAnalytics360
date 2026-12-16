@@ -12,7 +12,7 @@ import { EmptyState, InfoStateBadge } from "../common/InfoState";
 import AskBox from "./AskBox";
 import { indicatorFormatter, SeriesChart, Sparkline } from "./charts";
 import { ConditionsPanel, IndustriesPanel, ScorecardPanel, TradePanel } from "./CountryExtras";
-import { AnaloguesPanel, NowcastPanel, PressurePanel, ProjectionsPanel } from "./CountryInsights";
+import { AnaloguesPanel, NowcastPanel, PressurePanel, ProjectionsPanel, RegimePanel } from "./CountryInsights";
 import ScatterSection from "./ScatterSection";
 import Watchlist, { addWatch, readWatch, WatchItem, writeWatch } from "./Watchlist";
 import WorldMap from "./WorldMap";
@@ -137,6 +137,8 @@ export default function WorldView() {
           <Link href="/links" className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-medium text-slate-700 hover:bg-slate-50">Connections</Link>
           <Link href="/risk" className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-medium text-slate-700 hover:bg-slate-50">Pressure points</Link>
           <Link href="/scenarios" className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-medium text-slate-700 hover:bg-slate-50">What-if scenarios</Link>
+          <Link href="/regimes" className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-medium text-slate-700 hover:bg-slate-50">Economic regimes</Link>
+          <Link href="/dragon" className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-medium text-slate-700 hover:bg-slate-50">Portfolio lab</Link>
           <Link href="/data" className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-medium text-slate-700 hover:bg-slate-50">Data and coverage</Link>
           <button type="button" data-testid="print-button" onClick={() => window.print()} className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-medium text-slate-700 hover:bg-slate-50">Print or save as PDF</button>
           <Link href="/" className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-medium text-slate-700 hover:bg-slate-50">Industry console</Link>
@@ -624,6 +626,7 @@ function CountrySection({
 
           <ConditionsPanel items={conditions} onIndicator={onIndicator} />
           <NowcastPanel nowcast={nowcast} name={country.name} />
+          <RegimePanel key={`regime-${country.iso3}`} iso3={country.iso3} name={country.name} />
 
           <div className="mt-3 space-y-3" data-testid="country-indicators">
             {INDICATOR_CATEGORIES.filter((category) => category !== "Structure").map((category) => {

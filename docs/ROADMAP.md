@@ -1,5 +1,7 @@
 # MarketAnalytics360 implementation roadmap
 
+> Regime and Dragon portfolio research status: see [`IMPLEMENTATION_ROADMAP.md`](IMPLEMENTATION_ROADMAP.md).
+
 Derived from the *Implementation Blueprint* (December 2026) and checked against the code in this repository. The blueprint's own schedule (section 11) is kept as the backbone; this document adds a stabilization phase in front of it, breaks each period into concrete work, and attaches exit criteria taken from the blueprint's "definition of done".
 
 Items marked **(recommendation)** are judgment calls that go beyond or narrow what the blueprint says.

@@ -198,6 +198,44 @@ figures are for.
 
 ![Pharmaceuticals abroad](docs/screenshots/international.png)
 
+**Economic regimes (`/regimes`, `/regimes/history`).** Transparent rules classify the United States month by
+month since 1920, and 63 other economies where monthly data allow. The dimensions are the direction of growth
+and inflation (with a neutral band so small moves do not flip the call), monetary policy, credit, volatility, the
+secular Hawk–Serpent regime (derived from ten-year real returns and inflation, not hardcoded by date), and
+overlays such as recession, persistent high inflation or bubble collapse. Each call lists its inputs with their
+dates, the thresholds and a one-line reason. A statistical cross-check (a hidden Markov model refitted only on
+data available at the time) and band-sensitivity figures show how firm the calls are. The history page places
+the calls beside Artemis Capital Management's published secular periods and 25 dated events, with U.S. asset
+and industry returns for each period. The taxonomy covers 33 regimes (`/research`).
+
+![U.S. regime calls with their inputs](docs/screenshots/regimes.png)
+
+![Regime history since 1920 beside published periods](docs/screenshots/regimes-history.png)
+
+**Industries across regimes (`/industries/regimes`).** Each of the 93 industries is mapped to U.S. stock-market
+industry portfolios (Fama-French 49, since 1926), with an exact, partial, proxy or unavailable fit, and shared
+portfolios are flagged. For every industry and regime, the matrix shows the return against the market with a
+Newey–West interval. Cells are tested together with false-discovery control, and thin evidence is shown gray,
+not as zero. Each industry also gets factor sensitivities with out-of-sample checks, structural hypotheses
+(kept apart from the estimates), and a resilience ranking with adjustable weights. The matrix downloads as CSV.
+The same evidence appears as a panel in each industry profile, and each country page shows its current regime.
+
+![Industry by regime matrix](docs/screenshots/industries-regimes.png)
+
+**Dragon-inspired portfolio lab (`/dragon`).** A research tool for the multi-regime portfolio idea published by
+Artemis Capital Management (Cole, 2020). MarketAnalytics360 is not affiliated with Artemis, and nothing here
+replicates its strategies. The published reference weights are kept apart from our reconstruction, which
+labels every sleeve observed, derived or synthetic (long volatility is a synthetic put-roll model). It runs
+against 100% equities, 60/40, the Permanent Portfolio, equal weight, risk parity, minimum variance, maximum
+diversification and an experimental regime-tilt strategy, all over the same months and with the same costs and
+disclosed leverage. You can test your own weights and run a resilience simulator of up to 100 years (block,
+regime and fat-tailed bootstraps). Every result is a labeled simulation. See
+[`docs/DRAGON_RESEARCH.md`](docs/DRAGON_RESEARCH.md) and the other methodology documents in `docs/`.
+
+![Benchmarks over the same months and costs](docs/screenshots/dragon-benchmarks.png)
+
+![Wealth, drawdowns, correlations and returns by regime](docs/screenshots/dragon-charts.png)
+
 **OS page (`/os`).** A layout prototype for the wider product. Sections marked "Illustrative sample" use
 made-up values and say so.
 
@@ -249,6 +287,7 @@ uv run m360 ingest global                              # countries, World Bank, 
 uv run m360 ingest industry-intl                       # ILOSTAT and Eurostat industry data; no key
 uv run m360 ingest trade                               # goods trade for every reporter; no key, about an hour
 uv run m360 ingest io                                  # BEA input-output use table; no key
+uv run m360 ingest history                             # long U.S. history for the regime and portfolio research; no key
 uv run m360 status                                     # freshness and row counts
 ```
 
@@ -262,6 +301,7 @@ Then start the web app with the same `DATABASE_URL` (add it to `.env.local`).
 | `m360 ingest trade` | World Bank WITS goods trade by partner and product group | none | Run live; shown in the world view, the connections page and the scenarios |
 | `m360 ingest bank-links` | BIS cross-border bank lending between pairs of countries | none | Run live; shown on the connections page |
 | `m360 ingest io` | BEA input-output use table, 2017 benchmark | none | Run live; shown in the console |
+| `m360 ingest history` | Long U.S. history: FRED (CPI, output, rates, spreads, recessions from 1854), Fama-French 49 industry portfolios and factors (1926–), AQR time-series momentum (1985–; used in calculations only), Cboe VIX (1990–), World Bank commodity prices back to 1960 | none | Run live; shown on the regime, industry-regime and portfolio pages |
 | `m360 ingest cbp` | Census County Business Patterns | `CENSUS_API_KEY` | Tested with fixtures only; shown in the console once loaded |
 | `m360 ingest bea` | BEA value added by industry | `BEA_API_KEY` | Tested with fixtures only; shown in the console once loaded |
 | `m360 ingest bls` | CPI, payrolls, unemployment, earnings | `BLS_API_KEY` (keyless quota is small) | Tested with fixtures only; stored, not yet shown |

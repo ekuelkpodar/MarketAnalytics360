@@ -4,6 +4,8 @@ import Link from "next/link";
 import { ANALOGUE_NOTE, Analogues, Nowcast, NOWCAST_METHOD, PRESSURE_NOTE, PressureCheck, ProjectionRow } from "../../lib/insights";
 import { formatIndicator, formatWorldPeriod, indicatorById } from "../../lib/world";
 import { InfoStateBadge } from "../common/InfoState";
+import type { CountryRegime } from "../../lib/server/research";
+import { REGIME_COLORS, RegimeChip, regimeLabel, useJson } from "../research/common";
 
 const pct = (v: number, digits = 1) => `${v < 0 ? "−" : ""}${Math.abs(v).toFixed(digits)}%`;
 const points = (v: number) => `${v.toFixed(2)} points`;
@@ -144,6 +146,44 @@ export function AnaloguesPanel({ data, name }: { data: Analogues | null; name: s
           </tbody>
         </table>
       </div>
+    </div>
+  );
+}
+
+type CountryRegimeResponse = { model: string; countries: CountryRegime[] };
+
+/** Current growth-inflation, monetary, credit and stress regime for one economy, from the regime engine. */
+export function RegimePanel({ iso3, name }: { iso3: string; name: string }) {
+  const r = useJson<CountryRegimeResponse>(`/api/regimes/countries?country=${iso3}`);
+  const c = r.state === "done" ? r.data.countries?.[0] : undefined;
+  return (
+    <div className="mt-3 rounded-lg border border-slate-200 p-3" data-testid="country-regime">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-2"><h3 className="text-sm font-semibold text-slate-900">Economic regime</h3><InfoStateBadge state="derived" /></div>
+        <Link href={"/regimes" as never} className="text-xs text-slate-600 underline">All economies</Link>
+      </div>
+      {r.state === "loading" && <p className="mt-1 text-sm text-slate-500">Loading…</p>}
+      {r.state !== "loading" && !c && <p className="mt-1 text-sm text-slate-600">Not classified: too few monthly inflation and activity series are on file for {name}.</p>}
+      {c && (
+        <div className="mt-1 space-y-1 text-sm text-slate-700">
+          <div className="flex flex-wrap gap-1">
+            <RegimeChip id={c.quadrant} confidence={c.quadrantConfidence} />
+            <RegimeChip id={c.monetary} />
+            <RegimeChip id={c.credit} />
+            {c.volatility !== "unknown" && <RegimeChip id={c.volatility} />}
+          </div>
+          <p className="text-xs text-slate-600">
+            As of {c.month ?? "n/a"}{c.stale ? " (stale: inputs older than six months)" : ""}. Inflation {c.inflation === null ? "n/a" : pct(c.inflation)}
+            {c.policyRate !== null ? `, policy rate ${pct(c.policyRate, 2)}` : ""}{c.growthIndicator ? `; growth measured with ${c.growthIndicator}` : ""}.
+            {c.missing.length > 0 && ` Missing: ${c.missing.join(", ")}.`}
+          </p>
+          {c.history.length > 0 && (
+            <div className="flex h-3 w-full overflow-hidden rounded" role="img" aria-label="Growth-inflation regime, last five years">
+              {c.history.slice(-60).map((h) => <div key={h.month} title={`${h.month}: ${regimeLabel(h.quadrant)}`} style={{ flex: 1, background: REGIME_COLORS[h.quadrant] ?? "#e5e7eb" }} />)}
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 }

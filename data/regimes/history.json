@@ -1,0 +1,531 @@
+{
+  "_about": "Historical economic eras and events. Era labels marked source 'Artemis' are Artemis Capital Management's published research periods and are shown as such; everything else is MarketAnalytics360's own reading of the cited literature. All dates are chosen with hindsight.",
+  "eras": [
+    {
+      "id": "1929-1946",
+      "start": "1929-01",
+      "end": "1946-12",
+      "label": "Hawk: deflationary depression, then war and financial repression",
+      "source": "Artemis",
+      "note": "Period boundaries and labels as published in Cole (2020), The Allegory of the Hawk and Serpent."
+    },
+    {
+      "id": "1947-1963",
+      "start": "1947-01",
+      "end": "1963-12",
+      "label": "Serpent: postwar growth under Bretton Woods",
+      "source": "Artemis",
+      "note": "As published by Artemis."
+    },
+    {
+      "id": "1964-1983",
+      "start": "1964-01",
+      "end": "1983-12",
+      "label": "Hawk: inflationary",
+      "source": "Artemis",
+      "note": "As published by Artemis."
+    },
+    {
+      "id": "1984-2007",
+      "start": "1984-01",
+      "end": "2007-12",
+      "label": "Serpent: disinflation and falling rates",
+      "source": "Artemis",
+      "note": "As published by Artemis."
+    },
+    {
+      "id": "2008-2019",
+      "start": "2008-01",
+      "end": "2019-12",
+      "label": "Serpent: central-bank supported, low rates",
+      "source": "Artemis",
+      "note": "As published by Artemis."
+    },
+    {
+      "id": "2020-now",
+      "start": "2020-01",
+      "end": null,
+      "label": "Not labeled",
+      "source": "MarketAnalytics360",
+      "note": "Our own extension. We do not assign a secular label to an unfinished period; see the data-derived secular classification instead."
+    }
+  ],
+  "events": [
+    {
+      "id": "great-depression",
+      "name": "Great Depression",
+      "start": "1929-08",
+      "end": "1933-03",
+      "geography": [
+        "USA",
+        "World"
+      ],
+      "regimes": [
+        "depression",
+        "debt_deflation",
+        "banking_crisis",
+        "hawk_deflationary"
+      ],
+      "conditions": "Output fell by about a quarter, prices by about a quarter, and thousands of banks failed.",
+      "references": [
+        "NBER business cycle dates",
+        "Laeven and Valencia (2020), Systemic Banking Crises Database II",
+        "Friedman and Schwartz (1963), A Monetary History of the United States"
+      ],
+      "limitations": "Dates are historical research labels chosen with hindsight; at the time, the start and end were not known."
+    },
+    {
+      "id": "wwii",
+      "name": "Second World War and wartime controls",
+      "start": "1939-09",
+      "end": "1945-09",
+      "geography": [
+        "World"
+      ],
+      "regimes": [
+        "war_geopolitical",
+        "financial_repression"
+      ],
+      "conditions": "War production, price controls, and yields capped by the Federal Reserve.",
+      "references": [
+        "Reinhart and Sbrancia (2015)"
+      ],
+      "limitations": "Dates are historical research labels chosen with hindsight; at the time, the start and end were not known."
+    },
+    {
+      "id": "bretton-woods",
+      "name": "Bretton Woods fixed exchange rates",
+      "start": "1944-07",
+      "end": "1971-08",
+      "geography": [
+        "World"
+      ],
+      "regimes": [],
+      "conditions": "Currencies pegged to the dollar, the dollar convertible to gold at $35 an ounce. The gold price in our data is fixed for most of this period.",
+      "references": [
+        "Eichengreen (2019), Globalizing Capital"
+      ],
+      "limitations": "Dates are historical research labels chosen with hindsight; at the time, the start and end were not known."
+    },
+    {
+      "id": "nixon-shock",
+      "name": "End of dollar convertibility (Nixon shock)",
+      "start": "1971-08",
+      "end": "1973-03",
+      "geography": [
+        "World"
+      ],
+      "regimes": [
+        "hawk_inflationary"
+      ],
+      "conditions": "Convertibility suspended in August 1971; generalized floating by March 1973.",
+      "references": [
+        "Eichengreen (2019)"
+      ],
+      "limitations": "Dates are historical research labels chosen with hindsight; at the time, the start and end were not known."
+    },
+    {
+      "id": "oil-1973",
+      "name": "First oil shock",
+      "start": "1973-10",
+      "end": "1974-03",
+      "geography": [
+        "World"
+      ],
+      "regimes": [
+        "commodity_supply_shock",
+        "stagflation",
+        "war_geopolitical"
+      ],
+      "conditions": "Arab oil embargo; oil prices quadrupled.",
+      "references": [
+        "Hamilton (2009)"
+      ],
+      "limitations": "Dates are historical research labels chosen with hindsight; at the time, the start and end were not known."
+    },
+    {
+      "id": "oil-1979",
+      "name": "Second oil shock",
+      "start": "1979-01",
+      "end": "1980-12",
+      "geography": [
+        "World"
+      ],
+      "regimes": [
+        "commodity_supply_shock",
+        "stagflation",
+        "persistent_high_inflation"
+      ],
+      "conditions": "Iranian revolution and Iran–Iraq war.",
+      "references": [
+        "Hamilton (2009)"
+      ],
+      "limitations": "Dates are historical research labels chosen with hindsight; at the time, the start and end were not known."
+    },
+    {
+      "id": "volcker",
+      "name": "Volcker tightening",
+      "start": "1979-10",
+      "end": "1982-08",
+      "geography": [
+        "USA"
+      ],
+      "regimes": [
+        "monetary_tightening",
+        "recession"
+      ],
+      "conditions": "Federal funds rate raised to near 20% to break inflation.",
+      "references": [
+        "Federal Reserve history; Goodfriend and King (2005)"
+      ],
+      "limitations": "Dates are historical research labels chosen with hindsight; at the time, the start and end were not known."
+    },
+    {
+      "id": "latam-debt",
+      "name": "Latin American debt crisis",
+      "start": "1982-08",
+      "end": "1989-12",
+      "geography": [
+        "MEX",
+        "BRA",
+        "ARG"
+      ],
+      "regimes": [
+        "sovereign_debt_crisis"
+      ],
+      "conditions": "Mexico's default in August 1982 triggered a decade of restructurings.",
+      "references": [
+        "Reinhart and Rogoff (2009)"
+      ],
+      "limitations": "Dates are historical research labels chosen with hindsight; at the time, the start and end were not known."
+    },
+    {
+      "id": "savings-loan",
+      "name": "U.S. savings and loan crisis",
+      "start": "1986-01",
+      "end": "1992-12",
+      "geography": [
+        "USA"
+      ],
+      "regimes": [
+        "banking_crisis"
+      ],
+      "conditions": "Over a thousand thrift institutions failed.",
+      "references": [
+        "Laeven and Valencia (2020), Systemic Banking Crises Database II"
+      ],
+      "limitations": "Dates are historical research labels chosen with hindsight; at the time, the start and end were not known."
+    },
+    {
+      "id": "crash-1987",
+      "name": "1987 stock market crash",
+      "start": "1987-10",
+      "end": "1987-12",
+      "geography": [
+        "USA",
+        "World"
+      ],
+      "regimes": [
+        "volatility_expansion",
+        "liquidity_crisis"
+      ],
+      "conditions": "The S&P 500 fell about 20% in one day.",
+      "references": [
+        "Brady Commission report (1988)"
+      ],
+      "limitations": "Dates are historical research labels chosen with hindsight; at the time, the start and end were not known."
+    },
+    {
+      "id": "japan-bubble",
+      "name": "Japanese asset bubble collapse",
+      "start": "1990-01",
+      "end": "2003-04",
+      "geography": [
+        "JPN"
+      ],
+      "regimes": [
+        "bubble_collapse",
+        "banking_crisis",
+        "debt_deflation",
+        "demographic_stagnation"
+      ],
+      "conditions": "Equity and land prices fell for over a decade; banking crisis from 1997.",
+      "references": [
+        "Laeven and Valencia (2020), Systemic Banking Crises Database II",
+        "Koo (2008), The Holy Grail of Macroeconomics"
+      ],
+      "limitations": "Dates are historical research labels chosen with hindsight; at the time, the start and end were not known."
+    },
+    {
+      "id": "asia-1997",
+      "name": "Asian financial crisis",
+      "start": "1997-07",
+      "end": "1998-12",
+      "geography": [
+        "THA",
+        "IDN",
+        "KOR",
+        "MYS",
+        "PHL"
+      ],
+      "regimes": [
+        "banking_crisis",
+        "sovereign_debt_crisis",
+        "liquidity_crisis"
+      ],
+      "conditions": "Currency pegs broke; output collapsed in several economies.",
+      "references": [
+        "Laeven and Valencia (2020), Systemic Banking Crises Database II"
+      ],
+      "limitations": "Dates are historical research labels chosen with hindsight; at the time, the start and end were not known."
+    },
+    {
+      "id": "ltcm-1998",
+      "name": "Russian default and LTCM",
+      "start": "1998-08",
+      "end": "1998-10",
+      "geography": [
+        "RUS",
+        "USA"
+      ],
+      "regimes": [
+        "sovereign_debt_crisis",
+        "liquidity_crisis",
+        "volatility_expansion"
+      ],
+      "conditions": "Russia defaulted; a large hedge fund failed.",
+      "references": [
+        "Lowenstein (2000), When Genius Failed"
+      ],
+      "limitations": "Dates are historical research labels chosen with hindsight; at the time, the start and end were not known."
+    },
+    {
+      "id": "productivity-1995",
+      "name": "U.S. productivity revival",
+      "start": "1995-01",
+      "end": "2004-12",
+      "geography": [
+        "USA"
+      ],
+      "regimes": [
+        "productivity_boom",
+        "technological_disruption"
+      ],
+      "conditions": "Labor productivity growth roughly doubled.",
+      "references": [
+        "Oliner, Sichel and Stiroh (2007)"
+      ],
+      "limitations": "Dates are historical research labels chosen with hindsight; at the time, the start and end were not known."
+    },
+    {
+      "id": "dotcom",
+      "name": "Dot-com bubble and collapse",
+      "start": "1995-08",
+      "end": "2002-10",
+      "geography": [
+        "USA"
+      ],
+      "regimes": [
+        "speculative_bubble",
+        "bubble_collapse",
+        "technological_disruption"
+      ],
+      "conditions": "Technology shares rose about fivefold, then fell about 78%.",
+      "references": [
+        "Shiller (2000)"
+      ],
+      "limitations": "Dates are historical research labels chosen with hindsight; at the time, the start and end were not known."
+    },
+    {
+      "id": "gfc",
+      "name": "Global financial crisis",
+      "start": "2007-08",
+      "end": "2009-06",
+      "geography": [
+        "USA",
+        "World"
+      ],
+      "regimes": [
+        "banking_crisis",
+        "liquidity_crisis",
+        "recession",
+        "credit_contraction",
+        "volatility_expansion"
+      ],
+      "conditions": "Housing credit losses broke the banking system; global recession.",
+      "references": [
+        "Laeven and Valencia (2020), Systemic Banking Crises Database II",
+        "NBER business cycle dates"
+      ],
+      "limitations": "Dates are historical research labels chosen with hindsight; at the time, the start and end were not known."
+    },
+    {
+      "id": "qe1-3",
+      "name": "Federal Reserve QE1 to QE3",
+      "start": "2008-11",
+      "end": "2014-10",
+      "geography": [
+        "USA"
+      ],
+      "regimes": [
+        "quantitative_easing"
+      ],
+      "conditions": "Large-scale purchases of Treasuries and mortgage securities.",
+      "references": [
+        "Federal Reserve policy statements"
+      ],
+      "limitations": "Dates are historical research labels chosen with hindsight; at the time, the start and end were not known."
+    },
+    {
+      "id": "euro-crisis",
+      "name": "European sovereign debt crisis",
+      "start": "2010-04",
+      "end": "2012-09",
+      "geography": [
+        "GRC",
+        "IRL",
+        "PRT",
+        "ESP",
+        "ITA",
+        "CYP"
+      ],
+      "regimes": [
+        "sovereign_debt_crisis",
+        "banking_crisis"
+      ],
+      "conditions": "Greece lost market access in 2010; ended with the ECB's 'whatever it takes' and OMT in 2012.",
+      "references": [
+        "Lane (2012), The European Sovereign Debt Crisis, Journal of Economic Perspectives"
+      ],
+      "limitations": "Dates are historical research labels chosen with hindsight; at the time, the start and end were not known."
+    },
+    {
+      "id": "qt-2017",
+      "name": "Federal Reserve balance-sheet run-off",
+      "start": "2017-10",
+      "end": "2019-07",
+      "geography": [
+        "USA"
+      ],
+      "regimes": [
+        "quantitative_tightening"
+      ],
+      "conditions": "Gradual run-off of Treasury and mortgage holdings.",
+      "references": [
+        "Federal Reserve policy statements"
+      ],
+      "limitations": "Dates are historical research labels chosen with hindsight; at the time, the start and end were not known."
+    },
+    {
+      "id": "covid",
+      "name": "COVID-19 disruption",
+      "start": "2020-02",
+      "end": "2020-04",
+      "geography": [
+        "World"
+      ],
+      "regimes": [
+        "recession",
+        "liquidity_crisis",
+        "volatility_expansion"
+      ],
+      "conditions": "Shortest U.S. recession on record; dash for cash in March 2020.",
+      "references": [
+        "NBER business cycle dates"
+      ],
+      "limitations": "Dates are historical research labels chosen with hindsight; at the time, the start and end were not known."
+    },
+    {
+      "id": "qe-2020",
+      "name": "Federal Reserve pandemic purchases",
+      "start": "2020-03",
+      "end": "2022-03",
+      "geography": [
+        "USA"
+      ],
+      "regimes": [
+        "quantitative_easing"
+      ],
+      "conditions": "Asset purchases of up to $120bn a month.",
+      "references": [
+        "Federal Reserve policy statements"
+      ],
+      "limitations": "Dates are historical research labels chosen with hindsight; at the time, the start and end were not known."
+    },
+    {
+      "id": "inflation-2021",
+      "name": "Post-pandemic inflation",
+      "start": "2021-04",
+      "end": "2023-06",
+      "geography": [
+        "USA",
+        "World"
+      ],
+      "regimes": [
+        "persistent_high_inflation",
+        "inflationary_expansion"
+      ],
+      "conditions": "U.S. consumer price inflation peaked at 9.1% in June 2022.",
+      "references": [
+        "U.S. Bureau of Labor Statistics"
+      ],
+      "limitations": "Dates are historical research labels chosen with hindsight; at the time, the start and end were not known."
+    },
+    {
+      "id": "russia-ukraine",
+      "name": "Russian invasion of Ukraine and energy shock",
+      "start": "2022-02",
+      "end": null,
+      "geography": [
+        "World",
+        "EUU"
+      ],
+      "regimes": [
+        "war_geopolitical",
+        "commodity_supply_shock"
+      ],
+      "conditions": "European gas prices rose about tenfold in 2022.",
+      "references": [
+        "Caldara and Iacoviello (2022)"
+      ],
+      "limitations": "Dates are historical research labels chosen with hindsight; at the time, the start and end were not known."
+    },
+    {
+      "id": "tightening-2022",
+      "name": "Global monetary tightening",
+      "start": "2022-03",
+      "end": "2023-07",
+      "geography": [
+        "USA",
+        "World"
+      ],
+      "regimes": [
+        "monetary_tightening",
+        "quantitative_tightening"
+      ],
+      "conditions": "Federal funds rate raised from near zero to 5.25–5.5%.",
+      "references": [
+        "Federal Reserve policy statements"
+      ],
+      "limitations": "Dates are historical research labels chosen with hindsight; at the time, the start and end were not known."
+    },
+    {
+      "id": "ai-capex",
+      "name": "AI-driven capital investment expansion",
+      "start": "2023-01",
+      "end": null,
+      "geography": [
+        "USA",
+        "World"
+      ],
+      "regimes": [
+        "technological_disruption"
+      ],
+      "conditions": "Large increases in data-center and chip investment.",
+      "references": [
+        "Company filings; U.S. Census Bureau construction spending"
+      ],
+      "limitations": "Ongoing; no hindsight available. Labelled as an event, not a regime estimate."
+    }
+  ]
+}

@@ -14,6 +14,7 @@ import AiReportPanel from "../components/AiReportPanel";
 import ObservedDataPanel from "../components/ObservedDataPanel";
 import InternationalPanel from "../components/InternationalPanel";
 import LinkagesPanel from "../components/LinkagesPanel";
+import IndustryRegimePanel from "../components/research/IndustryRegimePanel";
 import { getIndustriesList, getIndustryData, missingSections } from "../lib/dataLoader";
 import { Region, Scenario, TimeHorizon } from "../lib/domainTypes";
 import AuthModal from "../components/AuthModal";
@@ -442,6 +443,7 @@ export default function Page() {
                   <ObservedDataPanel key={`observed-${bundle.industry.id}`} industryId={bundle.industry.id} />
                   <LinkagesPanel key={`linkages-${bundle.industry.id}`} industryId={bundle.industry.id} />
                   <InternationalPanel key={`international-${bundle.industry.id}`} industryId={bundle.industry.id} />
+                  <IndustryRegimePanel key={`regimes-${bundle.industry.id}`} industryId={bundle.industry.id} />
                   <LeadingIndicatorsPanel indicators={bundle.indicators} />
                   <LaggingIndicatorsPanel indicators={bundle.indicators} />
                   <AiReportPanel key={`report-${bundle.industry.id}`} bundle={bundle} region={region} timeHorizon={timeHorizon} scenario={scenario} userKey={user?.email ?? ""} />

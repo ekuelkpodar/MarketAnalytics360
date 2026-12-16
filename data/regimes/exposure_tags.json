@@ -1,0 +1,215 @@
+{
+ "_about": "Structural hypotheses: how an industry is expected to respond to each driver, given its economic characteristics. These are qualitative hypotheses, not estimates; the sign is +1 (benefits when the driver rises), -1 (harmed) or 0 (little expected effect). They are combined per industry from the tags in data/taxonomy/industry_ff49.json. Conflicting tags are shown as 'mixed'.",
+ "dimensions": {
+  "growth": "Real economic growth",
+  "inflation": "Inflation",
+  "deflation": "Deflation",
+  "interest_rates": "Interest rates",
+  "credit_spreads": "Credit spreads",
+  "usd": "U.S. dollar strength",
+  "energy_prices": "Energy prices",
+  "ag_prices": "Agricultural prices",
+  "metal_prices": "Industrial metal prices",
+  "gold": "Gold price",
+  "labor_costs": "Labor costs",
+  "capex": "Business investment",
+  "consumer_spending": "Consumer spending",
+  "housing": "Housing activity",
+  "trade": "International trade",
+  "supply_chain": "Supply-chain disruption",
+  "geopolitical": "Geopolitical risk",
+  "tech": "Technological disruption",
+  "volatility": "Market volatility",
+  "fiscal": "Fiscal spending",
+  "regulation": "Regulatory change"
+ },
+ "tags": {
+  "cyclical_durable": {
+   "signs": {
+    "growth": 1,
+    "consumer_spending": 1,
+    "interest_rates": -1,
+    "credit_spreads": -1,
+    "volatility": -1
+   },
+   "rationale": "Purchases of durable goods are postponed when incomes or credit weaken."
+  },
+  "cyclical_capex": {
+   "signs": {
+    "growth": 1,
+    "capex": 1,
+    "credit_spreads": -1,
+    "volatility": -1
+   },
+   "rationale": "Sales depend on customers' investment budgets, which swing more than GDP."
+  },
+  "cyclical_volume": {
+   "signs": {
+    "growth": 1,
+    "trade": 1
+   },
+   "rationale": "Revenue follows physical volumes in the economy."
+  },
+  "rate_sensitive_demand": {
+   "signs": {
+    "interest_rates": -1,
+    "credit_spreads": -1
+   },
+   "rationale": "Customers finance purchases, so higher borrowing costs cut demand."
+  },
+  "rate_sensitive_valuation": {
+   "signs": {
+    "interest_rates": -1
+   },
+   "rationale": "Cash flows are long-dated or bond-like, so higher discount rates lower value."
+  },
+  "rate_beneficiary": {
+   "signs": {
+    "interest_rates": 1
+   },
+   "rationale": "Investment income on reserves rises with rates."
+  },
+  "commodity_input": {
+   "signs": {
+    "energy_prices": -1,
+    "ag_prices": -1,
+    "metal_prices": -1,
+    "inflation": -1,
+    "supply_chain": -1
+   },
+   "rationale": "Raw-material costs squeeze margins until prices can be raised."
+  },
+  "energy_input": {
+   "signs": {
+    "energy_prices": -1,
+    "supply_chain": -1
+   },
+   "rationale": "Energy is a large share of costs."
+  },
+  "commodity_producer": {
+   "signs": {
+    "inflation": 1,
+    "deflation": -1,
+    "usd": -1,
+    "metal_prices": 1,
+    "ag_prices": 1
+   },
+   "rationale": "Revenue rises with the commodity prices it sells."
+  },
+  "energy_producer": {
+   "signs": {
+    "energy_prices": 1,
+    "inflation": 1,
+    "geopolitical": 1,
+    "deflation": -1
+   },
+   "rationale": "Revenue rises with oil and gas prices."
+  },
+  "defensive_demand": {
+   "signs": {
+    "growth": 0,
+    "volatility": 1,
+    "deflation": 0
+   },
+   "rationale": "Demand for necessities changes little over the cycle."
+  },
+  "discretionary": {
+   "signs": {
+    "growth": 1,
+    "consumer_spending": 1,
+    "volatility": -1
+   },
+   "rationale": "Households cut optional spending first."
+  },
+  "labor_intensive": {
+   "signs": {
+    "labor_costs": -1
+   },
+   "rationale": "Wages are a large share of costs."
+  },
+  "capital_intensive": {
+   "signs": {
+    "interest_rates": -1,
+    "credit_spreads": -1
+   },
+   "rationale": "Large asset bases are financed with debt."
+  },
+  "high_leverage": {
+   "signs": {
+    "credit_spreads": -1,
+    "interest_rates": -1,
+    "deflation": -1
+   },
+   "rationale": "High debt raises sensitivity to refinancing costs and to falling prices."
+  },
+  "financial_balance_sheet": {
+   "signs": {
+    "credit_spreads": -1,
+    "volatility": -1
+   },
+   "rationale": "Asset values and credit losses move with financial conditions."
+  },
+  "regulated": {
+   "signs": {
+    "regulation": -1,
+    "inflation": -1
+   },
+   "rationale": "Prices are set or reviewed by regulators, often with a lag."
+  },
+  "trade_exposed": {
+   "signs": {
+    "trade": 1,
+    "usd": -1,
+    "supply_chain": -1,
+    "geopolitical": -1
+   },
+   "rationale": "Exports and global supply chains expose the industry to trade conditions."
+  },
+  "tech_disruption": {
+   "signs": {
+    "tech": 1,
+    "interest_rates": -1
+   },
+   "rationale": "Value depends on adopting or being displaced by new technology; long-duration growth expectations."
+  },
+  "fiscal_spending": {
+   "signs": {
+    "fiscal": 1
+   },
+   "rationale": "A large share of demand comes from government budgets."
+  },
+  "geopolitical_beneficiary": {
+   "signs": {
+    "geopolitical": 1,
+    "fiscal": 1
+   },
+   "rationale": "Defense demand rises with geopolitical risk."
+  },
+  "housing_linked": {
+   "signs": {
+    "housing": 1,
+    "interest_rates": -1
+   },
+   "rationale": "Demand follows home building and sales."
+  },
+  "weather": {
+   "signs": {
+    "supply_chain": -1
+   },
+   "rationale": "Output depends on weather and harvests."
+  },
+  "wealth_effect": {
+   "signs": {
+    "volatility": -1,
+    "growth": 1
+   },
+   "rationale": "Spending by wealthy households follows asset prices."
+  },
+  "precious_metal_input": {
+   "signs": {
+    "gold": -1
+   },
+   "rationale": "Gold and silver are a material input."
+  }
+ }
+}

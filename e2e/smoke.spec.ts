@@ -16,8 +16,8 @@ test("main console: demo session, missing data shown as missing, no key in the b
 
   // Automotive has full detail on file.
   await expect(page.getByTestId("coverage-note")).toContainText("All profile sections are on file");
-  // Without a database the observed-data, linkages and other-countries panels each say so.
-  await expect(page.locator("#live-console [data-empty-state]")).toHaveCount(HAS_DB ? 0 : 3);
+  // Without a database the observed-data, linkages, other-countries and regime panels each say so.
+  await expect(page.locator("#live-console [data-empty-state]")).toHaveCount(HAS_DB ? 0 : 4);
   if (HAS_DB) {
     // Suppliers and customers come from BEA's benchmark table; the shares are calculated, so the panel is "derived".
     const linkages = page.getByTestId("linkages-panel");
@@ -41,7 +41,8 @@ test("main console: demo session, missing data shown as missing, no key in the b
   await page.getByRole("button", { name: /Aerospace/ }).first().click();
   await expect(page.getByTestId("coverage-note")).toContainText("0 of 4 detail sections");
   // With a database there are two more: the Census and BEA sections have nothing for this category either.
-  await expect(page.locator("#live-console [data-empty-state]")).toHaveCount(HAS_DB ? 8 : 8);
+  // Without one, the regime panel says so too; with one, aerospace maps to the aircraft portfolio.
+  await expect(page.locator("#live-console [data-empty-state]")).toHaveCount(HAS_DB ? 8 : 9);
   await expect(page.getByText("Mass market consumers")).toHaveCount(0);
 
   // AI is server-configured; with no key the button is disabled and there is nowhere to type one.
@@ -473,4 +474,81 @@ test("data page: dictionary without a database; freshness and coverage with one"
   await page.getByTestId("coverage-filter").fill("germ");
   await expect(page.getByTestId("data-coverage").locator("tbody tr")).toHaveCount(1);
   await expect(page.getByTestId("data-coverage").locator("tbody tr")).toContainText("Yes");
+});
+
+test("regime pages: calls show their inputs, history marks published periods, matrix grays thin evidence", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.goto("/regimes");
+  await expect(page.getByTestId("regimes-view")).toBeVisible();
+  await page.goto("/research");
+  // The taxonomy is static reference data, so it loads with or without a database.
+  await expect(page.getByTestId("taxonomy").locator("details[data-regime]")).toHaveCount(33);
+  await expect(page.getByTestId("citations")).toContainText("Cole");
+  if (!HAS_DB) {
+    for (const path of ["/regimes/history", "/industries/regimes", "/dragon"]) {
+      await page.goto(path);
+      await expect(page.locator("[data-empty-state]").first()).toBeVisible();
+    }
+    // The disclaimer is shown whatever the data.
+    await expect(page.getByTestId("dragon-disclaimer")).toContainText("not affiliated with Artemis");
+    expect(errors).toEqual([]);
+    return;
+  }
+  await page.goto("/regimes");
+  await expect(page.getByTestId("call-growth_inflation")).toBeVisible();
+  await expect(page.getByTestId("transition-matrix")).toBeVisible();
+
+  await page.goto("/regimes/history");
+  await expect(page.getByTestId("era-strip")).toContainText("1964-1983");
+  await page.locator('[data-period="1964-1983"]').click();
+  await expect(page.getByTestId("period-detail")).toContainText("U.S. equities");
+  await expect(page.getByTestId("period-detail")).toContainText("synthetic");
+
+  await page.goto("/industries/regimes");
+  const matrix = page.getByTestId("regime-matrix");
+  await expect(matrix.locator("[data-industry]")).toHaveCount(93);
+  // Industries without an adequate return series show no numbers, only gray cells.
+  await expect(matrix.locator('[data-industry="renewable-energy"]')).not.toContainText(/\d/);
+  await page.getByTestId("matrix-search").fill("Automotive");
+  await expect(matrix.locator("[data-industry]")).toHaveCount(1);
+  await matrix.locator('[data-industry="automotive"] button').click();
+  await expect(page.getByTestId("industry-regime-detail")).toContainText("Autos");
+  await expect(page.getByTestId("industry-regime-detail").locator('[data-info-state="hypothetical"]')).toBeVisible();
+  const csv = await page.request.get("/api/industries/regime-matrix?format=csv&metric=classification");
+  expect(csv.headers()["content-type"]).toContain("text/csv");
+  expect((await csv.text()).split("\n").length).toBe(95);
+
+  await page.goto("/dragon");
+  await expect(page.getByTestId("dragon-disclaimer")).toContainText("not affiliated with Artemis");
+  await expect(page.getByTestId("reference-weights")).toContainText("21%");
+  await expect(page.getByTestId("benchmark-table").locator("[data-portfolio]")).toHaveCount(10);
+  await expect(page.getByTestId("backtest-warnings")).toContainText("synthetic model");
+  // Weights that do not add up cannot be submitted.
+  await page.getByTestId("weight-equity").fill("50");
+  await expect(page.getByTestId("run-backtest")).toBeDisabled();
+  await page.getByTestId("weight-equity").fill("24");
+  await page.getByTestId("run-backtest").click();
+  await expect(page.getByTestId("benchmark-table").locator('[data-portfolio="user"]')).toBeVisible();
+  await page.getByTestId("run-simulation").click();
+  await expect(page.getByTestId("simulation-result")).toContainText("Regime bootstrap");
+  expect(errors).toEqual([]);
+});
+
+test("research APIs validate their input", async ({ request }) => {
+  expect((await request.get("/api/regimes?band=9")).status()).toBe(400);
+  expect((await request.get("/api/regimes/countries?country=xx")).status()).toBe(404);
+  expect((await request.get("/api/industries/regime-matrix?metric=nope")).status()).toBe(400);
+  expect((await request.get("/api/industries/not-an-industry/regimes")).status()).toBe(404);
+  const notJson = await request.post("/api/portfolio/backtest", { data: "x", headers: { "content-type": "application/json" } });
+  expect(notJson.status()).toBe(400);
+  const badSum = await request.post("/api/portfolio/backtest", { data: { weights: { equity: 50, gold: 20 } } });
+  expect(badSum.status()).toBe(400);
+  expect((await badSum.json()).error).toContain("sum to 100");
+  const unknown = await request.post("/api/portfolio/backtest", { data: { weights: { equity: 40, bitcoin: 60 } } });
+  expect(unknown.status()).toBe(400);
+  const tooBig = await request.post("/api/portfolio/simulate", { data: { weights: { equity: 100 }, years: 500 } });
+  expect(tooBig.status()).toBe(400);
+  const defs = await request.get("/api/regimes/definitions");
+  expect((await defs.json()).regimes.length).toBeGreaterThanOrEqual(30);
 });
